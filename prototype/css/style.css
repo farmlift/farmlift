@@ -1,10 +1,11 @@
+/* Palette per docs/decisions/ADR-001-palette.md — supersedes initial Kilo Code draft */
 :root {
-  --forest-green: #1B4332;
-  --agri-green: #2D6A4F;
+  --forest-green: #174D35;
+  --agri-green: #438653;
   --green-light: #52B788;
-  --warm-cream: #FAF7F0;
+  --warm-cream: #F7F5EC;
   --cream: #F1E8D8;
-  --gold: #B08D57;
+  --gold: #C5A45A;
   --gold-dark: #8E7446;
   --white: #FFFFFF;
   --text-dark: #223023;
@@ -331,6 +332,18 @@ nav a:hover { color: var(--agri-green); }
 .integrity h4 { color: var(--gold); font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.75rem; }
 .integrity p { font-size: 0.9rem; color: #D9D4C7; line-height: 1.6; margin-bottom: 0.5rem; }
 .integrity p:last-child { margin-bottom: 0; }
+
+/* Contact notice */
+.contact-notice {
+  background: var(--forest-green);
+  color: var(--warm-cream);
+  border-radius: 10px;
+  padding: 1.75rem;
+  margin-top: 3rem;
+}
+.contact-notice h2 { color: var(--gold); font-size: 1.1rem; margin-bottom: 0.75rem; }
+.contact-notice p { color: #D9D4C7; font-size: 0.9rem; line-height: 1.6; margin-bottom: 0.5rem; }
+.contact-notice p:last-child { margin-bottom: 0; }
 
 /* Map / regions */
 .region-list { list-style: none; display: grid; gap: 0.5rem; }
