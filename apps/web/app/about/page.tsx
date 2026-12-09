@@ -1,36 +1,43 @@
+import { Container } from "@/app/components/Container";
+import { Section } from "@/app/components/Section";
+import { Heading } from "@/app/components/Heading";
+import { Card } from "@/app/components/Card";
+import { Notice } from "@/app/components/Notice";
+
 export default function About() {
   return (
     <div className="flex flex-col flex-1">
-      <section className="py-16 px-6">
-        <div className="container mx-auto max-w-3xl">
+      <Section bg="white" py="16">
+        <Container>
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <div className="text-xs font-bold text-gold uppercase tracking-wider mb-3">About</div>
-            <h2 className="text-2xl font-bold text-forest mb-3">Organisation Overview</h2>
+            <Heading level={1} className="mb-3 text-center mx-auto max-w-2xl">
+              Organisation Overview
+            </Heading>
             <p className="text-textmuted">
               Farm Lift International is an international agricultural development NGO focused on empowering farmers, strengthening agricultural communities and contributing to sustainable agricultural development across East Africa.
             </p>
           </div>
           <div className="grid md:grid-cols-2 gap-6 mb-12">
-            <div className="border border-border rounded-lg p-6 bg-white shadow-sm">
-              <h3 className="font-bold text-forest mb-2">Mission</h3>
+            <Card>
+              <Heading level={3} className="mb-2">Mission</Heading>
               <p className="text-textmuted text-sm leading-relaxed">
                 To empower farmers and strengthen agricultural communities through sustainable agricultural development, education, innovation, access to resources and strategic partnerships.
               </p>
-            </div>
-            <div className="border border-border rounded-lg p-6 bg-white shadow-sm">
-              <h3 className="font-bold text-forest mb-2">Vision</h3>
+            </Card>
+            <Card>
+              <Heading level={3} className="mb-2">Vision</Heading>
               <p className="text-textmuted text-sm leading-relaxed">
                 A prosperous East Africa where farmers have the knowledge, resources, opportunities and support necessary to build productive, sustainable and resilient agricultural communities.
               </p>
-            </div>
+            </Card>
           </div>
 
-          <div className="border border-cream bg-warmcream rounded-lg p-6 mb-12">
+          <Card bg="warmcream" shadow={false} padded={true}>
             <div className="inline-flex items-center gap-2 bg-white text-golddark text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded border border-cream mb-4">
               <span className="h-2 w-2 rounded-full bg-gold" aria-hidden="true"></span>
               Stage of Development: Pre-operational
             </div>
-            <h3 className="font-bold text-forest mb-3">Stage of Development</h3>
+            <Heading level={3} className="mb-3">Stage of Development</Heading>
             <p className="text-textmuted text-sm mb-3">
               Farm Lift International is in a pre-operational stage of development. The organisation has not yet been legally established, and no offices, staff, board members, partners, donors or beneficiaries are in place.
             </p>
@@ -51,10 +58,10 @@ export default function About() {
                 <strong>Claims:</strong> No founders, employees, partnerships, offices, donors, beneficiaries, programme achievements or impact statistics are claimed or implied.
               </li>
             </ul>
-          </div>
+          </Card>
 
-          <div className="border border-border rounded-lg p-6 bg-white shadow-sm">
-            <h3 className="font-bold text-forest mb-3">Target Audiences</h3>
+          <Card>
+            <Heading level={3} className="mb-3">Target Audiences</Heading>
             <p className="text-textmuted text-sm mb-3">
               The organisation intends to serve and engage with:
             </p>
@@ -68,16 +75,13 @@ export default function About() {
               <li>Volunteers and agricultural professionals</li>
               <li>Youth and women participating in agriculture</li>
             </ul>
-          </div>
+          </Card>
 
-          <div className="bg-forest mt-12 py-6 px-6 rounded-lg">
-            <h4 className="text-xs font-bold text-gold uppercase tracking-wider mb-3">Information Integrity</h4>
-            <p className="text-warmcream/90 text-sm leading-relaxed">
-              All public-facing organisational claims are based on verified information or clearly identified as future ambitions. No registration status, tax-exempt status, founders, board members, employees, partnerships, offices, donors, beneficiaries, programme achievements or impact statistics are claimed. Country-level programmes must not be described as active operations until established and implemented.
-            </p>
-          </div>
-        </div>
-      </section>
+          <Notice variant="integrity" title="Information Integrity">
+            All public-facing organisational claims are based on verified information or clearly identified as future ambitions. No registration status, tax-exempt status, founders, board members, employees, partnerships, offices, donors, beneficiaries, programme achievements or impact statistics are claimed. Country-level programmes must not be described as active operations until established and implemented.
+          </Notice>
+        </Container>
+      </Section>
     </div>
   );
 }

@@ -39,7 +39,7 @@ export function Header() {
               className={`text-sm font-medium transition-colors ${
                 pathname === item.href
                   ? "text-forest"
-                  : "text-textdark hover:text-agri"
+                  : "text-textdark hover:text-forest"
               }`}
             >
               {item.label}
