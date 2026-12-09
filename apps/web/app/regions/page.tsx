@@ -1,8 +1,10 @@
+import Link from "next/link";
 import { Container } from "@/app/components/Container";
 import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
 import { Card } from "@/app/components/Card";
 import { Notice } from "@/app/components/Notice";
+import { countries } from "@/lib/content/countries";
 
 export default function Regions() {
   return (
@@ -33,14 +35,13 @@ export default function Regions() {
             <Card>
               <Heading level={3} className="mb-3">Potential Programme Countries</Heading>
               <ul className="list-disc pl-5 text-textmuted text-sm space-y-2">
-                <li>Kenya</li>
-                <li>Uganda</li>
-                <li>Tanzania</li>
-                <li>Rwanda</li>
-                <li>Burundi</li>
-                <li>South Sudan</li>
-                <li>Democratic Republic of the Congo</li>
-                <li>Somalia</li>
+                {countries.map((country) => (
+                  <li key={country.slug}>
+                    <Link href={`/regions/${country.slug}`} className="hover:text-agri transition-colors">
+                      {country.name}
+                    </Link>
+                  </li>
+                ))}
               </ul>
               <p className="mt-4 text-xs text-textmuted">
                 Listed as potential programme areas only. Not established operations.
