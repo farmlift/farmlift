@@ -8,7 +8,11 @@ const navItems = [
   { href: "/about", label: "About" },
   { href: "/programmes", label: "Programmes" },
   { href: "/regions", label: "Regions" },
-  { href: "/contact", label: "Contact" },
+  { href: "/impact", label: "Impact" },
+  { href: "/partnerships", label: "Partnerships" },
+  { href: "/news", label: "News" },
+  { href: "/resources", label: "Resources" },
+  { href: "/get-involved", label: "Get Involved" },
   { href: "/donate", label: "Donate" },
   { href: "/training", label: "Training" },
 ];
@@ -47,7 +51,11 @@ export function Header() {
           ))}
         </nav>
         <div className="md:hidden">
-          <button className="border border-border rounded-md px-3 py-1.5 text-sm text-textdark hover:text-agri hover:border-agri transition-colors">
+          <button
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            className="border border-border rounded-md px-3 py-1.5 text-sm text-textdark hover:text-agri hover:border-agri transition-colors focus:outline-none focus:ring-2 focus:ring-forest"
+          >
             Menu
           </button>
         </div>
