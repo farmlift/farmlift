@@ -1,9 +1,15 @@
+import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/app/components/Container";
 import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
 import { Card } from "@/app/components/Card";
 import { Button } from "@/app/components/Button";
 import { Notice } from "@/app/components/Notice";
+
+export const metadata = pageMetadata(
+  "Training Materials — Farm Lift International",
+  "Training materials and agricultural education resources will be made available as programmes are developed and implemented."
+);
 
 const products = [
   {
@@ -40,7 +46,7 @@ export default function Training() {
           <div className="grid md:grid-cols-3 gap-6">
             {products.map((product, idx) => (
               <Card key={idx}>
-                <Heading level={3} className="mb-2">
+                <Heading level={2} className="mb-2">
                   {product.name}
                 </Heading>
                 <p className="text-textmuted text-sm mb-4 flex-1">

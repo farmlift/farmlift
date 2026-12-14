@@ -23,9 +23,9 @@ export function Notice({
   return (
     <div className={`rounded-lg p-6 border-radius ${variantClasses}`}>
       {title && (
-        <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-3">
+        <h2 className="text-xs font-bold text-white uppercase tracking-wider mb-3">
           {title}
-        </h4>
+        </h2>
       )}
       <p className="text-sm leading-relaxed">{children}</p>
     </div>

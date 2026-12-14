@@ -1,8 +1,14 @@
+import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/app/components/Container";
 import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
 import { Card } from "@/app/components/Card";
 import { Notice } from "@/app/components/Notice";
+
+export const metadata = pageMetadata(
+  "Contact — Farm Lift International",
+  "Farm Lift International is pre-operational. No offices or staff are currently in place."
+);
 
 export default function Contact() {
   return (
@@ -19,11 +25,11 @@ export default function Contact() {
           </div>
           <div className="grid md:grid-cols-2 gap-12">
             <Card>
-              <Heading level={3} className="mb-3">Proposed Headquarters</Heading>
+              <Heading level={2} className="mb-3">Proposed Headquarters</Heading>
               <p className="text-textmuted text-sm mb-4">
                 Blaine, Minnesota, United States — a proposed location, not an established office.
               </p>
-              <Heading level={3} className="mb-3">General Enquiries</Heading>
+              <Heading level={2} className="mb-3">General Enquiries</Heading>
               <p className="text-textmuted text-sm">
                 Use the contact form below. This channel is monitored as capacity allows.
               </p>

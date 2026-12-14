@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/app/components/Container";
 import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
@@ -16,10 +17,10 @@ export function generateMetadata({ slug }: { slug: string }) {
   if (!programme) {
     return { title: "Programme Not Found" };
   }
-  return {
-    title: `${programme.title} — Farm Lift International`,
-    description: programme.shortDescription,
-  };
+  return pageMetadata(
+    `${programme.title} — Farm Lift International`,
+    programme.shortDescription
+  );
 }
 
 export default async function ProgrammeDetail({

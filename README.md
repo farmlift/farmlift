@@ -2,28 +2,44 @@
 
 **Empowering Farmers. Transforming East Africa.**
 
-## Status
+## Current status
 
-This repository currently contains a **static HTML/CSS prototype** of the Farm Lift International public website. It is a verified content and design baseline, not the production application.
+This repository contains an early, pre-operational public website for Farm Lift International. The website is built with Next.js, React, TypeScript, and Tailwind CSS in `apps/web`. Public pages describe the organisation and its proposed programmes and regions; they do not establish that the organisation is registered or operational.
 
-The production stack — Next.js, React, TypeScript, Tailwind CSS, Supabase and PostgreSQL — will be scaffolded under `apps/web` in Phase 1.
+The repository does not contain the planned database implementation, admin platform, campaign/application workflows, guide commerce, or donation ledger. `DATABASE_SCHEMA.md` is a proposed design only. The payment route is a provider integration stub, not a functioning checkout or donation system.
 
-## Structure
+## Repository structure
 
-- `prototype/` — static HTML/CSS prototype (reference only)
-- `apps/web/` — production public website (Phase 1, not yet created)
-- `apps/admin/` — internal NGO management platform (Phase 5, not yet created)
-- `docs/` — architecture decisions, security, testing, deployment
-- `supabase/` — database migrations and tests (Phase 4, not yet created)
+- `apps/web/` — Next.js public website and its standalone pnpm workspace.
+- `prototype/` — original static HTML/CSS reference.
+- `docs/decisions/` — recorded architecture decisions.
+- `DATABASE_SCHEMA.md` — proposed database design; not implemented.
+- `apps/web/scripts/a11y-audit.mjs` — browser-based accessibility audit for public routes.
 
 ## Development
 
-Development will begin once Phase 1 scaffolding is complete. Setup instructions will be added at that time.
+From `apps/web/`:
+
+```sh
+pnpm install
+pnpm dev
+```
+
+The development server runs at `http://localhost:3100`.
+
+## Checks
+
+From `apps/web/`:
+
+- `pnpm run lint` runs ESLint.
+- `pnpm run build` creates the production build. Geist and Geist Mono are loaded from local font files so the build does not need Google Fonts.
+- `pnpm run check` runs lint and the Axe accessibility audit across 14 public routes. The current audit passes with zero violations.
+- `pnpm run test` is an explicit placeholder; no automated test suite is defined yet.
 
 ## Integrity
 
-Farm Lift International is a proposed international agricultural development NGO. Blaine, Minnesota is a proposed headquarters location only. No registration, tax-exempt status, board, staff, partners, donors, beneficiaries or impact figures are claimed on any page. All programme areas and country operations are labelled Planned, Prospective, or Pre-operational.
+Farm Lift International is proposed as an international agricultural development NGO. Blaine, Minnesota is a proposed headquarters location only. No registration, tax-exempt status, board, staff, partners, donors, beneficiaries, or impact figures are claimed. Programme areas and country operations are labelled Planned, Prospective, or Pre-operational.
 
-## Governance
+## Deployment
 
-This project is governed by the Farm Lift International Master Development Command. All architectural decisions are recorded in `docs/decisions/`.
+The Vercel CLI and agent tooling are configured at user scope, but this repository has not been linked to a Vercel project or deployed. Project-specific linking and deployment have not been performed.

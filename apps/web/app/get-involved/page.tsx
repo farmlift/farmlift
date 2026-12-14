@@ -1,9 +1,15 @@
 import Link from "next/link";
+import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/app/components/Container";
 import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
 import { Notice } from "@/app/components/Notice";
 import { StatusBadge } from "@/app/components/StatusBadge";
+
+export const metadata = pageMetadata(
+  "Get Involved — Farm Lift International",
+  "Farm Lift International is pre-operational. No volunteer programme, donation channel or engagement opportunity is currently active."
+);
 
 export default function GetInvolved() {
   const engagementCategories = [

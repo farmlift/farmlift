@@ -1,9 +1,15 @@
+import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/app/components/Container";
 import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
 import { Button } from "@/app/components/Button";
 import { Card } from "@/app/components/Card";
 import { Notice } from "@/app/components/Notice";
+
+export const metadata = pageMetadata(
+  "Farm Lift International — Empowering Farmers. Transforming East Africa.",
+  "Farm Lift International is an international agricultural development NGO focused on empowering farmers and strengthening farming communities across East Africa."
+);
 
 export default function Home() {
   return (

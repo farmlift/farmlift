@@ -1,10 +1,16 @@
 import Link from "next/link";
+import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/app/components/Container";
 import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
 import { Card } from "@/app/components/Card";
 import { Notice } from "@/app/components/Notice";
 import { countries } from "@/lib/content/countries";
+
+export const metadata = pageMetadata(
+  "East African Focus — Farm Lift International",
+  "Farm Lift International has an East African regional focus. The countries listed below are potential programme areas — none are active operations."
+);
 
 export default function Regions() {
   return (
@@ -25,7 +31,7 @@ export default function Regions() {
               <span className="h-2 w-2 rounded-full bg-gold" aria-hidden="true"></span>
               Potential Programme Areas — Not Active
             </div>
-            <Heading level={3} className="mb-3">Regional Status</Heading>
+            <Heading level={2} className="mb-3">Regional Status</Heading>
             <p className="text-textmuted text-sm leading-relaxed">
               The organisation&apos;s regional approach recognises that agricultural development requires cooperation among farmers, governments, research institutions, development organisations, private-sector partners and local communities. Country-level operations and partnerships must be accurately represented according to their actual establishment and implementation status. No country office, partnership or programme is currently active.
             </p>
@@ -33,7 +39,7 @@ export default function Regions() {
 
           <div className="grid md:grid-cols-2 gap-6">
             <Card>
-              <Heading level={3} className="mb-3">Potential Programme Countries</Heading>
+              <Heading level={2} className="mb-3">Potential Programme Countries</Heading>
               <ul className="list-disc pl-5 text-textmuted text-sm space-y-2">
                 {countries.map((country) => (
                   <li key={country.slug}>
@@ -48,11 +54,11 @@ export default function Regions() {
               </p>
             </Card>
             <Card>
-              <Heading level={3} className="mb-3">Proposed Headquarters</Heading>
+              <Heading level={2} className="mb-3">Proposed Headquarters</Heading>
               <p className="text-textmuted text-sm mb-4">
                 Blaine, Minnesota, United States — a proposed headquarters location, not proof of an established legal or operational office.
               </p>
-              <Heading level={3} className="mb-3">Regional Approach</Heading>
+              <Heading level={2} className="mb-3">Regional Approach</Heading>
               <p className="text-textmuted text-sm leading-relaxed">
                 Cooperation among farmers, governments, research institutions, development organisations, private-sector partners and local communities across East Africa.
               </p>

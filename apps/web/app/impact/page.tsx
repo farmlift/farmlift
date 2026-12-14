@@ -1,9 +1,15 @@
 import Link from "next/link";
+import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/app/components/Container";
 import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
 import { Notice } from "@/app/components/Notice";
 import { StatusBadge } from "@/app/components/StatusBadge";
+
+export const metadata = pageMetadata(
+  "Impact Reporting — Farm Lift International",
+  "Farm Lift International is pre-operational. No programmes have been implemented, no beneficiaries have been served, and no impact data exists."
+);
 
 export default function Impact() {
   return (

@@ -1,9 +1,15 @@
 import Link from "next/link";
+import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/app/components/Container";
 import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
 import { Notice } from "@/app/components/Notice";
 import { StatusBadge } from "@/app/components/StatusBadge";
+
+export const metadata = pageMetadata(
+  "News — Farm Lift International",
+  "No news has been published yet. Farm Lift International is pre-operational."
+);
 
 export default function News() {
   return (

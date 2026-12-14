@@ -1,9 +1,15 @@
+import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/app/components/Container";
 import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
 import { Card } from "@/app/components/Card";
 import { Button } from "@/app/components/Button";
 import { Notice } from "@/app/components/Notice";
+
+export const metadata = pageMetadata(
+  "Donate — Farm Lift International",
+  "Farm Lift International is pre-operational. Donation channels will be published once the organisation is established and operational."
+);
 
 export default function Donate() {
   return (
@@ -21,7 +27,7 @@ export default function Donate() {
 
           <div className="grid md:grid-cols-2 gap-6 mb-12">
             <Card>
-              <Heading level={3} className="mb-2">One-time donation</Heading>
+              <Heading level={2} className="mb-2">One-time donation</Heading>
               <p className="text-textmuted text-sm mb-4">
                 Make a single contribution to support farmer empowerment, agricultural education, and sustainable agriculture programmes across East Africa.
               </p>
@@ -33,7 +39,7 @@ export default function Donate() {
               </p>
             </Card>
             <Card>
-              <Heading level={3} className="mb-2">Recurring donation</Heading>
+              <Heading level={2} className="mb-2">Recurring donation</Heading>
               <p className="text-textmuted text-sm mb-4">
                 Set up a recurring contribution to provide sustained support for agricultural development programmes. Frequency and amount to be confirmed when the donation platform is live.
               </p>

@@ -1,9 +1,15 @@
 import Link from "next/link";
+import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/app/components/Container";
 import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
 import { Notice } from "@/app/components/Notice";
 import { StatusBadge } from "@/app/components/StatusBadge";
+
+export const metadata = pageMetadata(
+  "Partnerships — Farm Lift International",
+  "No partnerships are currently established. Farm Lift International intends to cooperate with farmers, governments, research institutions, development organisations and private-sector partners across East Africa."
+);
 
 export default function Partnerships() {
   const partnerCategories = [

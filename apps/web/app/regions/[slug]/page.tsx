@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/app/components/Container";
 import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
@@ -15,10 +16,10 @@ export function generateMetadata({ slug }: { slug: string }) {
   if (!country) {
     return { title: "Country Not Found" };
   }
-  return {
-    title: `${country.name} — Farm Lift International`,
-    description: country.regionalContext,
-  };
+  return pageMetadata(
+    `${country.name} — Farm Lift International`,
+    country.regionalContext
+  );
 }
 
 export default async function CountryDetail({

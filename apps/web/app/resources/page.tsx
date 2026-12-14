@@ -1,9 +1,15 @@
 import Link from "next/link";
+import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/app/components/Container";
 import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
 import { Notice } from "@/app/components/Notice";
 import { StatusBadge } from "@/app/components/StatusBadge";
+
+export const metadata = pageMetadata(
+  "Agricultural Resources — Farm Lift International",
+  "No resources are currently available. Farm Lift International intends to publish agricultural education materials, training resources and practical guides as programmes develop."
+);
 
 export default function Resources() {
   const resourceCategories = [

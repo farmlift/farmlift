@@ -1,8 +1,14 @@
+import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/app/components/Container";
 import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
 import { Card } from "@/app/components/Card";
 import { Notice } from "@/app/components/Notice";
+
+export const metadata = pageMetadata(
+  "About Farm Lift International",
+  "Farm Lift International is an international agricultural development NGO focused on empowering farmers, strengthening agricultural communities and contributing to sustainable agricultural development across East Africa."
+);
 
 export default function About() {
   return (
@@ -19,13 +25,13 @@ export default function About() {
           </div>
           <div className="grid md:grid-cols-2 gap-6 mb-12">
             <Card>
-              <Heading level={3} className="mb-2">Mission</Heading>
+              <Heading level={2} className="mb-2">Mission</Heading>
               <p className="text-textmuted text-sm leading-relaxed">
                 To empower farmers and strengthen agricultural communities through sustainable agricultural development, education, innovation, access to resources and strategic partnerships.
               </p>
             </Card>
             <Card>
-              <Heading level={3} className="mb-2">Vision</Heading>
+              <Heading level={2} className="mb-2">Vision</Heading>
               <p className="text-textmuted text-sm leading-relaxed">
                 A prosperous East Africa where farmers have the knowledge, resources, opportunities and support necessary to build productive, sustainable and resilient agricultural communities.
               </p>
@@ -37,7 +43,7 @@ export default function About() {
               <span className="h-2 w-2 rounded-full bg-gold" aria-hidden="true"></span>
               Stage of Development: Pre-operational
             </div>
-            <Heading level={3} className="mb-3">Stage of Development</Heading>
+            <Heading level={2} className="mb-3">Stage of Development</Heading>
             <p className="text-textmuted text-sm mb-3">
               Farm Lift International is in a pre-operational stage of development. The organisation has not yet been legally established, and no offices, staff, board members, partners, donors or beneficiaries are in place.
             </p>
@@ -61,7 +67,7 @@ export default function About() {
           </Card>
 
           <Card>
-            <Heading level={3} className="mb-3">Target Audiences</Heading>
+            <Heading level={2} className="mb-3">Target Audiences</Heading>
             <p className="text-textmuted text-sm mb-3">
               The organisation intends to serve and engage with:
             </p>

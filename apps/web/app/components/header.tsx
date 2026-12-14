@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 
 const navItems = [
   { href: "/", label: "Home" },
@@ -19,6 +20,7 @@ const navItems = [
 
 export function Header() {
   const pathname = usePathname();
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
     <header className="border-b border-border bg-white sticky top-0 z-50">
@@ -40,6 +42,7 @@ export function Header() {
             <Link
               key={item.href}
               href={item.href}
+              aria-current={pathname === item.href ? "page" : undefined}
               className={`text-sm font-medium transition-colors ${
                 pathname === item.href
                   ? "text-forest"
@@ -52,14 +55,39 @@ export function Header() {
         </nav>
         <div className="md:hidden">
           <button
-            aria-expanded="false"
+            type="button"
+            aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            onClick={() => setMobileOpen((open) => !open)}
             className="border border-border rounded-md px-3 py-1.5 text-sm text-textdark hover:text-agri hover:border-agri transition-colors focus:outline-none focus:ring-2 focus:ring-forest"
           >
-            Menu
+            {mobileOpen ? "Close" : "Menu"}
           </button>
         </div>
       </div>
+      {mobileOpen && (
+        <nav id="mobile-menu" aria-label="Mobile" className="md:hidden border-t border-border bg-white">
+          <ul className="container mx-auto px-6 py-4 flex flex-col gap-1">
+            {navItems.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  aria-current={pathname === item.href ? "page" : undefined}
+                  className={`block rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                    pathname === item.href
+                      ? "text-forest bg-warmcream"
+                      : "text-textdark hover:text-forest hover:bg-warmcream"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </header>
   );
 }

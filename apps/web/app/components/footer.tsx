@@ -13,7 +13,7 @@ export function Footer() {
             </p>
           </div>
           <div>
-            <h4 className="text-xs font-semibold text-gold uppercase tracking-wider mb-4">Site</h4>
+            <h2 className="text-xs font-semibold text-gold uppercase tracking-wider mb-4">Site</h2>
             <ul className="space-y-2 text-sm text-warmcream/80">
               <li><Link href="/" className="hover:text-gold transition-colors">Home</Link></li>
               <li><Link href="/about" className="hover:text-gold transition-colors">About</Link></li>
@@ -23,7 +23,7 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="text-xs font-semibold text-gold uppercase tracking-wider mb-4">Status</h4>
+            <h2 className="text-xs font-semibold text-gold uppercase tracking-wider mb-4">Status</h2>
             <ul className="space-y-2 text-sm text-warmcream/80">
               <li>Pre-operational</li>
               <li>Planned programmes</li>
@@ -31,7 +31,7 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <div className="border-t border-golddark/30 pt-8 text-center text-xs text-warmcream/60">
+        <div className="border-t border-golddark/30 pt-8 text-center text-xs text-warmcream/80">
           Farm Lift International &bull; Pre-operational stage &bull; All organisational claims are proposed or future ambitions, not established facts.
         </div>
       </div>

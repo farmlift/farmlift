@@ -6,7 +6,9 @@
     "dev": "next dev --port 3100",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check": "pnpm run lint && node scripts/a11y-audit.mjs",
+    "test": "echo \"No test suite defined; see KNOWN_ISSUES.md\" && exit 0"
   },
   "dependencies": {
     "next": "16.5.1",
@@ -14,12 +16,14 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "playwright": "^1.65.2",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },

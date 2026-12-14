@@ -15,3 +15,10 @@ apps/web/node_modules
 apps/web/.next
 apps/web/.env.local
 apps/web/.env*.local
+
+# Ignore root lockfile; apps/web/pnpm-lock.yaml is authoritative
+/pnpm-lock.yaml
+
+# FL-SUP-P0-007: repo hygiene
+*.zip
+!.gitignore

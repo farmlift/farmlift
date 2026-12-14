@@ -1,10 +1,16 @@
 import Link from "next/link";
+import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/app/components/Container";
 import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
 import { Card } from "@/app/components/Card";
 import { Notice } from "@/app/components/Notice";
 import { StatusBadge } from "@/app/components/StatusBadge";
+
+export const metadata = pageMetadata(
+  "Initial Programmes — Farm Lift International",
+  "Programme areas the organisation intends to pursue. All are planned future ambitions — none are active operations, and no beneficiaries, achievements or impact statistics are claimed."
+);
 
 export default function Programmes() {
   return (
@@ -25,7 +31,7 @@ export default function Programmes() {
               <span className="h-2 w-2 rounded-full bg-gold" aria-hidden="true"></span>
               Planned — Not Active
             </div>
-            <Heading level={3} className="mb-3">Programme Status</Heading>
+            <Heading level={2} className="mb-3">Programme Status</Heading>
             <p className="text-textmuted text-sm leading-relaxed">
               Farm Lift International is pre-operational. The programmes below are initial focus areas drawn from the organisation&apos;s core areas of focus. They will only be implemented as funding, partnerships and capacity are secured. No programme is currently operating and no beneficiary counts or impact figures exist.
             </p>
@@ -35,7 +41,7 @@ export default function Programmes() {
             <Card>
               <StatusBadge variant="planned">Planned</StatusBadge>
               <Link href="/programmes/farmer-empowerment" className="block">
-                <Heading level={3} className="mb-2">Farmer Empowerment &amp; Training</Heading>
+                <Heading level={2} className="mb-2">Farmer Empowerment &amp; Training</Heading>
               </Link>
               <p className="text-textmuted text-sm mb-3">
                 Practical resources, training, agricultural support and community development initiatives for smallholder farmers.
@@ -48,7 +54,7 @@ export default function Programmes() {
             <Card>
               <StatusBadge variant="planned">Planned</StatusBadge>
               <Link href="/programmes/agricultural-education" className="block">
-                <Heading level={3} className="mb-2">Agricultural Education</Heading>
+                <Heading level={2} className="mb-2">Agricultural Education</Heading>
               </Link>
               <p className="text-textmuted text-sm mb-3">
                 Agricultural knowledge, practical training, research, skills development and modern farming education.
@@ -61,7 +67,7 @@ export default function Programmes() {
             <Card>
               <StatusBadge variant="planned">Planned</StatusBadge>
               <Link href="/programmes/agricultural-innovation" className="block">
-                <Heading level={3} className="mb-2">Agricultural Innovation</Heading>
+                <Heading level={2} className="mb-2">Agricultural Innovation</Heading>
               </Link>
               <p className="text-textmuted text-sm mb-3">
                 Appropriate technology, digital agriculture, research partnerships and modern agricultural solutions.
@@ -74,7 +80,7 @@ export default function Programmes() {
             <Card>
               <StatusBadge variant="planned">Planned</StatusBadge>
               <Link href="/programmes/sustainable-agriculture" className="block">
-                <Heading level={3} className="mb-2">Sustainable Agriculture &amp; Climate Resilience</Heading>
+                <Heading level={2} className="mb-2">Sustainable Agriculture &amp; Climate Resilience</Heading>
               </Link>
               <p className="text-textmuted text-sm mb-3">
                 Climate-smart agriculture, soil conservation, water management, environmental sustainability and resilient farming practices.
@@ -87,7 +93,7 @@ export default function Programmes() {
             <Card>
               <StatusBadge variant="planned">Planned</StatusBadge>
               <Link href="/programmes/agricultural-finance" className="block">
-                <Heading level={3} className="mb-2">Agricultural Finance &amp; Economic Empowerment</Heading>
+                <Heading level={2} className="mb-2">Agricultural Finance &amp; Economic Empowerment</Heading>
               </Link>
               <p className="text-textmuted text-sm mb-3">
                 Financial inclusion, agricultural enterprise development and improved access to appropriate financial services.
@@ -100,7 +106,7 @@ export default function Programmes() {
             <Card>
               <StatusBadge variant="planned">Planned</StatusBadge>
               <Link href="/programmes/markets-value-addition" className="block">
-                <Heading level={3} className="mb-2">Markets &amp; Value Addition</Heading>
+                <Heading level={2} className="mb-2">Markets &amp; Value Addition</Heading>
               </Link>
               <p className="text-textmuted text-sm mb-3">
                 Stronger agricultural value chains, market access, post-harvest loss reduction and processing opportunities.
