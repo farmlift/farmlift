@@ -8,9 +8,9 @@ The `test` script is an explicit passing placeholder that prints that no suite i
 
 This repository has no database implementation, migrations, seeds, admin app, authentication, campaign/application workflow, guide commerce, or donation ledger. `DATABASE_SCHEMA.md` is a proposed design. The NardoPay adapter and checkout route are stubs; no completed payment or donation integration is present.
 
-## Vercel deployment is not configured for this repository
+## Custom domain and automated test suite are pending
 
-The Vercel CLI and user-wide agent tools are installed and authenticated. This FarmLift repository has not been linked to a Vercel project or deployed. Linking and deployment remain pending an explicit project deployment task and release review.
+The `farmlift` Vercel project is linked to this repository with `apps/web` as its root directory. Production commit `71f6825` is deployed at `https://farmlift.vercel.app`, and the public homepage returned HTTP 200 on 2026-12-14. No custom domain is configured. The `test` script remains a placeholder; no automated test suite is defined.
 
 ## Repository hygiene
 
