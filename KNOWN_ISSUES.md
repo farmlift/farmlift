@@ -10,7 +10,14 @@ This repository has no database implementation, migrations, seeds, admin app, au
 
 ## Custom domain and automated test suite are pending
 
-The `farmlift` Vercel project is linked to this repository with `apps/web` as its root directory. Production commit `71f6825` is deployed at `https://farmlift.vercel.app`, and the public homepage returned HTTP 200 on 2026-12-14. No custom domain is configured. The `test` script remains a placeholder; no automated test suite is defined.
+The `farmlift` Vercel project is linked to this repository with `apps/web` as its root directory. Production commit `56ec41c` is deployed at `https://farmlift.vercel.app`, and the public homepage returned HTTP 200 on 2026-12-14. No custom domain is configured. The `test` script remains a placeholder; no automated test suite is defined.
+
+- Clean-checkout reproducibility (`git clone` + `pnpm install` + `pnpm run build`)
+  has not been verified in this environment: the local `registry.npmjs.org`
+  endpoint is unreachable (see P0-004-bis evidence). The existing-checkout
+  build is verified passing; the vendored fonts and a11y audit remove the
+  previous font-fetch blocker. Verify from a fresh clone once registry
+  access is available.
 
 ## Repository hygiene
 

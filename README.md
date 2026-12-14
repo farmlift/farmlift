@@ -42,4 +42,4 @@ Farm Lift International is proposed as an international agricultural development
 
 ## Deployment
 
-The Vercel project `farmlift` is linked to this repository with `apps/web` as its root directory. Production deployment `71f6825` is live at [https://farmlift.vercel.app](https://farmlift.vercel.app); an unauthenticated GET to the homepage returned HTTP 200 on 2026-12-14. No custom domain is configured in Vercel.
+The Vercel project `farmlift` is linked to this repository with `apps/web` as its root directory. Production deployment `56ec41c` is live at [https://farmlift.vercel.app](https://farmlift.vercel.app); an unauthenticated GET to the homepage returned HTTP 200 on 2026-12-14. No custom domain is configured in Vercel.
