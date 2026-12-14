@@ -42,4 +42,4 @@ Farm Lift International is proposed as an international agricultural development
 
 ## Deployment
 
-The Vercel CLI and agent tooling are configured at user scope, but this repository has not been linked to a Vercel project or deployed. Project-specific linking and deployment have not been performed.
+The Vercel project `farmlift` is linked to this repository with `apps/web` as its root directory. No deployment has been created yet. The Vercel project currently has no custom domains and has team SSO protection enabled.
