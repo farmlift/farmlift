@@ -3,29 +3,28 @@ import { Container } from "@/app/components/Container";
 import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
 import { Card } from "@/app/components/Card";
-import { Button } from "@/app/components/Button";
 import { Notice } from "@/app/components/Notice";
 
 export const metadata = pageMetadata(
-  "Training Materials — Farm Lift International",
-  "Training materials and agricultural education resources will be made available as programmes are developed and implemented."
+  "Training & Learning — Farm Lift International",
+  "Planned farmer education, agricultural extension, and practical field learning from Farm Lift International."
 );
 
-const products = [
+const learningAreas = [
   {
-    name: "[Product name]",
-    price: "[Price]",
-    description: "[Description]",
+    name: "Farmer education",
+    description:
+      "Planned learning to support farmers with practical knowledge for resilient and productive agriculture.",
   },
   {
-    name: "[Product name]",
-    price: "[Price]",
-    description: "[Description]",
+    name: "Agricultural extension",
+    description:
+      "Future extension activities may connect useful agricultural guidance with the needs and experience of local farming communities.",
   },
   {
-    name: "[Product name]",
-    price: "[Price]",
-    description: "[Description]",
+    name: "Practical field learning",
+    description:
+      "When resources and partnerships are in place, practical training may help farmers explore and apply relevant farming methods.",
   },
 ];
 
@@ -36,39 +35,28 @@ export default function Training() {
         <Container>
           <div className="text-center mb-12">
             <Heading level={1} className="mb-3 text-center mx-auto max-w-2xl">
-              Training Materials
+              Training & Learning
             </Heading>
             <p className="text-textmuted text-sm leading-relaxed">
-              Training materials and agricultural education resources will be made available as programmes are developed and implemented.
+              Farm Lift plans to support farmer education, agricultural extension, and practical field learning. These activities are not yet underway.
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
-            {products.map((product, idx) => (
-              <Card key={idx}>
+            {learningAreas.map((area) => (
+              <Card key={area.name}>
                 <Heading level={2} className="mb-2">
-                  {product.name}
+                  {area.name}
                 </Heading>
                 <p className="text-textmuted text-sm mb-4 flex-1">
-                  {product.description}
+                  {area.description}
                 </p>
-                <div className="mt-auto pt-4 border-t border-border">
-                  <div className="text-sm font-semibold text-textdark mb-2">
-                    {product.price}
-                  </div>
-                  <Button disabled size="sm">
-                    Buy
-                  </Button>
-                  <p className="mt-2 text-[0.8rem] text-textmuted italic">
-                    Payment provider not yet connected. This button will activate once NardoPay integration is complete.
-                  </p>
-                </div>
               </Card>
             ))}
           </div>
 
-          <Notice variant="integrity" title="Information Integrity">
-            No training materials are currently available for purchase. No products, prices, or descriptions exist. All training material offerings are future ambitions subject to verification and partnership.
+          <Notice variant="integrity" title="Planned — not active">
+            No training courses or materials are currently available. These learning areas are plans only and depend on future resources, partnerships, and programme development.
           </Notice>
         </Container>
       </Section>

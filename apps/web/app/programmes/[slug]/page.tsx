@@ -12,7 +12,12 @@ export function generateStaticParams() {
   return programmes.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ slug }: { slug: string }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
   const programme = programmes.find((p) => p.slug === slug);
   if (!programme) {
     return { title: "Programme Not Found" };
