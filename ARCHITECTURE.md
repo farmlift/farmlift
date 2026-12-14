@@ -9,8 +9,10 @@ Browser
   └─ Next.js App Router (apps/web/app)
       ├─ Public pages (about, programmes, regions, contact, resources, etc.)
       ├─ Content modules (apps/web/lib/content)
+      ├─ POST /api/paypal/create
+      │   └─ PayPal sandbox Orders API adapter (apps/web/lib/paypal.ts)
       └─ POST /api/payments/create
-          └─ NardoPay adapter stub (apps/web/lib/nardopay.ts)
+          └─ Legacy endpoint disabled (HTTP 410; NardoPay adapter removed)
 ```
 
 The public pages use local TypeScript content modules for programme and country information. Shared layout components live in `apps/web/app/components/`. Metadata, sitemap, robots rules, and Open Graph image generation are implemented in the app directory.
@@ -21,7 +23,7 @@ Global styles and design tokens are in `apps/web/app/globals.css`. Geist and Gei
 
 ## Payment boundary
 
-`POST /api/payments/create` validates a request and calls `createCheckout`. The NardoPay adapter currently does not make provider requests: it reports that the provider is not configured or throws that the adapter is not implemented. There is no verified webhook or donation reconciliation path. The endpoint must not be represented as a working payment system.
+The PayPal adapter is sandbox-only and refuses to run unless `PAYPAL_ENV=sandbox`. The Orders API create route, donate form, approval redirect, capture, and return/cancel pages are implemented, but end-to-end payment has not been verified because the PayPal sandbox API returned a transport error from this environment. The Donate SDK button is available only when its sandbox hosted button ID is configured; that ID is currently absent. `POST /api/payments/create` is a legacy endpoint that returns HTTP 410; the NardoPay adapter has been removed. There is no verified webhook, persistent donation record, or live payment path.
 
 ## Not implemented
 

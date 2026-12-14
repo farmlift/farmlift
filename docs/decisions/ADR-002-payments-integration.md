@@ -1,5 +1,7 @@
 # ADR-002 — NardoPay Payments Integration
 
+> **Superseded (2026-12-14):** The NardoPay adapter and `/api/payments/create` integration described below were removed. The endpoint now returns HTTP 410. Current implementation status is documented in [ARCHITECTURE.md](../../ARCHITECTURE.md) and [KNOWN_ISSUES.md](../../KNOWN_ISSUES.md); PayPal is sandbox-only and its end-to-end flow remains unverified.
+
 - **Status:** Accepted
 - **Date:** 2026-12-07
 

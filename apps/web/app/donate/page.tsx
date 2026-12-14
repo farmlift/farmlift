@@ -5,58 +5,62 @@ import { Heading } from "@/app/components/Heading";
 import { Card } from "@/app/components/Card";
 import { Button } from "@/app/components/Button";
 import { Notice } from "@/app/components/Notice";
+import { SandboxDonationForm } from "./SandboxDonationForm";
+import { connection } from "next/server";
+import { Suspense } from "react";
+import { PayPalDonateSdkButton } from "./PayPalDonateSdkButton";
 
 export const metadata = pageMetadata(
   "Donate — Farm Lift International",
   "Farm Lift International is pre-operational. Donation channels will be published once the organisation is established and operational."
 );
 
-export default function Donate() {
-  return (
-    <div className="flex flex-col flex-1">
-      <Section bg="white" py="16">
-        <Container>
-          <div className="text-center mb-12">
-            <Heading level={1} className="mb-3 text-center mx-auto max-w-2xl">
-              Support Farm Lift International
-            </Heading>
-            <p className="text-textmuted text-sm leading-relaxed">
-              Farm Lift International is pre-operational. Donation channels will be published once the organisation is established and operational.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-6 mb-12">
-            <Card>
-              <Heading level={2} className="mb-2">One-time donation</Heading>
-              <p className="text-textmuted text-sm mb-4">
-                Make a single contribution to support farmer empowerment, agricultural education, and sustainable agriculture programmes across East Africa.
-              </p>
-              <Button disabled size="md">
-                Continue to secure checkout
-              </Button>
-              <p className="mt-2 text-[0.8rem] text-textmuted italic">
-                Payment provider not yet connected. This button will activate once NardoPay integration is complete.
-              </p>
-            </Card>
-            <Card>
-              <Heading level={2} className="mb-2">Recurring donation</Heading>
-              <p className="text-textmuted text-sm mb-4">
-                Set up a recurring contribution to provide sustained support for agricultural development programmes. Frequency and amount to be confirmed when the donation platform is live.
-              </p>
-              <Button disabled size="md">
-                Continue to secure checkout
-              </Button>
-              <p className="mt-2 text-[0.8rem] text-textmuted italic">
-                Payment provider not yet connected. This button will activate once NardoPay integration is complete.
-              </p>
-            </Card>
-          </div>
-
-          <Notice variant="integrity" title="Information Integrity">
-            No donation platform is currently operational. No donation amounts, payment methods, or donor records exist. All fundraising capabilities are future ambitions subject to verification and partnership.
-          </Notice>
-        </Container>
-      </Section>
-    </div>
+async function DonateContent() {
+  await connection();
+  const sandbox = process.env.PAYPAL_ENV === "sandbox";
+  const hostedButtonId = process.env.PAYPAL_DONATE_HOSTED_BUTTON_ID_SANDBOX;
+  return sandbox ? (
+    <>
+      <p className="text-textmuted text-sm leading-relaxed text-center mb-12">
+        <span className="mr-2 rounded bg-amber-100 px-2 py-1 font-semibold text-amber-900">SANDBOX TEST</span>
+        This test checkout uses PayPal Sandbox only. No real money will move.
+      </p>
+      <div className="grid gap-6 md:grid-cols-2">
+        <Card>
+          <Heading level={2} className="mb-2">Sandbox Orders API test</Heading>
+          <p className="text-textmuted text-sm">Try the PayPal Sandbox order, approval and capture flow using a Sandbox buyer account.</p>
+          <SandboxDonationForm />
+        </Card>
+        <Card>
+          <Heading level={2} className="mb-2">PayPal Donate SDK</Heading>
+          {hostedButtonId ? (
+            <PayPalDonateSdkButton hostedButtonId={hostedButtonId} />
+          ) : (
+            <p className="text-textmuted text-sm">Sandbox Donate button setup is pending. Add a sandbox hosted button ID in local environment settings to enable the SDK.</p>
+          )}
+        </Card>
+      </div>
+    </>
+  ) : (
+    <>
+      <p className="text-textmuted text-sm leading-relaxed text-center mb-12">Farm Lift International is pre-operational. Donation channels will be published once the organisation is established and operational.</p>
+      <div className="grid md:grid-cols-2 gap-6 mb-12">
+        {["One-time donation", "Recurring donation"].map((title) => <Card key={title}>
+          <Heading level={2} className="mb-2">{title}</Heading>
+          <p className="text-textmuted text-sm mb-4">Donation options will be published once the organisation is established and operational.</p>
+          <Button disabled size="md">Donations are not yet available</Button>
+        </Card>)}
+      </div>
+      <Notice variant="integrity" title="Information Integrity">
+        No donation platform is currently operational. No donation amounts, payment methods, or donor records exist. All fundraising capabilities are future ambitions subject to verification and partnership.
+      </Notice>
+    </>
   );
+}
+
+export default function Donate() {
+  return <div className="flex flex-col flex-1"><Section bg="white" py="16"><Container>
+    <Heading level={1} className="mb-3 text-center mx-auto max-w-2xl">Support Farm Lift International</Heading>
+    <Suspense fallback={<p className="text-center text-textmuted">Donations are not yet available.</p>}><DonateContent /></Suspense>
+  </Container></Section></div>;
 }
