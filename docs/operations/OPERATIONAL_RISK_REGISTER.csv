@@ -1,0 +1,8 @@
+risk_id,risk,observed_context,impact,mitigation,status
+OR-01,Public copy implies an unimplemented service,No application/database/asset workflows,False expectations and privacy exposure,Use focus/inquiry wording; implement only after service readiness,Open
+OR-02,Guide catalog claims conflict with available files,Attachment states 18 guides; four candidate PDFs found in earlier review,Incorrect pricing or selling incomplete/unlicensed files,Reconcile authoritative catalog and full approvals,Open
+OR-03,Unverified asset ownership or condition,No asset register in app,Loss/safety/maintenance issues,Inventory custody/title/condition/safety before allocation,Open
+OR-04,Country reference treated as operation,Countries module is explicitly reference-only,Misleading local service promise,Require country evidence and review before publication,Open
+OR-05,CRM collects sensitive data without controls,No CRM/auth/backend,Privacy/security harm,Do not collect until secure backend and governance exist,Open
+OR-06,Payment capabilities overclaimed,One-time USD PayPal flow; no ledger/webhook/multi-method verification,Donor confusion/reconciliation risk,Keep method-specific labels; verify methods and complete lifecycle,Open
+OR-07,Outcome claims lack measurement evidence,Impact page says reporting framework developing,Reputational and regulatory harm,Require indicator/source/consent/reviewer before publication,Open

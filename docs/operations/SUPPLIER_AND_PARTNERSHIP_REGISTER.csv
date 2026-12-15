@@ -1,0 +1,5 @@
+record_type,records_found_in_app,verified_relationships,workflow_status,public_display_rule
+Supplier,No supplier catalog/CRM,No supplier record verified,No procurement workflow,Do not name suppliers or imply endorsement
+Institutional partner,No partner CRM or agreement registry,No relationship verified in repository,Static inquiry page only,Do not display partner logos/names without agreement and permission
+Supporter/sponsor,No CRM register,No supporting relationship verified in app,No tracking workflow,No names or amounts without consent and records
+Contact/inquiry,Public social links only,No form submission store,No ticket/case system,Call it an inquiry channel only

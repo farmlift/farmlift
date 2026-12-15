@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="title desc">
+  <title id="title">Illustration of collaborative agricultural learning</title>
+  <desc id="desc">An original illustration of two generic adults discussing a crop plan near a small field. The people are fictional and do not represent Farm Lift participants.</desc>
+  <rect width="900" height="620" rx="12" fill="#e7efe1"/><path d="M0 332q150-112 306-20t294-18q154-106 300 2v324H0Z" fill="#719064"/><path d="M0 429q193-95 362-7t306-8q134-73 232 4v190H0Z" fill="#416c48"/>
+  <path d="M87 478q211-78 394-4t381-9" fill="none" stroke="#d5b56e" stroke-width="11" opacity=".9"/>
+  <g transform="translate(254 177)"><circle cx="88" cy="68" r="37" fill="#825c43"/><path d="M54 63q9-47 70-31l18 30-55-9-34 18z" fill="#3a6948"/><path d="M50 120h78l34 144H17z" fill="#e3c77d"/><path d="m42 248-31 129m101-129 40 129" stroke="#3c3c31" stroke-width="25" stroke-linecap="round"/><path d="m50 142-49 76m127-73 37 59" stroke="#825c43" stroke-width="19" stroke-linecap="round"/></g>
+  <g transform="translate(470 202)"><circle cx="88" cy="68" r="37" fill="#573e32"/><path d="M54 60q13-49 73-27l17 30-49-6-38 14z" fill="#87623e"/><path d="M50 120h78l34 144H17z" fill="#d3a85e"/><path d="m42 248-31 129m101-129 40 129" stroke="#3c3c31" stroke-width="25" stroke-linecap="round"/><path d="m50 142-49 76m127-73 37 59" stroke="#573e32" stroke-width="19" stroke-linecap="round"/><path d="M160 167 214 133" fill="none" stroke="#e9d396" stroke-width="8" stroke-linecap="round"/><rect x="198" y="86" width="98" height="69" rx="7" fill="#f8f4e9" stroke="#315b3b" stroke-width="6"/><path d="M218 112h56M218 130h40" stroke="#879c75" stroke-width="6" stroke-linecap="round"/></g>
+  <circle cx="742" cy="119" r="54" fill="#dfba6a" opacity=".85"/>
+</svg>

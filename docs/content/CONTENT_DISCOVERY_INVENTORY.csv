@@ -1,0 +1,17 @@
+route,source,content_status,verified_limit,action
+/,apps/web/app/page.tsx,Published,Positioning and routes only; no verified impact metrics,Replace hero CTA and add links to working routes
+/about,apps/web/app/about/page.tsx,Published,LLC identity and focus areas; no documented delivery metrics,Align to brand line and expand technology/resource wording
+/programmes,apps/web/app/programmes/page.tsx,Published,Static areas of focus; no application workflow,Keep descriptions as focus areas
+/programmes/[slug],apps/web/app/programmes/[slug]/page.tsx,Published,Static descriptions,Do not imply application availability
+/regions,apps/web/app/regions/page.tsx,Published,Geographic reference only beyond stated US/East Africa scope,Keep country list caveat
+/regions/[slug],apps/web/app/regions/[slug]/page.tsx,Published,Country routes are not evidence of operations,Do not add country-specific service claims
+/resources,apps/web/app/resources/page.tsx,Status page,Library is in development; no guide catalogue,Keep unavailable state clear
+/impact,apps/web/app/impact/page.tsx,Status page,No impact data present,Do not add statistics or stories
+/contact,apps/web/app/contact/page.tsx,Published,Public social channels; no message submission form,Call channels social links only
+/donate,apps/web/app/donate/page.tsx,Environment-dependent,One-time USD PayPal path; expanded methods/ledger not verified,Preserve mode and legal disclosures
+/products,apps/web/app/products/page.tsx,Published,Product inquiry via Instagram; no online product order flow,Do not present product checkout
+/giveaway,apps/web/app/giveaway/page.tsx,Published,Event details only; no application/registration path,Do not imply entry submission
+/news,apps/web/app/news/page.tsx,Published,Static announcements; not CMS-managed,Check dates and status when source records available
+/training,apps/web/app/training/page.tsx,Published,Training information; no booking/submission API,Keep contact inquiry path
+/partnerships,apps/web/app/partnerships/page.tsx,Published,Inquiry via contact route; no submission API,No fabricated partner names
+/get-involved,apps/web/app/get-involved/page.tsx,Published,Links to products/social/contact,No volunteer signup workflow

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="title desc">
+  <title id="title">Illustration of a small-farm irrigation system</title>
+  <desc id="desc">An original schematic-style illustration of a water tank, pipe, drip lines, and crops. It does not depict a specific Farm Lift installation.</desc>
+  <defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#e5efe0"/><stop offset="1" stop-color="#f7eedb"/></linearGradient></defs>
+  <rect width="900" height="620" rx="12" fill="url(#bg)"/><circle cx="719" cy="123" r="61" fill="#dfba6a" opacity=".85"/>
+  <path d="M0 354q132-94 275-8t252-16q167-104 373 3v287H0Z" fill="#71936a"/><path d="M0 415q178-93 338-6t294-2q146-78 268-10v223H0Z" fill="#4e754d"/>
+  <g transform="translate(126 145)"><path d="M0 56h142v223H0z" fill="#d5dfcf" stroke="#315b3b" stroke-width="8"/><path d="M18 77h107v182H18z" fill="#80b1ab"/><path d="M0 80 70 0l72 80" fill="#3c6847" stroke="#315b3b" stroke-width="8"/><path d="M142 208h87v21h-87" fill="none" stroke="#315b3b" stroke-width="14"/></g>
+  <path d="M355 375v-99h285v99M359 315h277" fill="none" stroke="#334f38" stroke-width="16" stroke-linejoin="round"/><g fill="#82bbaa"><path d="M385 330q-22 31 0 49 22-18 0-49z"/><path d="M456 330q-22 31 0 49 22-18 0-49z"/><path d="M527 330q-22 31 0 49 22-18 0-49z"/><path d="M598 330q-22 31 0 49 22-18 0-49z"/></g>
+  <g fill="#c5a759"><path d="M30 536h780" stroke="#d1bc73" stroke-width="8"/><path d="M70 525q-16-72 12-111 30 37 15 111z"/><path d="M120 526q-7-84 34-110 21 50-18 110z"/><path d="M747 525q-16-72 12-111 30 37 15 111z"/><path d="M695 526q-7-84 34-110 21 50-18 110z"/></g>
+</svg>

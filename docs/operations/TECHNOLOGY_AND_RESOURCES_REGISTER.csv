@@ -1,0 +1,7 @@
+resource_id,category,evidence,availability,verification_needed
+RES-01,Agricultural technology,Approved-in-principle focus,Not verified as stock or deployed service,Item/model/ownership/vendor/compatibility/safety
+RES-02,Farm equipment and machinery,Approved-in-principle focus; public giveaway mentions tractors,General inventory unknown,Per-item custody/condition/maintenance/location/title
+RES-03,Seeds and tools,Website content and product description,Commercial product distinct from farmer support inventory,SKU/stock/source/procurement/allocation/receipts
+RES-04,Irrigation and water systems,No delivery records found,Not verified,Models/partners/installation/service capability
+RES-05,Digital resources and guides,Four local candidate PDF files reviewed selectively,No approved catalog or secure delivery,Full editorial/rights/catalog approval
+RES-06,Packhouse/storage/distribution,Operating division proposed,No current facility or capacity evidence,Location/capacity/permits/operating model

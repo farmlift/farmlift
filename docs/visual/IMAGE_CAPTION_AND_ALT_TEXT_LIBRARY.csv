@@ -1,0 +1,10 @@
+template_id,media_type,alt_text_template,caption_template,required_evidence
+farmer_work,photo,"[Describe visible action, tools, and relevant setting]","[Verified activity] by [consenting/identified person if approved] in [verified location]; [source context].",Image inspection; consent; date/location; activity and Farm Lift relationship
+technology,photo,"[Name visible tool/device only if confidently identifiable] being used for [visible task]","[Verified equipment/technology] supports [documented purpose] at [verified location].",Image inspection; equipment verification; location; use context
+training,photo,"[Describe who is visibly doing what without guessing identities]","[Documented training activity] on [topic], [date/location if verified].",Event record; participants' consent; topic and date
+product,photo,"[Accurate visible product and package details]","[Current approved product name and package details].",Current packaging; product owner approval; rights
+guide,cover,"Cover of [verified publication title and edition]","[Approved guide title], [edition/date].",Final approved PDF; matching cover; rights
+illustrative_landscape,original vector,"Illustration of a generic small-farm landscape with crops and irrigation lines.","Illustrative artwork; not documentary Farm Lift photography or a verified activity.",Maintain visible illustration caption; never identify fictional people/place as Farm Lift
+illustrative_irrigation,original vector,"Illustration of a small-farm water tank and drip irrigation system.","Schematic illustration; no specific Farm Lift installation is shown.",Maintain visible schematic caption; never claim deployed equipment
+illustrative_soil,original vector,"Teaching illustration of crop roots and layered soil.","Educational illustration; not soil-sample or Farm Lift field measurement data.",Maintain visible educational caption; no measured results
+illustrative_learning,original vector,"Illustration of two fictional farmers discussing a crop plan.","Fictional illustrative scene; the people do not represent Farm Lift participants.",Maintain visible fictional-scene caption; no beneficiary or event claims

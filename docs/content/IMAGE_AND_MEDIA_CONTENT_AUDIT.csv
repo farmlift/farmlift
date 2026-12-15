@@ -1,0 +1,6 @@
+location,observed_media,status,action
+apps/web/public/,Framework utility SVG icons only,No approved Farm Lift photography or video found,Request licensed/provenance-known assets and consent records
+apps/web/app/page.tsx,Decorative CSS hero art,Illustration; not a farm photo,Keep decorative and do not describe as real activity
+apps/web/app/programmes/,No local images,No program media found,Do not imply field activity through stock media
+apps/web/app/products/,No product pack image in public assets,Product page uses text only,Add only owner-approved product image with usage rights and accurate alt text
+apps/web/app/news/,Static text cards,No photo/story media records,Do not create farmer stories or testimonial captions

@@ -4,6 +4,7 @@ import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
 import { Card } from "@/app/components/Card";
 import { Notice } from "@/app/components/Notice";
+import { IllustrationFigure } from "@/app/components/IllustrationFigure";
 
 export const metadata = pageMetadata(
   "About Farm Lift International",
@@ -24,7 +25,9 @@ export default function About() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6 mb-12">
+          <div className="grid items-stretch gap-6 mb-12 lg:grid-cols-[.9fr_1.1fr]">
+            <IllustrationFigure id="irrigationTechnology" className="min-h-72" />
+            <div className="grid gap-6 sm:grid-cols-2">
             <Card>
               <Heading level={2} className="mb-2">Our Focus</Heading>
               <ul className="list-disc pl-5 text-textmuted text-sm leading-relaxed space-y-2">
@@ -37,10 +40,11 @@ export default function About() {
               <Heading level={2} className="mb-2">Our Work</Heading>
               <ul className="list-disc pl-5 text-textmuted text-sm leading-relaxed space-y-2">
                 <li>Farmer support and practical training</li>
-                <li>Access to seeds and tools</li>
+                <li>Agricultural technology, resources, seeds, and equipment access</li>
                 <li>Product sales that help fund small-farm support</li>
               </ul>
             </Card>
+            </div>
           </div>
 
           <Card bg="warmcream" shadow={false} padded>
@@ -53,8 +57,8 @@ export default function About() {
             </ul>
           </Card>
 
-          <Notice variant="info" title="Empowering Farmers. Transforming East Africa.">
-            Farm Lift International provides practical training on sustainable farming, crops, poultry, and livestock, and helps farmers obtain seeds and tools.
+          <Notice variant="info" title="Farms feed us. We lift them.">
+            Farm Lift International focuses on practical training, agricultural technology and resources, and access to seeds and equipment. Specific services and outcomes are described only where they are verified.
           </Notice>
         </Container>
       </Section>

@@ -1,0 +1,11 @@
+decision_id,decision,status,division,implementation_state
+01,Adopt five operating divisions,Approved in principle,All,No org chart/admin integration yet
+02,Prioritise technology and practical farm resources,Approved in principle,Farm Support & Technology,No verified asset inventory/deployment records
+03,Prioritise small-scale and family farms,Approved in principle,Farm Support & Technology; Agricultural Development,No eligibility policy implemented
+04,Establish transparent farmer-selection procedures,Approved in principle,Farm Support & Technology; Agricultural Development,No application/review system
+05,Establish equipment and asset management,Approved in principle,Farm Support & Technology; Farm Infrastructure & Markets,No asset system
+06,Establish Farm Lift Knowledge,Approved in principle,Farm Knowledge,No live guide catalog/sale/delivery
+07,Formalise packhouse and distribution operations,Approved in principle,Farm Infrastructure & Markets,No verified site/capacity
+08,Establish partnership and procurement controls,Approved in principle,Farm Partnerships & Resource Mobilisation,No supplier/partner records
+09,Adopt separate financial controls,Approved in principle,All divisions,No accounting integration/policy implementation
+10,Establish impact reporting,Approved in principle,All,No impact database/reporting framework

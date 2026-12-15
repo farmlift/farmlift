@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/programmes`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/regions`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
+    { url: `${baseUrl}/search`, lastModified: now, changeFrequency: "monthly", priority: 0.3 },
     { url: `${baseUrl}/donate`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
     { url: `${baseUrl}/training`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
     { url: `${baseUrl}/impact`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },

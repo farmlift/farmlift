@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "check": "pnpm run lint && node scripts/a11y-audit.mjs",
+    "ui:review": "node scripts/ui-review.mjs",
     "test": "echo \"No test suite defined; see KNOWN_ISSUES.md\" && exit 0"
   },
   "dependencies": {

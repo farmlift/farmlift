@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="title desc">
+  <title id="title">Illustration of crops and layered soil</title>
+  <desc id="desc">A teaching illustration of crop roots and soil layers, not a soil sample or measured Farm Lift field result.</desc>
+  <rect width="900" height="620" rx="12" fill="#f3efdf"/><circle cx="730" cy="125" r="62" fill="#e4bd68"/>
+  <path d="M0 279q184-78 342-1t280-9q135-72 278-8v359H0Z" fill="#6b8d59"/><path d="M0 348q170-32 330 5t298-4q140-29 272 1v131H0Z" fill="#9e704b"/><path d="M0 480q175-22 337 0t291-2q139-16 272 1v141H0Z" fill="#644e3b"/>
+  <g fill="none" stroke="#ddbd7d" stroke-width="10" stroke-linecap="round"><path d="M424 270q-2 74-39 121t-28 104"/><path d="M425 314q35 31 72 35t58 39"/><path d="M408 359q-44 21-70 68"/><path d="M478 283q2 72 43 113t36 94"/></g>
+  <g fill="#315d3d"><path d="M403 284q-5-111 12-169 32 66 15 163z"/><path d="M418 217q-62-52-84-96 68 19 94 76z"/><path d="M438 209q49-65 93-88-20 73-84 111z"/><path d="M478 288q-8-113 10-162 33 63 16 158z"/><path d="M494 231q-61-48-81-88 66 16 91 68z"/><path d="M510 213q53-58 90-77-24 64-79 102z"/></g>
+  <g fill="#e1c98d" opacity=".66"><circle cx="150" cy="414" r="6"/><circle cx="220" cy="459" r="5"/><circle cx="707" cy="404" r="6"/><circle cx="770" cy="459" r="5"/><circle cx="185" cy="535" r="5"/><circle cx="721" cy="562" r="6"/></g>
+</svg>

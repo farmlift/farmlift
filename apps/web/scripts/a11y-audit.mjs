@@ -11,6 +11,7 @@ const routes = [
   "/programmes",
   "/regions",
   "/contact",
+  "/search",
   "/donate",
   "/training",
   "/impact",

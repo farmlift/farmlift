@@ -1,0 +1,10 @@
+page,visual_direction,approved_asset_available,publication_rule
+/,Small-farm landscape artwork (illustrative draft),Yes — original vector illustration,Visible caption states artwork is illustrative and not documentary; replace only with rights-cleared media
+/about,Generic irrigation and farmer-learning artwork (illustrative draft),Yes — original vector illustration,Illustration does not represent a Farm Lift deployment or participant
+/programmes/,Topic-matched irrigation soil and learning artwork (illustrative draft),Yes — original vector illustration,Artwork is decorative/educational; no active local service implied
+/regions/,Map or regional media only after country scope is verified,No,Do not infer country operations from reference slugs
+/products,Approved current product packaging,Candidate files outside repo only,Owner approval and rights check before public use
+/resources,Soil and crops teaching illustration (illustrative draft),Yes — original vector illustration,Not a guide or field measurement; knowledge library remains in development
+/impact,Verified activity and outcome evidence,No,No stock success stories or invented metrics
+/news,News-specific image with date/credit,No,Use only source-linked and rights-cleared media
+/contact,No decorative documentary image required,No,Keep page usable without unavailable assets

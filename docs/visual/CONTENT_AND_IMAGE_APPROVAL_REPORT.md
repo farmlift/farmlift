@@ -1,0 +1,5 @@
+# Content and image approval report
+
+Status: **Illustrative draft artwork implemented; no documentary images or captions approved**. Four original SVG illustrations are listed in `apps/web/lib/content/media.ts` and used on the homepage, About, Programmes, and Resources pages. Each figure has descriptive alt text and a visible caption. The scenes are explicitly not actual Farm Lift activities, participants, installations, or measurements. Candidate guide covers, product images, and PDFs remain outside the repository and require content, rights, and publication approval. Third-party reference photos are not approved Farm Lift evidence.
+
+No files were copied from Downloads into the public app. No visual claim is made that a pictured person, farm, tool, or outcome belongs to Farm Lift. Documentary image selection remains blocked on authentic assets and documented permission. Attempted AI image generation was unavailable because the connected Vercel AI Gateway returned a billing requirement; no generated images were produced.

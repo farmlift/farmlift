@@ -1,36 +1,27 @@
 # Farm Lift website architecture
 
-## Runtime
+Architecture inspection date: 2026-12-15. This file replaces a stale description that incorrectly called the checkout sandbox-only and the repository undeployed. `KNOWN_ISSUES.md` contains operational limitations and deployment evidence; environment secrets are never documented here.
 
-`apps/web` is a standalone Next.js 16 application using the App Router, React 19, TypeScript, Tailwind CSS 4, and pnpm. Its public route tree is under `apps/web/app/`.
+## Runtime and routes
 
-```text
-Browser
-  └─ Next.js App Router (apps/web/app)
-      ├─ Public pages (about, programmes, regions, contact, resources, etc.)
-      ├─ Content modules (apps/web/lib/content)
-      ├─ POST /api/paypal/create
-      │   └─ PayPal sandbox Orders API adapter (apps/web/lib/paypal.ts)
-      └─ POST /api/payments/create
-          └─ Legacy endpoint disabled (HTTP 410; NardoPay adapter removed)
-```
+`apps/web` is a standalone Next.js 16.5.1 App Router application using React 19, TypeScript, Tailwind CSS 4, and pnpm. Public pages are under `apps/web/app/`; shared UI is under `apps/web/app/components/`; program and geographic reference content is stored in static TypeScript modules under `apps/web/lib/content/`. Local Geist font files are loaded with `next/font/local`.
 
-The public pages use local TypeScript content modules for programme and country information. Shared layout components live in `apps/web/app/components/`. Metadata, sitemap, robots rules, and Open Graph image generation are implemented in the app directory.
+The app includes route-level metadata, `sitemap.ts`, `robots.ts`, and an Open Graph image generator. It does not have locale route variants or a content-managed publishing system.
 
-## Fonts and styling
+## Data and backend
 
-Global styles and design tokens are in `apps/web/app/globals.css`. Geist and Geist Mono are local variable font files under `apps/web/app/fonts/`, loaded through `next/font/local`. The production build therefore does not fetch fonts from Google at build time.
+There is no connected database, SQL migration or seed set, authentication, administrator dashboard, CMS, farmer application workflow, guide catalogue/store, newsletter service, media library, private file delivery, or application/donation ledger in this repository. `DATABASE_SCHEMA.md` is a proposal only. Static TypeScript route content is not a database-backed service.
+
+API routes include `POST /api/paypal/create` and a legacy `POST /api/payments/create` endpoint documented as disabled. No CMS or application endpoints are present.
 
 ## Payment boundary
 
-The PayPal adapter is sandbox-only and refuses to run unless `PAYPAL_ENV=sandbox`. The Orders API create route, donate form, approval redirect, capture, and return/cancel pages are implemented, but end-to-end payment has not been verified because the PayPal sandbox API returned a transport error from this environment. The Donate SDK button is available only when its sandbox hosted button ID is configured; that ID is currently absent. `POST /api/payments/create` is a legacy endpoint that returns HTTP 410; the NardoPay adapter has been removed. There is no verified webhook, persistent donation record, or live payment path.
+`apps/web/lib/paypal.ts` implements PayPal Orders API create/capture in USD and selects Sandbox or Live from server environment configuration. `apps/web/app/donate/page.tsx` presents one-time contribution checkout and a live LLC/not-tax-deductible notice when configured for live mode. The Sandbox Donate SDK is conditional on a sandbox hosted-button ID. See `KNOWN_ISSUES.md` for the last recorded production verification and outstanding webhook, ledger, refund, recurring, product checkout, and expanded checkout limitations. Never place secret values in source, docs, or client bundles.
 
-## Not implemented
+The presence of live configuration is not evidence that every buyer payment method is eligible or that the entire product, recurring, refund, or reconciliation lifecycle is implemented.
 
-There is no database connection, SQL migration or seed set, admin application, authentication system, campaign/application backend, guide store, order ledger, beneficiary records, or donation ledger in this repository snapshot. `DATABASE_SCHEMA.md` describes a proposal, not a deployed or implemented schema.
+## Deployment and verification
 
-## Verification and deployment
+Recent repository history includes the P0-027 release and metadata follow-up commits. `KNOWN_ISSUES.md` records the Vercel alias, production commit, and verification limits. This checkout's Vercel project association and deployed environment are not inferred from Git alone. Verify deployment state from current Vercel/Git evidence before relying on it.
 
-`pnpm run lint` runs ESLint. `pnpm run build` has been verified to complete using the local fonts. `pnpm run check` runs lint and a Playwright/Axe audit on 14 public routes; the current audit passes with zero violations. `pnpm run test` is a placeholder and does not run a test suite.
-
-The Vercel CLI, agent plugin, and user-wide MCP connection are configured. This repository is not linked to a Vercel project and has not been deployed.
+The `apps/web` scripts provide lint, build, an accessibility check, and a placeholder test script. The placeholder exits successfully without running a test suite.

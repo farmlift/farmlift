@@ -1,0 +1,5 @@
+region,country_or_location,evidence_type,status,public_claim_allowed
+United States,Blaine Minnesota,Website identifies LLC base,Verified as stated public base,Yes: based in Blaine Minnesota
+United States,Other states,Website product copy states shipping to 50 states,Product shipping scope only; not operational office/service coverage,Do not claim field/program operation
+East Africa,Regional phrase,Website describes work across East Africa,Regional scope stated; country coverage not verified,Use regional wording with no country-specific commitments
+East Africa,Country slugs in app,Static geographic reference module,Reference only; not evidence of operations,Do not claim local presence/services

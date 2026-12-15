@@ -1,0 +1,6 @@
+candidate_query_cluster,observed_terms,source_or_basis,intent_hypothesis,current_page,confidence,guardrail
+Farm Lift identity,agricultural support for farms; small and family farms,Existing site wording and owner-approved direction,Understand organization,/about,Low; no query data,No unsupported outcome promises
+Training,farmer training; agricultural education; training and technical assistance,USDA NIFA program language and current training page,Find training,/training,Low; no query data,Do not imply open enrollment or availability
+Mechanization,agricultural mechanization; farm equipment access; sustainable mechanization,FAO Rwanda page and approved-in-principle focus,Find technology or equipment,/programmes,Low; high operational risk,No country or equipment availability claim
+Farm guides,small farm business planning; soil health; tractor maintenance,Local candidate PDF topics and university extension content,Find practical guide,/resources,Low; catalog not approved,No listing/sales until full publication and rights review
+Product,Mateera watermelon seeds; ready-to-eat watermelon seeds,Existing product page text,Product inquiry,/products,Low; no query data,No online purchase claim

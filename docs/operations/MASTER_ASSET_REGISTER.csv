@@ -1,0 +1,7 @@
+asset_id,asset,source,verified_status,site_or_system_status,required_controls
+AST-01,Mateera watermelon seed product,Public product description,Product page describes one size and origin/packing/shipping,No online order/inventory system,Approved SKU/price/stock/packaging/shipping/refunds
+AST-02,Tractors in giveaway,Public giveaway page says 10 tractors,Quantity/event claim is published; asset custody/selection not evidenced in app,No registration or recipient workflow,Serial numbers/title/custody/condition/selection/receipt records
+AST-03,Four guide PDF candidates,User Downloads outside repository,Selected pages inspected in prior review only,Not catalogued for sale/public delivery,Editorial completeness/copyright/legal/specialist approval
+AST-04,Guide cover image candidates,User Downloads outside repository,Visual candidates; rights/accuracy unverified,Not in public app,Creator/license/content matching/approval
+AST-05,Product package image candidates,User Downloads outside repository,Candidate visual files; package accuracy/rights unverified,Not in public app,Product owner/label accuracy/creator/license approval
+AST-06,Packhouse/processing assets,None found in repository inspection,Not evidenced,No asset records,Asset register/ownership/site/capacity/maintenance/safety

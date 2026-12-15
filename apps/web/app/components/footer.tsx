@@ -26,7 +26,7 @@ export function Footer() {
             <span className="text-lg font-semibold tracking-[-0.03em]">Farm Lift International</span>
           </Link>
           <p className="eyebrow mt-5 text-[#f4d787]">Agriculture Support</p>
-          <p className="mt-4 max-w-sm text-[1.05rem] leading-relaxed text-white/80">Empowering Farmers. Transforming East Africa.</p>
+          <p className="mt-4 max-w-sm text-[1.05rem] leading-relaxed text-white/80">Farms feed us. We lift them.</p>
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/60">Farm Lift International is a corporate LLC based in Blaine, Minnesota.</p>
         </div>
         <LinkGroup title="Explore" links={exploreLinks} />

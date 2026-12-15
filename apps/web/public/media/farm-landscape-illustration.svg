@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 960" role="img" aria-labelledby="title desc">
+  <title id="title">Illustration of a thriving small farm landscape</title>
+  <desc id="desc">An original flat editorial illustration of planted rows, hills, trees, irrigation, and two generic farmers working together.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dbe9d8"/><stop offset="1" stop-color="#f2e7c8"/></linearGradient>
+    <linearGradient id="field" x2="0.2" y2="1"><stop stop-color="#80a968"/><stop offset="1" stop-color="#315d3b"/></linearGradient>
+    <pattern id="grain" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="3" cy="6" r="1" fill="#fff" opacity=".18"/><circle cx="24" cy="22" r="1" fill="#233c2c" opacity=".11"/></pattern>
+  </defs>
+  <rect width="1440" height="960" fill="url(#sky)"/>
+  <circle cx="1120" cy="184" r="88" fill="#e6bd66" opacity=".85"/>
+  <path d="M0 466Q186 338 365 438t346-29q182-130 362 4t367-22v290H0Z" fill="#77946b"/>
+  <path d="M0 548q196-143 401-39t371-18q201-132 369 6t299-12v475H0Z" fill="#597a54"/>
+  <path d="M0 660q243-135 481-24t423-25q218-121 536-7v356H0Z" fill="url(#field)"/>
+  <path d="M0 660q243-135 481-24t423-25q218-121 536-7v356H0Z" fill="url(#grain)"/>
+  <g fill="#34583b" opacity=".8">
+    <path d="M101 510h20v104h-20z"/><circle cx="111" cy="488" r="46"/><circle cx="82" cy="510" r="28"/><circle cx="140" cy="516" r="30"/>
+    <path d="M1280 470h22v116h-22z"/><circle cx="1291" cy="446" r="52"/><circle cx="1258" cy="471" r="31"/><circle cx="1327" cy="476" r="32"/>
+    <path d="M1170 534h15v76h-15z"/><circle cx="1178" cy="516" r="35"/>
+  </g>
+  <g fill="none" stroke="#d0b96f" stroke-width="9" opacity=".75">
+    <path d="M-40 826Q390 683 784 731t702-44"/><path d="M-30 893Q395 741 802 801t675-40"/><path d="M-25 956Q411 812 826 869t642-34"/>
+  </g>
+  <g fill="none" stroke="#b9d7c3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M180 754h940" stroke="#344f40" stroke-width="15" opacity=".86"/>
+    <path d="M220 746v-54m300 54v-74m300 74v-68m260 68v-52" stroke="#344f40" stroke-width="13"/>
+    <path d="M211 682q-36-56-57-68m83 66q32-61 57-72m236 67q-39-61-57-76m88 72q31-61 56-72m242 67q-39-58-57-72m88 70q30-58 55-68m225 66q-34-52-54-66m83 66q28-53 49-64" stroke-width="8" opacity=".85"/>
+  </g>
+  <g fill="#e2c477" stroke="#edf3df" stroke-width="5">
+    <circle cx="154" cy="611" r="7"/><circle cx="299" cy="606" r="7"/><circle cx="462" cy="596" r="7"/><circle cx="578" cy="598" r="7"/><circle cx="742" cy="600" r="7"/><circle cx="854" cy="602" r="7"/><circle cx="1026" cy="606" r="7"/><circle cx="1143" cy="614" r="7"/>
+  </g>
+  <g fill="#365c43" stroke="#e8d49c" stroke-width="5">
+    <path d="M360 675h100v-72h-100z"/><path d="M374 603v-34h72v34" fill="#d6e4d2"/><circle cx="383" cy="684" r="18"/><circle cx="439" cy="684" r="18"/>
+    <path d="M453 616h31v-18h-31z" fill="#d6e4d2"/>
+  </g>
+  <g transform="translate(760 470)">
+    <path d="M42 189h184l-20 54H64z" fill="#b58b4b"/><path d="M76 117h95l24 76H60z" fill="#e9c57a"/><path d="M89 87q27-28 56 0l18 44H81z" fill="#775c3b"/><circle cx="124" cy="66" r="31" fill="#754e38"/><path d="M94 64q7-43 61-30l16 26-47-8-30 17z" fill="#315c3c"/>
+    <path d="M72 131 23 202" stroke="#754e38" stroke-width="18" stroke-linecap="round"/><path d="m186 140 45 59" stroke="#754e38" stroke-width="18" stroke-linecap="round"/><path d="m97 237-30 86m112-83 31 83" stroke="#403b2e" stroke-width="23" stroke-linecap="round"/><path d="M10 202h49" stroke="#a97939" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(1050 540) scale(.82)">
+    <path d="M42 189h184l-20 54H64z" fill="#a88043"/><path d="M76 117h95l24 76H60z" fill="#d8a654"/><path d="M89 87q27-28 56 0l18 44H81z" fill="#e7c17a"/><circle cx="124" cy="66" r="31" fill="#543d34"/><path d="M93 63q12-44 61-28l18 29-45-8-34 16z" fill="#314e3d"/>
+    <path d="M72 131 32 196" stroke="#543d34" stroke-width="18" stroke-linecap="round"/><path d="m186 140 44 58" stroke="#543d34" stroke-width="18" stroke-linecap="round"/><path d="m97 237-30 86m112-83 31 83" stroke="#39392f" stroke-width="23" stroke-linecap="round"/><path d="M12 199h49" stroke="#a97939" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <path d="M0 0h1440v960H0z" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="28"/>
+</svg>

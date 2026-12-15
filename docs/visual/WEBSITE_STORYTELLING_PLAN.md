@@ -1,0 +1,7 @@
+# Website storytelling plan
+
+Use authentic, consented documentation to show farmers as skilled operators and partners. Include women and young farmers as real contributors rather than token subjects. Show technology and equipment in correct use with enough context to explain practical relevance. Combine people, tools, crops, and farm context; avoid close-up machinery images with no explanation.
+
+Each story must be grounded in a source record and identify what is known, what the person has consented to share, who approved publication, and when the facts were last checked. Do not invent names, locations, quotations, success outcomes, partnerships, or program affiliation. At present, the repository contains no story/media CMS or verified story library, so these are sourcing and editorial requirements rather than published story assignments.
+
+Current pages use a small set of original SVG illustrations as visual topic cues. These scenes are fictional and cannot stand in for stories, results, locations, programs, or participant experiences. A future story/caption approval record should include: asset ID; source and creator; subject consent and approved name; verified date and place; factual activity/context; alt text; caption; credit/license; reviewer; approval date; and review/expiry date. Capture captions from verified source records, then have a content owner approve them before publication; never infer missing facts from the image.

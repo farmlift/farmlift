@@ -1,0 +1,10 @@
+service_id,service_area,current_evidence,operational_status,public_language,required_evidence
+SRV-01,Farmer training,Static public page describes training,Public information; delivery workflow unverified,Areas of focus / contact to inquire,Capacity; topics; eligibility; schedule; trainer; attendance records
+SRV-02,Technology and equipment access,Approved-in-principle strategic focus; no asset/service records,Not verified as currently available,Strategic focus only,Inventory; sourcing agreements; safety; allocation; delivery records
+SRV-03,Seeds and tools,Website describes access/support; no distribution ledger,Not verified as requestable service,Area of focus,Stock/supplier; selection policy; delivery and receipt evidence
+SRV-04,Packhouse and distribution,Division proposed; no site/capacity records,Not verified,Future operating area,Site; permits; capacity; operators; food safety; contracts
+SRV-05,Market access/value addition,Static programme focus only,Not verified as active service,Area of focus,Partner/market contracts; pricing; logistics; operational owner
+SRV-06,Impact reporting,Static page says framework is being developed,Not operational,Under development,Defined indicators; primary data; collection policy; review and reporting approval
+SRV-07,Products,Website describes Mateera watermelon seeds and Instagram inquiries,No in-app pricing/order/fulfillment,Product inquiry only,Approved catalog; prices; stock; shipping/refund; checkout
+SRV-08,Guides,Resources page says library is in development,No public catalog or secure delivery,Not available for purchase in app,Complete approved PDFs; catalog; rights; prices; payment and private delivery
+SRV-09,Contribution checkout,PayPal Orders API code and donate page,One-time USD path only; refer to known issues,Donation contribution path,Live/Sandbox config; full payment lifecycle; webhook/ledger
