@@ -3,12 +3,12 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 
 type Mode = "sandbox" | "live";
-type EligibleMethod = "paypal" | "paylater" | "venmo" | "advanced_cards" | "applepay" | "googlepay";
+type EligibleMethod = "paypal" | "paylater" | "credit" | "venmo" | "advanced_cards" | "applepay" | "googlepay";
 type OrderPromise = Promise<{ orderId: string }>;
 
 interface EligibleMethods {
   isEligible(method: EligibleMethod): boolean;
-  getDetails(method: "paylater" | "googlepay" | "applepay"): Record<string, unknown>;
+  getDetails(method: "paylater" | "credit" | "googlepay" | "applepay"): Record<string, unknown>;
 }
 
 interface PaymentSession {
@@ -43,6 +43,7 @@ interface PayPalSdk {
   findEligibleMethods(input: { currencyCode: "USD"; amount: string }): Promise<EligibleMethods>;
   createPayPalOneTimePaymentSession(options: SessionOptions): PaymentSession;
   createPayLaterOneTimePaymentSession(options: SessionOptions): PaymentSession;
+  createPayPalCreditOneTimePaymentSession(options: SessionOptions): PaymentSession;
   createVenmoOneTimePaymentSession(options: SessionOptions): PaymentSession;
   createCardFieldsOneTimePaymentSession(): CardFieldsSession;
   createGooglePayOneTimePaymentSession(): GooglePaySession;
@@ -134,6 +135,7 @@ export function PayPalV6Checkout({ mode, clientId }: { mode: Mode; clientId: str
   const paypalButton = useRef<HTMLDivElement>(null);
   const cardFields = useRef<HTMLDivElement>(null);
   const payLaterButton = useRef<HTMLDivElement>(null);
+  const creditButton = useRef<HTMLDivElement>(null);
   const venmoButton = useRef<HTMLDivElement>(null);
   const applePayButton = useRef<HTMLDivElement>(null);
   const googlePayButton = useRef<HTMLDivElement>(null);
@@ -144,7 +146,7 @@ export function PayPalV6Checkout({ mode, clientId }: { mode: Mode; clientId: str
 
   useEffect(() => {
     let cancelled = false;
-    const containers = [paypalButton, cardFields, payLaterButton, venmoButton, applePayButton, googlePayButton];
+    const containers = [paypalButton, payLaterButton, creditButton, venmoButton, applePayButton, googlePayButton, cardFields];
     for (const container of containers) container.current?.replaceChildren();
     cardSession.current = null;
     let initializationStage = "sdk-script";
@@ -173,8 +175,18 @@ export function PayPalV6Checkout({ mode, clientId }: { mode: Mode; clientId: str
       initializationStage = "eligibility";
       const eligible = await sdk.findEligibleMethods({ currencyCode: "USD", amount: (amountMinor / 100).toFixed(2) });
       if (cancelled) return;
-      const methods: EligibleMethod[] = ["paypal", "advanced_cards", "paylater", "venmo", "applepay", "googlepay"];
-      const available = methods.filter((method) => eligible.isEligible(method));
+      const isEligible: Record<EligibleMethod, boolean> = {
+        paypal: eligible.isEligible("paypal"),
+        paylater: eligible.isEligible("paylater"),
+        credit: eligible.isEligible("credit"),
+        venmo: eligible.isEligible("venmo"),
+        advanced_cards: eligible.isEligible("advanced_cards"),
+        applepay: eligible.isEligible("applepay"),
+        googlepay: eligible.isEligible("googlepay"),
+      };
+      const available = Object.entries(isEligible)
+        .filter(([, isMethodEligible]) => isMethodEligible)
+        .map(([method]) => method as EligibleMethod);
 
       const callbacks: SessionOptions = {
         onApprove: async ({ orderId }) => {
@@ -200,7 +212,7 @@ export function PayPalV6Checkout({ mode, clientId }: { mode: Mode; clientId: str
         container.appendChild(button);
       };
 
-      if (eligible.isEligible("paypal")) {
+      if (isEligible.paypal) {
         const session = sdk.createPayPalOneTimePaymentSession(callbacks);
         if (session.hasReturned?.()) {
           await session.resume?.();
@@ -209,18 +221,7 @@ export function PayPalV6Checkout({ mode, clientId }: { mode: Mode; clientId: str
         }
       }
 
-      if (eligible.isEligible("advanced_cards") && cardFields.current) {
-        const session = sdk.createCardFieldsOneTimePaymentSession();
-        cardSession.current = session;
-        for (const [type, placeholder] of [["number", "Card number"], ["expiry", "MM/YY"], ["cvv", "CVV"]] as const) {
-          const field = session.createCardFieldsComponent({ type, placeholder });
-          field.className = "min-h-12 w-full rounded-md border border-border bg-white px-3 py-2";
-          cardFields.current.appendChild(field);
-        }
-        setCardFieldsEligible(true);
-      }
-
-      if (eligible.isEligible("paylater")) {
+      if (isEligible.paylater) {
         const details = eligible.getDetails("paylater");
         const session = sdk.createPayLaterOneTimePaymentSession(callbacks);
         const button = makeButton("paylater-button", "Pay Later with PayPal");
@@ -230,12 +231,38 @@ export function PayPalV6Checkout({ mode, clientId }: { mode: Mode; clientId: str
         payLaterButton.current?.appendChild(button);
       }
 
-      if (eligible.isEligible("venmo")) {
+      if (isEligible.credit && creditButton.current) {
+        let countryCode: string | undefined;
+        try {
+          const details = eligible.getDetails("credit");
+          if (typeof details.countryCode === "string") countryCode = details.countryCode;
+        } catch {
+          countryCode = undefined;
+        }
+        if (countryCode) {
+          const session = sdk.createPayPalCreditOneTimePaymentSession(callbacks);
+          const button = document.createElement("paypal-credit-button");
+          (button as HTMLElement & { countryCode?: string }).countryCode = countryCode;
+          button.setAttribute("aria-label", "Pay with PayPal Credit");
+          button.addEventListener("click", () => {
+            if (!amountValid) {
+              setMessage("Choose an amount between $1 and $1,000 USD.");
+              return;
+            }
+            void session.start({ presentationMode: "auto" }, createOrder(amountMinor)).catch(() => {
+              setMessage("PayPal Credit checkout could not be started. Please try again.");
+            });
+          });
+          creditButton.current.appendChild(button);
+        }
+      }
+
+      if (isEligible.venmo) {
         const session = sdk.createVenmoOneTimePaymentSession(callbacks);
         addSessionButton(venmoButton.current, "venmo-button", "Pay with Venmo", session);
       }
 
-      if (eligible.isEligible("applepay")) {
+      if (isEligible.applepay) {
         await loadExternalScript("apple-pay-sdk", "https://applepay.cdn-apple.com/jsapi/1.latest/apple-pay-sdk.js");
         if (!window.ApplePaySession) throw new Error("Apple Pay is not available in this browser.");
         const session = await sdk.createApplePayOneTimePaymentSession();
@@ -281,7 +308,7 @@ export function PayPalV6Checkout({ mode, clientId }: { mode: Mode; clientId: str
         applePayButton.current?.appendChild(button);
       }
 
-      if (eligible.isEligible("googlepay")) {
+      if (isEligible.googlepay) {
         await loadExternalScript("google-pay-sdk", "https://pay.google.com/gp/p/js/pay.js");
         const details = eligible.getDetails("googlepay");
         const session = sdk.createGooglePayOneTimePaymentSession();
@@ -322,6 +349,17 @@ export function PayPalV6Checkout({ mode, clientId }: { mode: Mode; clientId: str
             googlePayButton.current.appendChild(button);
           }
         }
+      }
+
+      if (isEligible.advanced_cards && cardFields.current) {
+        const session = sdk.createCardFieldsOneTimePaymentSession();
+        cardSession.current = session;
+        for (const [type, placeholder] of [["number", "Card number"], ["expiry", "MM/YY"], ["cvv", "CVV"]] as const) {
+          const field = session.createCardFieldsComponent({ type, placeholder });
+          field.className = "min-h-12 w-full rounded-md border border-border bg-white px-3 py-2";
+          cardFields.current.appendChild(field);
+        }
+        setCardFieldsEligible(true);
       }
 
       if (!cancelled) {
@@ -385,16 +423,17 @@ export function PayPalV6Checkout({ mode, clientId }: { mode: Mode; clientId: str
     </fieldset>
     <div className="flex flex-col gap-3" role="group" aria-label="Available PayPal payment methods">
       <div ref={paypalButton} />
+      <div ref={payLaterButton} />
+      <div ref={creditButton} />
+      <div ref={venmoButton} />
+      <div ref={applePayButton} />
+      <div ref={googlePayButton} />
       <section hidden={!cardFieldsEligible} aria-label="Pay by card">
         <div ref={cardFields} className="grid gap-3" />
         <form onSubmit={submitCard} className="mt-3">
           <button type="submit" disabled={loading} className="min-h-12 w-full rounded-md border border-border bg-white px-4 font-semibold text-textdark hover:bg-ivory disabled:opacity-50">Pay by card</button>
         </form>
       </section>
-      <div ref={payLaterButton} />
-      <div ref={venmoButton} />
-      <div ref={applePayButton} />
-      <div ref={googlePayButton} />
     </div>
     <p role="status" aria-live="polite" data-sdk-error-code={sdkErrorCode || undefined} className="text-sm text-textmuted">{message}</p>
     {mode === "sandbox" && <p className="text-sm text-textmuted">Sandbox test mode — no real money moves.</p>}

@@ -154,6 +154,7 @@ try {
       if (visible("paypal-button").length) methods.push("paypal");
       if (!document.querySelector('section[aria-label="Pay by card"][hidden]')) methods.push("card");
       if (visible("paylater-button").length) methods.push("paylater");
+      if (visible("paypal-credit-button").length) methods.push("credit");
       if (visible("venmo-button").length) methods.push("venmo");
       if (visible("apple-pay-button").length) methods.push("applepay");
       if (visible('button[aria-label="Pay with Google Pay"]').length) methods.push("googlepay");
