@@ -18,8 +18,7 @@ const geistMono = localFont({
   weight: "100 900",
 });
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://farmlift.vercel.app";
+const siteUrl = "https://farmlift.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
