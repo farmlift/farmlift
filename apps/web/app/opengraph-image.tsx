@@ -14,7 +14,7 @@ export default function OpenGraphImage() {
             Empowering Farmers. Transforming East Africa.
           </p>
           <p tw="text-[20px] text-[#F7F5EC]/80 mt-8">
-            Pre-operational · Honest by design
+            Agriculture Support · Blaine, Minnesota
           </p>
         </div>
       </div>

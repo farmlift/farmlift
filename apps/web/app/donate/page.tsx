@@ -3,8 +3,6 @@ import { Container } from "@/app/components/Container";
 import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
 import { Card } from "@/app/components/Card";
-import { Button } from "@/app/components/Button";
-import { Notice } from "@/app/components/Notice";
 import { SandboxDonationForm } from "./SandboxDonationForm";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -47,17 +45,7 @@ async function DonateContent() {
     </>
   ) : (
     <>
-      <p className="text-textmuted text-sm leading-relaxed text-center mb-12">Farm Lift International is pre-operational. Donation channels will be published once the organisation is established and operational.</p>
-      <div className="grid md:grid-cols-2 gap-6 mb-12">
-        {["One-time donation", "Recurring donation"].map((title) => <Card key={title}>
-          <Heading level={2} className="mb-2">{title}</Heading>
-          <p className="text-textmuted text-sm mb-4">Donation options will be published once the organisation is established and operational.</p>
-          <Button disabled size="md">Donations are not yet available</Button>
-        </Card>)}
-      </div>
-      <Notice variant="integrity" title="Information Integrity">
-        No donation platform is currently operational. No donation amounts, payment methods, or donor records exist. All fundraising capabilities are future ambitions subject to verification and partnership.
-      </Notice>
+      <p className="text-textmuted text-sm leading-relaxed text-center mb-12">The payment system is currently unavailable. Please contact us to discuss supporting Farm Lift.</p>
     </>
   );
 }

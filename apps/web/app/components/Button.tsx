@@ -23,15 +23,15 @@ type ButtonProps = {
 };
 
 const variantClasses = {
-  primary: "bg-forest text-white hover:bg-agri",
-  secondary: "border-2 border-gold text-golddark hover:bg-cream",
-  ghost: "border border-border text-textdark hover:bg-warmcream",
+  primary: "bg-forest text-white hover:bg-[#10552a] shadow-sm",
+  secondary: "border border-border bg-white/60 text-textdark hover:border-forest/40 hover:bg-white",
+  ghost: "border border-transparent text-textdark hover:bg-cream",
 } as const;
 
 const sizeClasses = {
-  sm: "px-3 py-1.5 text-xs",
-  md: "px-6 py-3 text-sm",
-  lg: "px-8 py-4 text-base",
+  sm: "min-h-10 px-4 py-2 text-sm",
+  md: "min-h-11 px-5 py-2.5 text-sm",
+  lg: "min-h-12 px-7 py-3 text-base",
 } as const;
 
 export function Button({
@@ -43,7 +43,7 @@ export function Button({
   className,
 }: ButtonProps) {
   const base =
-    "rounded-md font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed";
+    "inline-flex items-center justify-center gap-2 rounded-md font-semibold transition-[background-color,color,border-color,box-shadow] duration-200 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2";
   const variantClass = variantClasses[variant];
   const sizeClass = sizeClasses[size];
 

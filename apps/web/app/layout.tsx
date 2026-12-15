@@ -19,16 +19,15 @@ const geistMono = localFont({
 });
 
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://farmlift.org";
-// NOTE: https://farmlift.org is a placeholder until the organisation's domain is confirmed.
+  process.env.NEXT_PUBLIC_SITE_URL || "https://farmlift.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Farm Lift International — Empowering Farmers. Transforming East Africa.",
-  description: "Farm Lift International is an international agricultural development NGO focused on empowering farmers and strengthening farming communities across East Africa.",
+  description: "Farm Lift International is an agriculture support organisation based in Blaine, Minnesota, working with small and family farms in the United States and across East Africa.",
   openGraph: {
     title: "Farm Lift International — Empowering Farmers. Transforming East Africa.",
-    description: "Farm Lift International is an international agricultural development NGO focused on empowering farmers and strengthening farming communities across East Africa.",
+    description: "Farm Lift International is an agriculture support organisation based in Blaine, Minnesota, working with small and family farms in the United States and across East Africa.",
     type: "website",
     url: siteUrl,
     siteName: "Farm Lift International",
@@ -44,33 +43,27 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Farm Lift International — Empowering Farmers. Transforming East Africa.",
-    description: "Farm Lift International is an international agricultural development NGO focused on empowering farmers and strengthening farming communities across East Africa.",
+    description: "Farm Lift International is an agriculture support organisation based in Blaine, Minnesota, working with small and family farms in the United States and across East Africa.",
     images: ["/opengraph-image"],
   },
 };
 
-// JSON-LD structured data for the organisation.
-// Honest content only: no address (HQ is proposed only), no telephone,
-// no email, no foundingDate, no numberOfEmployees, no taxID, no sameAs
-// (no social accounts exist), and no achievement metrics. All of those
-// would imply an established organisation that does not yet exist.
+// Public organisation facts supplied for Farm Lift International.
 export const organisationJsonLd = {
   "@context": "https://schema.org",
-  "@type": "NGO",
+  "@type": "Organization",
   name: "Farm Lift International",
-  description:
-    "Proposed international agricultural development NGO focused on East Africa. Pre-operational.",
+  legalForm: "Limited Liability Company",
+  description: "Agriculture support organisation based in Blaine, Minnesota, working with small and family farms in the United States and across East Africa.",
   slogan: "Empowering Farmers. Transforming East Africa.",
-  areaServed: [
-    "Kenya",
-    "Uganda",
-    "Tanzania",
-    "Rwanda",
-    "Burundi",
-    "South Sudan",
-    "Democratic Republic of the Congo",
-    "Somalia",
-  ],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Blaine",
+    addressRegion: "Minnesota",
+    addressCountry: "United States",
+  },
+  areaServed: ["United States", "East Africa"],
+  knowsAbout: ["Food security", "Sustainable farming", "Farm livelihoods"],
   url: siteUrl,
 };
 

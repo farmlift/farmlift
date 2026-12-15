@@ -1,27 +1,22 @@
-/**
- * StatusBadge — variants consistent with prototype status tags.
- * Props:
- * - variant: "planned" | "notActive" | "preOperational" | "prospective" | "underAssessment"
- * - children: ReactNode — badge label text
- */
+type StatusBadgeVariant = "default" | "info" | "notice" | "event";
+
 export function StatusBadge({
   variant,
   children,
 }: {
-  variant: "planned" | "notActive" | "preOperational" | "prospective" | "underAssessment";
+  variant: StatusBadgeVariant;
   children: React.ReactNode;
 }) {
   const variantClasses = {
-    planned: "bg-cream text-golddark border border-gold",
-    notActive: "bg-cream text-golddark border border-gold",
-    preOperational: "bg-cream text-golddark border border-gold",
-    prospective: "bg-cream text-golddark border border-gold",
-    underAssessment: "bg-cream text-golddark border border-gold",
+    default: "bg-neutral-100 text-textmuted border border-neutral-200",
+    info: "bg-greenlight/20 text-forest border border-agri/30",
+    notice: "bg-gold/10 text-golddark border border-gold/40",
+    event: "bg-forest text-warmcream border border-forest",
   }[variant];
 
   return (
     <span
-      className={`inline-block text-[0.72rem] font-bold uppercase tracking-wider px-2.5 py-1 rounded ${variantClasses}`}
+      className={`inline-flex items-center text-xs font-semibold uppercase tracking-[0.08em] px-3 py-1.5 rounded-full ${variantClasses}`}
     >
       {children}
     </span>

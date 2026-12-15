@@ -3,56 +3,18 @@ import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/app/components/Container";
 import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
-import { Notice } from "@/app/components/Notice";
-import { StatusBadge } from "@/app/components/StatusBadge";
+import { Card } from "@/app/components/Card";
 
-export const metadata = pageMetadata(
-  "Get Involved — Farm Lift International",
-  "Farm Lift International is pre-operational. No volunteer programme, donation channel or engagement opportunity is currently active."
-);
+export const metadata = pageMetadata("Get Involved — Farm Lift International", "Explore Farm Lift International products, follow our public channel, or contact us about training and partnership inquiries.");
 
 export default function GetInvolved() {
-  const engagementCategories = [
-    "Volunteer agricultural professionals",
-    "Youth and women in agriculture",
-    "Donors and philanthropic partners",
-    "Research and innovation partners",
-  ];
-
-  return (
-    <div className="flex flex-col flex-1">
-      <Section bg="white" py="16">
-        <Container>
-          <Heading level={1} className="mb-4">Get Involved</Heading>
-          <StatusBadge variant="preOperational">
-            Pre-operational — No engagement channels active
-          </StatusBadge>
-          <p className="text-textmuted text-sm mb-6 leading-relaxed">
-            Farm Lift International is pre-operational. No volunteer programme,
-            donation channel or engagement opportunity is currently active. When
-            the organisation is established, this page will describe ways to
-            participate.
-          </p>
-          <Section bg="warmcream" py="12">
-            <Heading level={2} className="mb-4">Intended Engagement Categories</Heading>
-            <ul className="list-disc pl-5 text-textmuted text-sm space-y-2">
-              {engagementCategories.map((category, idx) => (
-                <li key={idx}>{category}</li>
-              ))}
-            </ul>
-          </Section>
-          <Notice variant="integrity" title="Information Integrity">
-            No volunteer programme, donation channel or sign-up mechanism exists
-            on this page. All engagement opportunities are intended future
-            offerings subject to establishment.
-          </Notice>
-          <div className="mt-8">
-            <Link href="/" className="text-forest hover:text-agri transition-colors">
-              ← Back to Home
-            </Link>
-          </div>
-        </Container>
-      </Section>
+  return <div className="flex flex-col flex-1"><Section bg="white" py="16"><Container>
+    <Heading level={1} className="mb-4">Get Involved</Heading>
+    <p className="mb-8 max-w-2xl text-textmuted leading-relaxed">Connect with Farm Lift International through these public channels.</p>
+    <div className="grid gap-6 md:grid-cols-3">
+      <Card><Heading level={2} className="mb-3">Products</Heading><p className="mb-4 text-sm text-textmuted">Explore Mateera watermelon seeds, with product sales helping fund small-farm support.</p><Link className="font-semibold text-forest underline underline-offset-4" href="/products">View product details</Link></Card>
+      <Card><Heading level={2} className="mb-3">Follow Farm Lift</Heading><p className="text-sm text-textmuted"><a className="font-semibold text-forest underline underline-offset-4" href="https://www.instagram.com/farmliftinternational/">Instagram @farmliftinternational</a></p></Card>
+      <Card><Heading level={2} className="mb-3">Training &amp; Partnerships</Heading><p className="mb-4 text-sm text-textmuted">Contact Farm Lift International about training and partnership inquiries.</p><Link className="font-semibold text-forest underline underline-offset-4" href="/contact">Contact us</Link></Card>
     </div>
-  );
+  </Container></Section></div>;
 }

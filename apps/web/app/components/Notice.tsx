@@ -15,19 +15,21 @@ export function Notice({
   title?: string;
 }) {
   const variantClasses = {
-    info: "bg-warmcream border border-border text-textdark",
-    integrity: "bg-forest text-warmcream/90",
-    pending: "bg-warmcream border border-border text-textmuted",
+    info: "bg-white border border-border text-textdark",
+    integrity: "bg-forest text-white/90",
+    pending: "bg-cream/70 border border-border text-textdark",
   }[variant];
 
+  const titleClass = variant === "integrity" ? "text-white" : "text-forest";
+
   return (
-    <div className={`rounded-lg p-6 border-radius ${variantClasses}`}>
+    <aside className={`rounded-lg p-6 md:p-8 ${variantClasses}`}>
       {title && (
-        <h2 className="text-xs font-bold text-white uppercase tracking-wider mb-3">
+        <h2 className={`eyebrow mb-3 ${titleClass}`}>
           {title}
         </h2>
       )}
       <p className="text-sm leading-relaxed">{children}</p>
-    </div>
+    </aside>
   );
 }

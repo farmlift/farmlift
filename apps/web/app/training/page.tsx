@@ -1,65 +1,23 @@
+import Link from "next/link";
 import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/app/components/Container";
 import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
 import { Card } from "@/app/components/Card";
-import { Notice } from "@/app/components/Notice";
 
-export const metadata = pageMetadata(
-  "Training & Learning — Farm Lift International",
-  "Planned farmer education, agricultural extension, and practical field learning from Farm Lift International."
-);
+export const metadata = pageMetadata("Training — Farm Lift International", "Farm Lift International provides practical training on sustainable farming, crops, poultry, and livestock for small and family farms, including women in agriculture, in the United States and across East Africa.");
 
 const learningAreas = [
-  {
-    name: "Farmer education",
-    description:
-      "Planned learning to support farmers with practical knowledge for resilient and productive agriculture.",
-  },
-  {
-    name: "Agricultural extension",
-    description:
-      "Future extension activities may connect useful agricultural guidance with the needs and experience of local farming communities.",
-  },
-  {
-    name: "Practical field learning",
-    description:
-      "When resources and partnerships are in place, practical training may help farmers explore and apply relevant farming methods.",
-  },
+  { name: "Sustainable farming", description: "Practical training on sustainable farming." },
+  { name: "Crops", description: "Practical training on crops." },
+  { name: "Poultry", description: "Practical training on poultry." },
+  { name: "Livestock", description: "Practical training on livestock." },
 ];
 
 export default function Training() {
-  return (
-    <div className="flex flex-col flex-1">
-      <Section bg="white" py="16">
-        <Container>
-          <div className="text-center mb-12">
-            <Heading level={1} className="mb-3 text-center mx-auto max-w-2xl">
-              Training & Learning
-            </Heading>
-            <p className="text-textmuted text-sm leading-relaxed">
-              Farm Lift plans to support farmer education, agricultural extension, and practical field learning. These activities are not yet underway.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {learningAreas.map((area) => (
-              <Card key={area.name}>
-                <Heading level={2} className="mb-2">
-                  {area.name}
-                </Heading>
-                <p className="text-textmuted text-sm mb-4 flex-1">
-                  {area.description}
-                </p>
-              </Card>
-            ))}
-          </div>
-
-          <Notice variant="integrity" title="Planned — not active">
-            No training courses or materials are currently available. These learning areas are plans only and depend on future resources, partnerships, and programme development.
-          </Notice>
-        </Container>
-      </Section>
-    </div>
-  );
+  return <div className="flex flex-col flex-1"><Section bg="white" py="16"><Container>
+    <div className="mb-12 max-w-3xl"><Heading level={1} className="mb-3">Training &amp; Learning</Heading><p className="text-textmuted text-sm leading-relaxed">Farm Lift International provides practical training on sustainable farming, crops, poultry, and livestock — for small and family farms, including women in agriculture, in the United States and across East Africa.</p></div>
+    <div className="grid gap-6 sm:grid-cols-2">{learningAreas.map((area) => <Card key={area.name}><Heading level={2} className="mb-2">{area.name}</Heading><p className="text-sm leading-relaxed text-textmuted">{area.description}</p></Card>)}</div>
+    <p className="mt-8"><Link href="/contact" className="font-semibold text-forest underline underline-offset-4">Contact Farm Lift International about training</Link></p>
+  </Container></Section></div>;
 }

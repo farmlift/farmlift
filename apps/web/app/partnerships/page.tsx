@@ -3,58 +3,22 @@ import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/app/components/Container";
 import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
-import { Notice } from "@/app/components/Notice";
-import { StatusBadge } from "@/app/components/StatusBadge";
+import { Card } from "@/app/components/Card";
 
-export const metadata = pageMetadata(
-  "Partnerships — Farm Lift International",
-  "No partnerships are currently established. Farm Lift International intends to cooperate with farmers, governments, research institutions, development organisations and private-sector partners across East Africa."
-);
+export const metadata = pageMetadata("Partnerships — Farm Lift International", "Explore collaboration related to farmer training, seeds and equipment access, product distribution, and U.S.–East Africa agricultural work.");
+
+const opportunities = [
+  ["Farmer training", "Practical training on sustainable farming, crops, poultry, and livestock."],
+  ["Seeds and equipment access", "Collaboration that helps farmers obtain seeds and tools."],
+  ["Product distribution", "Distribution opportunities for ready-to-eat Mateera watermelon seeds."],
+  ["U.S.–East Africa collaboration", "Work aligned with food security, sustainable farming, and farm livelihoods."],
+] as const;
 
 export default function Partnerships() {
-  const partnerCategories = [
-    "Smallholder farmers and farming communities",
-    "Governments and development agencies",
-    "Agricultural research institutions and universities",
-    "Agricultural cooperatives and community organisations",
-    "Corporate and private-sector partners",
-    "International donors and philanthropic foundations",
-  ];
-
-  return (
-    <div className="flex flex-col flex-1">
-      <Section bg="white" py="16">
-        <Container>
-          <Heading level={1} className="mb-4">Partnerships</Heading>
-          <StatusBadge variant="preOperational">
-            Pre-operational — No partnerships established
-          </StatusBadge>
-          <p className="text-textmuted text-sm mb-6 leading-relaxed">
-            No partnerships are currently established. Farm Lift International
-            intends to cooperate with farmers, governments, research
-            institutions, development organisations and private-sector partners
-            across East Africa. These are intended partner categories, not named
-            organisations.
-          </p>
-          <Section bg="warmcream" py="12">
-            <Heading level={2} className="mb-4">Intended Partner Categories</Heading>
-            <ul className="list-disc pl-5 text-textmuted text-sm space-y-2">
-              {partnerCategories.map((category, idx) => (
-                <li key={idx}>{category}</li>
-              ))}
-            </ul>
-          </Section>
-          <Notice variant="integrity" title="Information Integrity">
-            No named partners exist on this page. All partnerships are intended
-            future collaborations subject to verification and establishment.
-          </Notice>
-          <div className="mt-8">
-            <Link href="/" className="text-forest hover:text-agri transition-colors">
-              ← Back to Home
-            </Link>
-          </div>
-        </Container>
-      </Section>
-    </div>
-  );
+  return <div className="flex flex-col flex-1"><Section bg="white" py="16"><Container>
+    <Heading level={1} className="mb-3">Partnerships</Heading>
+    <p className="mb-10 max-w-3xl leading-relaxed text-textmuted">Farm Lift International welcomes inquiries about collaboration aligned with its farmer support, training, and agricultural focus.</p>
+    <div className="grid gap-6 md:grid-cols-2">{opportunities.map(([title, description]) => <Card key={title}><Heading level={2} className="mb-3">{title}</Heading><p className="text-sm leading-relaxed text-textmuted">{description}</p></Card>)}</div>
+    <p className="mt-8"><Link href="/contact" className="font-semibold text-forest underline underline-offset-4">Contact Farm Lift International</Link></p>
+  </Container></Section></div>;
 }

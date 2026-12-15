@@ -3,37 +3,23 @@ import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/app/components/Container";
 import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
-import { Notice } from "@/app/components/Notice";
+import { Card } from "@/app/components/Card";
 import { StatusBadge } from "@/app/components/StatusBadge";
 
-export const metadata = pageMetadata(
-  "News — Farm Lift International",
-  "No news has been published yet. Farm Lift International is pre-operational."
-);
+export const metadata = pageMetadata("News — Farm Lift International", "Updates about Farm Lift International's Mateera watermelon seeds and holiday tractor giveaway.");
+
+const updates = [
+  { title: "Holiday Tractor Giveaway", detail: "10 tractors for 10 small farms — Blaine, Minnesota, December 21.", href: "/giveaway", link: "Giveaway details" },
+  { title: "Mateera Watermelon Seeds", detail: "Ready-to-eat watermelon (Mateera) seeds in 8 oz (227 g) bags.", href: "/products", link: "Product details" },
+];
 
 export default function News() {
-  return (
-    <div className="flex flex-col flex-1">
-      <Section bg="white" py="16">
-        <Container>
-          <Heading level={1} className="mb-4">News</Heading>
-          <StatusBadge variant="preOperational">Pre-operational — No news yet</StatusBadge>
-          <p className="text-textmuted text-sm mb-6 leading-relaxed">
-            No news has been published yet. Farm Lift International is
-            pre-operational. When programmes and activities begin, this page
-            will share updates, announcements and learning.
-          </p>
-          <Notice variant="integrity" title="Information Integrity">
-            No news content exists on this page. All updates will be published
-            when programmes and activities begin.
-          </Notice>
-          <div className="mt-8">
-            <Link href="/" className="text-forest hover:text-agri transition-colors">
-              ← Back to Home
-            </Link>
-          </div>
-        </Container>
-      </Section>
-    </div>
-  );
+  return <div className="flex flex-col flex-1"><Section bg="white" py="16"><Container>
+    <div className="mb-10"><Heading level={1} className="mb-3">News &amp; Updates</Heading><p className="max-w-2xl text-textmuted">Farm Lift International announcements and information.</p></div>
+    <div className="grid gap-6 md:grid-cols-2">{updates.map((item) => <Card key={item.href}>
+      {item.href === "/giveaway" && <StatusBadge variant="event">Event</StatusBadge>}
+      <Heading level={2} className="my-3">{item.title}</Heading><p className="mb-5 text-sm leading-relaxed text-textmuted">{item.detail}</p>
+      <Link href={item.href} className="font-semibold text-forest underline underline-offset-4">{item.link}</Link>
+    </Card>)}</div>
+  </Container></Section></div>;
 }
