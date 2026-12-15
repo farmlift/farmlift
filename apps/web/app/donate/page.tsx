@@ -7,6 +7,7 @@ import { SandboxDonationForm } from "./SandboxDonationForm";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { PayPalDonateSdkButton } from "./PayPalDonateSdkButton";
+import { PayPalV6Checkout } from "./PayPalV6Checkout";
 
 export const metadata = pageMetadata(
   "Donate — Farm Lift International",
@@ -17,6 +18,11 @@ async function DonateContent() {
   await connection();
   const mode = process.env.PAYPAL_ENV;
   const enabledMode = mode === "sandbox" || mode === "live" ? mode : null;
+  const clientId = enabledMode === "live"
+    ? process.env.PAYPAL_CLIENT_ID_LIVE ?? process.env.PAYPAL_CLIENT_ID ?? ""
+    : enabledMode === "sandbox"
+      ? process.env.PAYPAL_CLIENT_ID_SANDBOX ?? process.env.PAYPAL_CLIENT_ID ?? ""
+      : "";
   const hostedButtonId = process.env.PAYPAL_DONATE_HOSTED_BUTTON_ID_SANDBOX;
   return enabledMode ? (
     <>
@@ -29,9 +35,13 @@ async function DonateContent() {
       </p>
       <div className={`grid gap-6 ${enabledMode === "sandbox" ? "md:grid-cols-2" : "max-w-2xl mx-auto w-full"}`}>
         <Card>
-          <Heading level={2} className="mb-2">{enabledMode === "sandbox" ? "Sandbox Orders API test" : "One-time donation"}</Heading>
-          <p className="text-textmuted text-sm">{enabledMode === "sandbox" ? "Try the PayPal Sandbox order, approval and capture flow using a Sandbox buyer account." : "Choose a USD amount and complete your contribution securely with PayPal."}</p>
-          <SandboxDonationForm mode={enabledMode} />
+          <Heading level={2} className="mb-2">{enabledMode === "sandbox" ? "Sandbox checkout test" : "One-time donation"}</Heading>
+          <p className="text-textmuted text-sm">Choose a USD amount. PayPal displays methods eligible for your browser, location, and merchant account.</p>
+          <PayPalV6Checkout mode={enabledMode} clientId={clientId} />
+          <details className="mt-6 border-t border-border pt-4">
+            <summary className="cursor-pointer font-semibold text-forest">Alternative PayPal redirect checkout</summary>
+            <SandboxDonationForm mode={enabledMode} />
+          </details>
         </Card>
         {enabledMode === "sandbox" && <Card>
           <Heading level={2} className="mb-2">PayPal Donate SDK</Heading>

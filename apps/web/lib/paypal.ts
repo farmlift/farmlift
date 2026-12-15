@@ -80,6 +80,7 @@ export async function createCheckout(input: {
   description: string;
   returnUrl: string;
   cancelUrl: string;
+  requestId: string;
 }): Promise<{ orderId: string; approvalUrl: string }> {
   const config = paypalConfig();
   if (!Number.isSafeInteger(input.amountMinor) || input.amountMinor < 100) {
@@ -104,6 +105,7 @@ export async function createCheckout(input: {
         user_action: "PAY_NOW",
       },
     }),
+    headers: { "PayPal-Request-Id": input.requestId },
   });
   const approvalUrl = order.links?.find((link) => link.rel === "approve")?.href;
   if (!order.id || !approvalUrl) throw new Error("PayPal order response was incomplete");
@@ -137,6 +139,7 @@ export async function captureOrder(orderId: string): Promise<{ status: string; c
   }>(`${orderPath}/capture`, {
     method: "POST",
     body: "{}",
+    headers: { "PayPal-Request-Id": `capture-${orderId}` },
   });
   const capture = result.purchase_units?.[0]?.payments?.captures?.[0];
   return { status: capture?.status ?? result.status ?? "UNKNOWN", captureId: capture?.id };

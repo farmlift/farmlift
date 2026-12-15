@@ -128,6 +128,47 @@ try {
   const noResultMessage = await noResultHeading.isVisible();
   console.log(`site_search_has_truthful_empty_state=${noResultMessage}`);
   if (!noResultMessage) errors += 1;
+
+  if (process.env.PAYPAL_UI_REVIEW === "1") {
+    const paypalFailures = [];
+    page.on("response", response => {
+      const url = new URL(response.url());
+      if (url.hostname.endsWith("paypal.com") && response.status() >= 400) {
+        paypalFailures.push({ path: url.pathname, status: response.status() });
+      }
+    });
+    const paymentReviewBase = process.env.PAYPAL_UI_REVIEW_URL ?? baseUrl;
+    await page.goto(`${paymentReviewBase.replace(/\/$/, "")}/donate`, { waitUntil: "domcontentloaded" });
+    const sdkStatus = page.getByRole("status");
+    await sdkStatus.waitFor({ state: "visible", timeout: 10_000 });
+    await page.waitForFunction(() => {
+      const status = document.querySelector('[role="status"]')?.textContent ?? "";
+      return !status.includes("Checking available PayPal payment methods");
+    }, { timeout: 45_000 });
+    const paypalMethods = await page.evaluate(() => {
+      const visible = (selector) => Array.from(document.querySelectorAll(selector)).filter((element) => {
+        const style = getComputedStyle(element);
+        return style.display !== "none" && style.visibility !== "hidden" && element.getClientRects().length > 0;
+      });
+      const methods = [];
+      if (visible("paypal-button").length) methods.push("paypal");
+      if (!document.querySelector('section[aria-label="Pay by card"][hidden]')) methods.push("card");
+      if (visible("paylater-button").length) methods.push("paylater");
+      if (visible("venmo-button").length) methods.push("venmo");
+      if (visible("apple-pay-button").length) methods.push("applepay");
+      if (visible('button[aria-label="Pay with Google Pay"]').length) methods.push("googlepay");
+      return {
+        sdkScript: Boolean(document.querySelector('script[src*="/web-sdk/v6/core"]')),
+        sdkScriptLoaded: document.querySelector('script[src*="/web-sdk/v6/core"]')?.dataset.loaded === "true",
+        methods,
+        status: document.querySelector('[role="status"]')?.textContent?.slice(0, 180) ?? "missing",
+        sdkErrorCode: document.querySelector('[role="status"]')?.getAttribute("data-sdk-error-code") ?? "",
+        fallbackVisible: Boolean(document.querySelector("details button")),
+      };
+    });
+    paypalMethods.paypalFailures = paypalFailures;
+    console.log(`paypal_v6_review=${JSON.stringify(paypalMethods)}`);
+  }
 } catch (error) {
   errors += 1;
   console.error(error instanceof Error ? error.message : String(error));

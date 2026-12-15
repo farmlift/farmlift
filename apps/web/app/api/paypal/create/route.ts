@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { randomUUID } from "node:crypto";
 import { createCheckout } from "@/lib/paypal";
 
 export async function POST(request: Request) {
@@ -6,7 +7,7 @@ export async function POST(request: Request) {
   if (mode !== "sandbox" && mode !== "live") {
     return NextResponse.json({ error: "PayPal checkout is unavailable" }, { status: 503 });
   }
-  let body: { amountMinor?: unknown };
+  let body: { amountMinor?: unknown; requestId?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -24,8 +25,11 @@ export async function POST(request: Request) {
       description: "Farm Lift International contribution",
       returnUrl: `${origin}/donate/return`,
       cancelUrl: `${origin}/donate/cancel`,
+      requestId: typeof body.requestId === "string" && /^[0-9a-f-]{36}$/i.test(body.requestId)
+        ? body.requestId
+        : randomUUID(),
     });
-    return NextResponse.json({ approvalUrl: order.approvalUrl });
+    return NextResponse.json({ orderId: order.orderId, approvalUrl: order.approvalUrl });
   } catch {
     return NextResponse.json({ error: "PayPal checkout could not be created" }, { status: 502 });
   }

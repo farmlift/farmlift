@@ -134,6 +134,7 @@ async function main() {
       console.log(`\n=== Auditing ${url} ===`);
       try {
         await page.goto(url, { waitUntil: "domcontentloaded" });
+        await page.getByRole("heading", { level: 1 }).waitFor({ state: "visible", timeout: 10_000 });
         const results = await new AxeBuilder({ page }).analyze();
         if (results.violations.length === 0) {
           console.log("  No violations found.");
