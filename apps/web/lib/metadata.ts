@@ -7,8 +7,7 @@
 import type { Metadata } from "next";
 
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://farmlift.org";
-// NOTE: https://farmlift.org is a placeholder until the organisation's domain is confirmed.
+  process.env.NEXT_PUBLIC_SITE_URL || "https://farmlift.vercel.app";
 
 export function pageMetadata(title: string, description: string): Metadata {
   return {
