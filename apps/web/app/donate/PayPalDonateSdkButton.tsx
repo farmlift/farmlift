@@ -61,7 +61,7 @@ export function PayPalDonateSdkButton({ hostedButtonId }: { hostedButtonId: stri
   }, [hostedButtonId]);
 
   return <div>
-    <div ref={container} aria-label="PayPal Sandbox Donate button" />
+    <div ref={container} role="group" aria-label="PayPal Sandbox Donate button" />
     <p aria-live="polite" className="mt-2 text-sm text-textmuted">{message}</p>
     <p className="mt-2 text-sm text-textmuted">Sandbox only. No real money will move.</p>
   </div>;

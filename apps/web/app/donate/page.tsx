@@ -12,33 +12,37 @@ import { PayPalDonateSdkButton } from "./PayPalDonateSdkButton";
 
 export const metadata = pageMetadata(
   "Donate — Farm Lift International",
-  "Farm Lift International is pre-operational. Donation channels will be published once the organisation is established and operational."
+  "Make a one-time USD contribution to Farm Lift International through PayPal."
 );
 
 async function DonateContent() {
   await connection();
-  const sandbox = process.env.PAYPAL_ENV === "sandbox";
+  const mode = process.env.PAYPAL_ENV;
+  const enabledMode = mode === "sandbox" || mode === "live" ? mode : null;
   const hostedButtonId = process.env.PAYPAL_DONATE_HOSTED_BUTTON_ID_SANDBOX;
-  return sandbox ? (
+  return enabledMode ? (
     <>
       <p className="text-textmuted text-sm leading-relaxed text-center mb-12">
-        <span className="mr-2 rounded bg-amber-100 px-2 py-1 font-semibold text-amber-900">SANDBOX TEST</span>
-        This test checkout uses PayPal Sandbox only. No real money will move.
+        {enabledMode === "sandbox" ? (
+          <><span className="mr-2 rounded bg-amber-100 px-2 py-1 font-semibold text-amber-900">SANDBOX TEST</span>Sandbox test mode — no real money moves.</>
+        ) : (
+          <><span className="mr-2 rounded bg-amber-100 px-2 py-1 font-semibold text-amber-900">LIVE PAYMENT</span>Live payment — Farm Lift International LLC. Contributions are not tax-deductible.</>
+        )}
       </p>
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className={`grid gap-6 ${enabledMode === "sandbox" ? "md:grid-cols-2" : "max-w-2xl mx-auto w-full"}`}>
         <Card>
-          <Heading level={2} className="mb-2">Sandbox Orders API test</Heading>
-          <p className="text-textmuted text-sm">Try the PayPal Sandbox order, approval and capture flow using a Sandbox buyer account.</p>
-          <SandboxDonationForm />
+          <Heading level={2} className="mb-2">{enabledMode === "sandbox" ? "Sandbox Orders API test" : "One-time donation"}</Heading>
+          <p className="text-textmuted text-sm">{enabledMode === "sandbox" ? "Try the PayPal Sandbox order, approval and capture flow using a Sandbox buyer account." : "Choose a USD amount and complete your contribution securely with PayPal."}</p>
+          <SandboxDonationForm mode={enabledMode} />
         </Card>
-        <Card>
+        {enabledMode === "sandbox" && <Card>
           <Heading level={2} className="mb-2">PayPal Donate SDK</Heading>
           {hostedButtonId ? (
             <PayPalDonateSdkButton hostedButtonId={hostedButtonId} />
           ) : (
             <p className="text-textmuted text-sm">Sandbox Donate button setup is pending. Add a sandbox hosted button ID in local environment settings to enable the SDK.</p>
           )}
-        </Card>
+        </Card>}
       </div>
     </>
   ) : (

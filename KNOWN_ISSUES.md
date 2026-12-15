@@ -21,36 +21,29 @@ The `farmlift` Vercel project is linked to this repository with `apps/web` as it
 
 ## Repository hygiene
 
-- PayPal sandbox integration is wired behind `PAYPAL_ENV=sandbox`:
-  the Orders API test form, order creation, approval redirect, capture, and
-  return/cancel pages run in sandbox only. The PayPal Donate SDK button is
-  available when `PAYPAL_DONATE_HOSTED_BUTTON_ID_SANDBOX` is configured.
-  Outside sandbox, the donate page shows the
-  pre-operational copy with a disabled form. There is no live payment path.
-  Webhook signature verification is not implemented (no public receiver in
-  this environment). Donations are not persisted — the PayPal sandbox is
-  the source of truth for this packet; a database is still absent.
-- PayPal sandbox integration status (verified 2026-12-14):
-  - Code exists and builds: adapter in `apps/web/lib/paypal.ts`, Orders API
-    create route in `apps/web/app/api/paypal/create/route.ts`, donate page
-    gating in `apps/web/app/donate/page.tsx`, return/cancel pages.
-  - Build, lint, and a11y check PASS; live path hard-refused by code
-    (`PAYPAL_ENV !== "sandbox"` throws).
-  - **Unverified end-to-end**: the PayPal sandbox API
-    (`api-m.sandbox.paypal.com`) returned a transport error from this
-    environment. OAuth, order creation, approval redirect, and capture have
-    never completed successfully against the sandbox.
-  - The PayPal Donate SDK hosted button ID
-    (`PAYPAL_DONATE_HOSTED_BUTTON_ID_SANDBOX`) is not configured, so the SDK
-    path is inert.
-  - Webhook signature verification is stubbed, not implemented (no public
-    receiver in this environment).
-  - Donations are not persisted — no database exists. The deployed site
-    shows the pre-operational donate page unless `PAYPAL_ENV=sandbox` is set
-    on Vercel; Vercel reports no production environment variables configured
-    for the project, and the live donate page returned pre-operational copy.
+- PayPal one-time donation checkout supports both Sandbox and live modes.
+  Production mode uses `PAYPAL_ENV=live`, the server-side Orders API create
+  and capture flow, and live-specific credentials. The live OAuth check passed
+  on 2026-12-15; no real-money transaction was performed as part of deployment
+  verification. Only one-time USD contributions are supported; monthly giving
+  and product checkout are not implemented.
+  The live donate page states that contributions go to Farm Lift International
+  LLC and are not tax-deductible. A donor return showing `COMPLETED` reflects
+  PayPal's capture response; this site does not send email confirmations.
+- Payment limitations: webhook signature verification is not implemented,
+  there is no donation database or reconciliation ledger, and refunds,
+  disputes, and recovery when a donor does not return to the site must be
+  managed in PayPal. The PayPal Donate SDK remains Sandbox-only and requires
+  `PAYPAL_DONATE_HOSTED_BUTTON_ID_SANDBOX`.
+- Live checkout configuration status (2026-12-15): Vercel Production has
+  `PAYPAL_ENV`, `PAYPAL_CLIENT_ID_LIVE`, and `PAYPAL_CLIENT_SECRET_LIVE`;
+  credential values are not stored in the repository. The live credentials
+  passed OAuth authentication. Full live order creation, donor approval, and
+  capture were not exercised; completing a live capture would move real money.
+- The Sandbox API's complete order / approval / capture path remains unverified
+  end-to-end. No sandbox Donate SDK hosted button ID is configured.
 - Product sales are not implemented: there is no product catalogue, trusted
   server-side product pricing, inventory, or fulfillment flow. The Orders API
-  form above is a sandbox donation test, not a product checkout.
+  form is for one-time contributions and is not a product checkout.
 
 `apps/web` is the standalone pnpm project and `apps/web/pnpm-lock.yaml` is its authoritative lockfile. The redundant root pnpm lockfile was removed and is ignored. The two ZIP archives remain in the repository folder and are ignored by Git; they were not deleted.

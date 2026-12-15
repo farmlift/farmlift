@@ -4,7 +4,7 @@ import { useState } from "react";
 
 const presets = [1000, 2500, 5000, 10000];
 
-export function SandboxDonationForm() {
+export function SandboxDonationForm({ mode }: { mode: "sandbox" | "live" }) {
   const [amount, setAmount] = useState(2500);
   const [other, setOther] = useState("");
   const [busy, setBusy] = useState(false);
@@ -34,7 +34,7 @@ export function SandboxDonationForm() {
   return (
     <form onSubmit={submit} className="mt-6 space-y-4">
       <fieldset disabled={busy}>
-        <legend className="mb-2 text-sm font-semibold">Choose a test amount (USD)</legend>
+        <legend className="mb-2 text-sm font-semibold">Choose an amount (USD)</legend>
         <div className="flex flex-wrap gap-2">
           {presets.map((minor) => (
             <label key={minor} className="cursor-pointer rounded border border-border px-3 py-2 text-sm">
@@ -48,9 +48,9 @@ export function SandboxDonationForm() {
         </label>
       </fieldset>
       <button className="rounded-md bg-forest px-6 py-3 text-sm font-semibold text-white disabled:opacity-50" disabled={busy} type="submit">
-        {busy ? "Connecting…" : "Continue to PayPal Sandbox"}
+        {busy ? "Connecting…" : mode === "live" ? "Continue to PayPal" : "Continue to PayPal Sandbox"}
       </button>
-      <p className="text-sm text-textmuted">Sandbox only. This is a test and no real money will move.</p>
+      {mode === "sandbox" && <p className="text-sm text-textmuted">Sandbox only. This is a test and no real money will move.</p>}
       {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
     </form>
   );

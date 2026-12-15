@@ -1,5 +1,5 @@
 import { pageMetadata } from "@/lib/metadata";
-import { captureOrder } from "@/lib/paypal";
+import { captureOrder, PayPalRequestError } from "@/lib/paypal";
 import { Container } from "@/app/components/Container";
 import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
@@ -7,27 +7,36 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 
 export const metadata = pageMetadata(
-  "Sandbox checkout result — Farm Lift International",
-  "PayPal Sandbox donation test result. No real money is involved."
+  "Payment result — Farm Lift International",
+  "PayPal contribution checkout result."
 );
 
 async function ReturnResult({ searchParams }: { searchParams: Promise<{ token?: string }> }) {
   await connection();
   const { token } = await searchParams;
-  let status = "Unable to confirm the sandbox result. No real money was involved.";
-  if (token && process.env.PAYPAL_ENV === "sandbox") {
+  const mode = process.env.PAYPAL_ENV;
+  const sandbox = mode === "sandbox";
+  const activeMode = sandbox || mode === "live";
+  let status = "Payment could not be confirmed. Please check your PayPal account before trying again.";
+  if (token && activeMode) {
     try {
       const result = await captureOrder(token);
-      status = result.status === "COMPLETED"
-        ? `Sandbox test completed. Reference ending ${token.slice(-6)}. No real money moved.`
-        : `Sandbox test status: ${result.status}. Reference ending ${token.slice(-6)}. No real money moved.`;
-    } catch {
-      status = "Sandbox capture could not be confirmed. Check the PayPal Sandbox dashboard. No real money was involved.";
+      status = sandbox
+        ? result.status === "COMPLETED"
+          ? `Sandbox test — no real money moved. Reference: ${token.slice(-6)}.`
+          : `Sandbox test status: ${result.status}. Reference: ${token.slice(-6)}. No real money moved.`
+        : result.status === "COMPLETED"
+          ? `Payment confirmed. Reference: ${token.slice(-6)}.`
+          : `Payment status: ${result.status}. Reference: ${token.slice(-6)}.`;
+    } catch (error) {
+      status = error instanceof PayPalRequestError
+        ? `Payment could not be confirmed. PayPal returned HTTP ${error.statusCode}.`
+        : "Payment could not be confirmed. Please check your PayPal account before trying again.";
     }
   }
   return (
     <Section bg="white" py="16"><Container>
-      <Heading level={1} className="mb-4">PayPal Sandbox return</Heading>
+      <Heading level={1} className="mb-4">{sandbox ? "PayPal Sandbox return" : "PayPal payment result"}</Heading>
       <p className="text-textmuted">{status}</p>
     </Container></Section>
   );

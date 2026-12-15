@@ -1,21 +1,49 @@
 import "server-only";
 
-const PAYPAL_API = "https://api-m.sandbox.paypal.com";
+type PayPalMode = "sandbox" | "live";
 
-function sandboxCredentials() {
-  if (process.env.PAYPAL_ENV !== "sandbox") {
-    throw new Error("PayPal adapter refuses to run outside PAYPAL_ENV=sandbox");
+type PayPalConfig = {
+  mode: PayPalMode;
+  apiBase: string;
+  clientId: string;
+  clientSecret: string;
+};
+
+export class PayPalRequestError extends Error {
+  constructor(public readonly statusCode: number) {
+    super(`PayPal request failed (${statusCode})`);
+    this.name = "PayPalRequestError";
   }
-  const clientId = process.env.PAYPAL_CLIENT_ID_SANDBOX;
-  const clientSecret = process.env.PAYPAL_CLIENT_SECRET_SANDBOX;
-  if (!clientId || !clientSecret) throw new Error("PayPal sandbox credentials are not configured");
-  return { clientId, clientSecret };
 }
 
-async function accessToken(): Promise<string> {
-  const { clientId, clientSecret } = sandboxCredentials();
+function paypalConfig(): PayPalConfig {
+  const mode = process.env.PAYPAL_ENV;
+  if (mode !== "sandbox" && mode !== "live") {
+    throw new Error("PAYPAL_ENV must be 'sandbox' or 'live'");
+  }
+  const clientId = mode === "live"
+    ? process.env.PAYPAL_CLIENT_ID_LIVE ?? process.env.PAYPAL_CLIENT_ID
+    : process.env.PAYPAL_CLIENT_ID_SANDBOX ?? process.env.PAYPAL_CLIENT_ID;
+  const clientSecret = mode === "live"
+    ? process.env.PAYPAL_CLIENT_SECRET_LIVE ?? process.env.PAYPAL_CLIENT_SECRET
+    : process.env.PAYPAL_CLIENT_SECRET_SANDBOX ?? process.env.PAYPAL_CLIENT_SECRET;
+  if (!clientId || !clientSecret) {
+    throw new Error(`PayPal ${mode} credentials are not configured`);
+  }
+  return {
+    mode,
+    apiBase: mode === "live"
+      ? "https://api-m.paypal.com"
+      : "https://api-m.sandbox.paypal.com",
+    clientId,
+    clientSecret,
+  };
+}
+
+async function accessToken(config: PayPalConfig): Promise<string> {
+  const { clientId, clientSecret } = config;
   const auth = Buffer.from(`${clientId}:${clientSecret}`).toString("base64");
-  const response = await fetch(`${PAYPAL_API}/v1/oauth2/token`, {
+  const response = await fetch(`${config.apiBase}/v1/oauth2/token`, {
     method: "POST",
     headers: {
       Authorization: `Basic ${auth}`,
@@ -24,15 +52,16 @@ async function accessToken(): Promise<string> {
     body: "grant_type=client_credentials",
     cache: "no-store",
   });
-  if (!response.ok) throw new Error(`PayPal sandbox OAuth failed (${response.status})`);
+  if (!response.ok) throw new PayPalRequestError(response.status);
   const data = (await response.json()) as { access_token?: string };
-  if (!data.access_token) throw new Error("PayPal sandbox OAuth returned no access token");
+  if (!data.access_token) throw new Error("PayPal OAuth response was incomplete");
   return data.access_token;
 }
 
 async function paypalRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const token = await accessToken();
-  const response = await fetch(`${PAYPAL_API}${path}`, {
+  const config = paypalConfig();
+  const token = await accessToken(config);
+  const response = await fetch(`${config.apiBase}${path}`, {
     ...init,
     headers: {
       Authorization: `Bearer ${token}`,
@@ -41,7 +70,7 @@ async function paypalRequest<T>(path: string, init: RequestInit = {}): Promise<T
     },
     cache: "no-store",
   });
-  if (!response.ok) throw new Error(`PayPal sandbox request failed (${response.status})`);
+  if (!response.ok) throw new PayPalRequestError(response.status);
   return (await response.json()) as T;
 }
 
@@ -52,10 +81,11 @@ export async function createCheckout(input: {
   returnUrl: string;
   cancelUrl: string;
 }): Promise<{ orderId: string; approvalUrl: string }> {
+  const config = paypalConfig();
   if (!Number.isSafeInteger(input.amountMinor) || input.amountMinor < 100) {
     throw new Error("Donation amount is invalid");
   }
-  if (input.currency !== "USD") throw new Error("Only USD sandbox donations are supported");
+  if (input.currency !== "USD") throw new Error("Only USD donations are supported");
   const amount = (input.amountMinor / 100).toFixed(2);
   const order = await paypalRequest<{
     id?: string;
@@ -76,20 +106,35 @@ export async function createCheckout(input: {
     }),
   });
   const approvalUrl = order.links?.find((link) => link.rel === "approve")?.href;
-  if (!order.id || !approvalUrl) throw new Error("PayPal sandbox order response was incomplete");
+  if (!order.id || !approvalUrl) throw new Error("PayPal order response was incomplete");
   const parsed = new URL(approvalUrl);
-  if (parsed.protocol !== "https:" || !parsed.hostname.endsWith(".sandbox.paypal.com")) {
-    throw new Error("PayPal returned a non-sandbox approval URL");
+  const approvedHost = config.mode === "live"
+    ? ["paypal.com", "www.paypal.com"].includes(parsed.hostname)
+    : ["sandbox.paypal.com", "www.sandbox.paypal.com"].includes(parsed.hostname);
+  if (parsed.protocol !== "https:" || !approvedHost) {
+    throw new Error("PayPal returned an invalid approval URL");
   }
   return { orderId: order.id, approvalUrl };
 }
 
 export async function captureOrder(orderId: string): Promise<{ status: string; captureId?: string }> {
   if (!/^[A-Za-z0-9-]+$/.test(orderId)) throw new Error("PayPal order reference is invalid");
+  const orderPath = `/v2/checkout/orders/${encodeURIComponent(orderId)}`;
+  const existing = await paypalRequest<{
+    status?: string;
+    purchase_units?: Array<{ payments?: { captures?: Array<{ id?: string; status?: string }> } }>;
+  }>(orderPath);
+  const existingCapture = existing.purchase_units?.[0]?.payments?.captures?.[0];
+  if (existing.status === "COMPLETED") {
+    return { status: existingCapture?.status ?? existing.status, captureId: existingCapture?.id };
+  }
+  if (existing.status !== "APPROVED") {
+    return { status: existing.status ?? "UNKNOWN", captureId: existingCapture?.id };
+  }
   const result = await paypalRequest<{
     status?: string;
     purchase_units?: Array<{ payments?: { captures?: Array<{ id?: string; status?: string }> } }>;
-  }>(`/v2/checkout/orders/${encodeURIComponent(orderId)}/capture`, {
+  }>(`${orderPath}/capture`, {
     method: "POST",
     body: "{}",
   });

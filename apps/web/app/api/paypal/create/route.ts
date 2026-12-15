@@ -2,8 +2,9 @@ import { NextResponse } from "next/server";
 import { createCheckout } from "@/lib/paypal";
 
 export async function POST(request: Request) {
-  if (process.env.PAYPAL_ENV !== "sandbox") {
-    return NextResponse.json({ error: "Sandbox checkout is unavailable" }, { status: 503 });
+  const mode = process.env.PAYPAL_ENV;
+  if (mode !== "sandbox" && mode !== "live") {
+    return NextResponse.json({ error: "PayPal checkout is unavailable" }, { status: 503 });
   }
   let body: { amountMinor?: unknown };
   try {
@@ -20,12 +21,12 @@ export async function POST(request: Request) {
     const order = await createCheckout({
       amountMinor: body.amountMinor,
       currency: "USD",
-      description: "Farm Lift International sandbox donation test",
+      description: "Farm Lift International contribution",
       returnUrl: `${origin}/donate/return`,
       cancelUrl: `${origin}/donate/cancel`,
     });
     return NextResponse.json({ approvalUrl: order.approvalUrl });
   } catch {
-    return NextResponse.json({ error: "Sandbox checkout could not be created" }, { status: 502 });
+    return NextResponse.json({ error: "PayPal checkout could not be created" }, { status: 502 });
   }
 }
