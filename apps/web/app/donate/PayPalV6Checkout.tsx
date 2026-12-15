@@ -108,6 +108,17 @@ async function createOrder(amountMinor: number): Promise<{ orderId: string }> {
   return { orderId: data.orderId };
 }
 
+async function createGooglePayOrder(amountMinor: number): Promise<{ orderId: string }> {
+  const response = await fetch("/api/paypal/create", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ amountMinor, paymentSource: "googlepay", requestId: crypto.randomUUID() }),
+  });
+  const data = await response.json() as { orderId?: string; error?: string };
+  if (!response.ok || !data.orderId) throw new Error(data.error ?? "Checkout could not be started.");
+  return { orderId: data.orderId };
+}
+
 async function captureOrder(orderId: string): Promise<void> {
   const response = await fetch("/api/paypal/capture", {
     method: "POST",
@@ -222,13 +233,17 @@ export function PayPalV6Checkout({ mode, clientId }: { mode: Mode; clientId: str
       }
 
       if (isEligible.paylater) {
-        const details = eligible.getDetails("paylater");
-        const session = sdk.createPayLaterOneTimePaymentSession(callbacks);
-        const button = makeButton("paylater-button", "Pay Later with PayPal");
-        if (typeof details.productCode === "string") button.setAttribute("productcode", details.productCode);
-        if (typeof details.countryCode === "string") button.setAttribute("countrycode", details.countryCode);
-        button.addEventListener("click", () => void session.start({ presentationMode: "auto" }, createOrder(amountMinor)).catch(() => setMessage("Pay Later checkout could not be started. Please try again.")));
-        payLaterButton.current?.appendChild(button);
+        try {
+          const details = eligible.getDetails("paylater");
+          const session = sdk.createPayLaterOneTimePaymentSession(callbacks);
+          const button = makeButton("paylater-button", "Pay Later with PayPal");
+          if (typeof details.productCode === "string") button.setAttribute("productcode", details.productCode);
+          if (typeof details.countryCode === "string") button.setAttribute("countrycode", details.countryCode);
+          button.addEventListener("click", () => void session.start({ presentationMode: "auto" }, createOrder(amountMinor)).catch(() => setMessage("Pay Later checkout could not be started. Please try again.")));
+          payLaterButton.current?.appendChild(button);
+        } catch {
+          // Keep other eligible methods available if PayPal details are temporarily unavailable.
+        }
       }
 
       if (isEligible.credit && creditButton.current) {
@@ -263,91 +278,108 @@ export function PayPalV6Checkout({ mode, clientId }: { mode: Mode; clientId: str
       }
 
       if (isEligible.applepay) {
-        await loadExternalScript("apple-pay-sdk", "https://applepay.cdn-apple.com/jsapi/1.latest/apple-pay-sdk.js");
-        if (!window.ApplePaySession) throw new Error("Apple Pay is not available in this browser.");
-        const session = await sdk.createApplePayOneTimePaymentSession();
-        const config = await session.config();
-        const button = makeButton("apple-pay-button", "Pay with Apple Pay");
-        button.setAttribute("buttonstyle", "black");
-        button.setAttribute("type", "buy");
-        button.setAttribute("locale", "en");
-        button.addEventListener("click", () => {
-          const transaction = new window.ApplePaySession!(4, {
-            countryCode: "US",
-            currencyCode: "USD",
-            merchantCapabilities: config.merchantCapabilities,
-            supportedNetworks: config.supportedNetworks,
-            requiredBillingContactFields: ["name", "postalAddress"],
-            requiredShippingContactFields: [],
-            total: { label: "Farm Lift International LLC", amount: (amountMinor / 100).toFixed(2), type: "final" },
+        try {
+          await loadExternalScript("apple-pay-sdk", "https://applepay.cdn-apple.com/jsapi/1.latest/apple-pay-sdk.js");
+          if (!window.ApplePaySession) throw new Error("Apple Pay is not available in this browser.");
+          const session = await sdk.createApplePayOneTimePaymentSession();
+          const config = await session.config();
+          const button = makeButton("apple-pay-button", "Pay with Apple Pay");
+          button.setAttribute("buttonstyle", "black");
+          button.setAttribute("type", "buy");
+          button.setAttribute("locale", "en");
+          button.addEventListener("click", () => {
+            const transaction = new window.ApplePaySession!(4, {
+              countryCode: "US",
+              currencyCode: "USD",
+              merchantCapabilities: config.merchantCapabilities,
+              supportedNetworks: config.supportedNetworks,
+              requiredBillingContactFields: ["name", "postalAddress"],
+              requiredShippingContactFields: [],
+              total: { label: "Farm Lift International LLC", amount: (amountMinor / 100).toFixed(2), type: "final" },
+            });
+            transaction.onvalidatemerchant = async ({ validationURL }) => {
+              try {
+                const { merchantSession } = await session.validateMerchant({ validationUrl: validationURL });
+                transaction.completeMerchantValidation(merchantSession);
+              } catch {
+                transaction.abort();
+                setMessage("Apple Pay merchant validation failed. Use another available method.");
+              }
+            };
+            transaction.onpaymentauthorized = async ({ payment }) => {
+              try {
+                const { orderId } = await createOrder(amountMinor);
+                const confirmation = await session.confirmOrder({ orderId, token: payment.token, billingContact: payment.billingContact, shippingContact: payment.shippingContact });
+                if (confirmation.status === "PAYER_ACTION_REQUIRED") {
+                  transaction.completePayment({ status: window.ApplePaySession!.STATUS_FAILURE });
+                  setMessage("Additional payment verification is required. Choose another available method or contact support.");
+                  return;
+                }
+                await captureOrder(orderId);
+                transaction.completePayment({ status: window.ApplePaySession!.STATUS_SUCCESS });
+                setMessage("Payment confirmed. Thank you for supporting Farm Lift International.");
+              } catch {
+                transaction.completePayment({ status: window.ApplePaySession!.STATUS_FAILURE });
+                setMessage("Apple Pay could not complete this payment. Please try another method.");
+              }
+            };
+            transaction.oncancel = () => setMessage("Apple Pay was cancelled.");
+            transaction.begin();
           });
-          transaction.onvalidatemerchant = async ({ validationURL }) => {
-            try {
-              const { merchantSession } = await session.validateMerchant({ validationUrl: validationURL });
-              transaction.completeMerchantValidation(merchantSession);
-            } catch {
-              transaction.abort();
-              setMessage("Apple Pay merchant validation failed. Use another available method.");
-            }
-          };
-          transaction.onpaymentauthorized = async ({ payment }) => {
-            try {
-              const { orderId } = await createOrder(amountMinor);
-              await session.confirmOrder({ orderId, token: payment.token, billingContact: payment.billingContact, shippingContact: payment.shippingContact });
-              await captureOrder(orderId);
-              transaction.completePayment({ status: window.ApplePaySession!.STATUS_SUCCESS });
-              setMessage("Payment confirmed. Thank you for supporting Farm Lift International.");
-            } catch {
-              transaction.completePayment({ status: window.ApplePaySession!.STATUS_FAILURE });
-              setMessage("Apple Pay could not complete this payment. Please try another method.");
-            }
-          };
-          transaction.oncancel = () => setMessage("Apple Pay was cancelled.");
-          transaction.begin();
-        });
-        applePayButton.current?.appendChild(button);
+          applePayButton.current?.appendChild(button);
+        } catch {
+          // Apple Pay may be ineligible in this browser; continue rendering other methods.
+        }
       }
 
       if (isEligible.googlepay) {
-        await loadExternalScript("google-pay-sdk", "https://pay.google.com/gp/p/js/pay.js");
-        const details = eligible.getDetails("googlepay");
-        const session = sdk.createGooglePayOneTimePaymentSession();
-        const config = session.formatConfigForPaymentRequest(details.config);
-        if (window.google?.payments?.api) {
-          const paymentsClient = new window.google.payments.api.PaymentsClient({
-            environment: mode === "live" ? "PRODUCTION" : "TEST",
-            paymentDataCallbacks: {
-              onPaymentAuthorized: async (paymentData: { paymentMethodData: unknown }) => {
-                try {
-                  const { orderId } = await createOrder(amountMinor);
-                  const result = await session.confirmOrder({ orderId, paymentMethodData: paymentData.paymentMethodData });
-                  if (result.status === "PAYER_ACTION_REQUIRED") throw new Error("Additional payment verification is required.");
-                  await captureOrder(orderId);
-                  setMessage("Payment confirmed. Thank you for supporting Farm Lift International.");
-                  return { transactionState: "SUCCESS" };
-                } catch {
-                  setMessage("Google Pay could not complete this payment. Please try another method.");
-                  return { transactionState: "ERROR", error: { message: "Payment could not be completed." } };
-                }
+        try {
+          await loadExternalScript("google-pay-sdk", "https://pay.google.com/gp/p/js/pay.js");
+          const details = eligible.getDetails("googlepay");
+          const session = sdk.createGooglePayOneTimePaymentSession();
+          const config = session.formatConfigForPaymentRequest(details.config);
+          if (window.google?.payments?.api) {
+            const paymentsClient = new window.google.payments.api.PaymentsClient({
+              environment: mode === "live" ? "PRODUCTION" : "TEST",
+              paymentDataCallbacks: {
+                onPaymentAuthorized: async (paymentData: { paymentMethodData: unknown }) => {
+                  try {
+                    const { orderId } = await createGooglePayOrder(amountMinor);
+                    const result = await session.confirmOrder({ orderId, paymentMethodData: paymentData.paymentMethodData });
+                    if (result.status === "PAYER_ACTION_REQUIRED") {
+                      setMessage("Additional payment verification is required. Choose another available method or contact support.");
+                      return { transactionState: "ERROR", error: { message: "Additional verification is required." } };
+                    }
+                    if (result.status !== "APPROVED") throw new Error("Google Pay order was not approved.");
+                    await captureOrder(orderId);
+                    setMessage("Payment confirmed. Thank you for supporting Farm Lift International.");
+                    return { transactionState: "SUCCESS" };
+                  } catch {
+                    setMessage("Google Pay could not complete this payment. Please try another method.");
+                    return { transactionState: "ERROR", error: { message: "Payment could not be completed." } };
+                  }
+                },
               },
-            },
-          });
-          const ready = await paymentsClient.isReadyToPay({
-            allowedPaymentMethods: config.allowedPaymentMethods,
-            apiVersion: config.apiVersion,
-            apiVersionMinor: config.apiVersionMinor,
-          });
-          if (ready.result && googlePayButton.current) {
-            const button = paymentsClient.createButton({
-              onClick: () => void paymentsClient.loadPaymentData({
-                ...config,
-                transactionInfo: { countryCode: config.countryCode, currencyCode: "USD", totalPriceStatus: "FINAL", totalPrice: (amountMinor / 100).toFixed(2) },
-                callbackIntents: ["PAYMENT_AUTHORIZATION"],
-              }).catch(() => setMessage("Google Pay could not be opened. Please try another method.")),
             });
-            button.setAttribute("aria-label", "Pay with Google Pay");
-            googlePayButton.current.appendChild(button);
+            const ready = await paymentsClient.isReadyToPay({
+              allowedPaymentMethods: config.allowedPaymentMethods,
+              apiVersion: config.apiVersion,
+              apiVersionMinor: config.apiVersionMinor,
+            });
+            if (ready.result && googlePayButton.current) {
+              const button = paymentsClient.createButton({
+                onClick: () => void paymentsClient.loadPaymentData({
+                  ...config,
+                  transactionInfo: { countryCode: config.countryCode, currencyCode: "USD", totalPriceStatus: "FINAL", totalPrice: (amountMinor / 100).toFixed(2) },
+                  callbackIntents: ["PAYMENT_AUTHORIZATION"],
+                }).catch(() => setMessage("Google Pay could not be opened. Please try another method.")),
+              });
+              button.setAttribute("aria-label", "Pay with Google Pay");
+              googlePayButton.current.appendChild(button);
+            }
           }
+        } catch {
+          // Google Pay may be unavailable in this browser; continue rendering other methods.
         }
       }
 

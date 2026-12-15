@@ -78,6 +78,7 @@ export async function createCheckout(input: {
   amountMinor: number;
   currency: "USD";
   description: string;
+  paymentSource?: "googlepay";
   returnUrl: string;
   cancelUrl: string;
   requestId: string;
@@ -99,6 +100,13 @@ export async function createCheckout(input: {
         description: input.description.slice(0, 127),
         amount: { currency_code: "USD", value: amount },
       }],
+      ...(input.paymentSource === "googlepay" ? {
+        payment_source: {
+          google_pay: {
+            attributes: { verification: { method: "SCA_WHEN_REQUIRED" } },
+          },
+        },
+      } : {}),
       application_context: {
         return_url: input.returnUrl,
         cancel_url: input.cancelUrl,
