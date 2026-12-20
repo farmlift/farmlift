@@ -74,7 +74,10 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;font-size:14px;color
       <h1>Next step: verify your experience</h1>
       <p>Complete this form only if Farm Lift International has invited you to the next stage. It helps us check your experience before any interview. It takes about ten minutes.</p>
     </div>
-    <img src="images/tractor-worker-chicken.jpg" alt="Farm worker holding a chicken with a tractor in the background" loading="lazy" decoding="async">
+    <img src="images/tractor-worker-chicken.jpg"
+         srcset="images/tractor-worker-chicken-480.webp 480w, images/tractor-worker-chicken-1024.webp 1024w, images/tractor-worker-chicken-1600.webp 1600w"
+         sizes="(max-width:640px) 100vw, 150px"
+         alt="Farm worker holding a chicken with a tractor in the background" loading="lazy" decoding="async">
   </div>
 </div>
 </header>
@@ -181,6 +184,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;font-size:14px;color
 </fieldset>
 
 <p class="err" id="err" role="alert"></p>
+<div id="turnstile-box" style="display:flex;gap:8px;align-items:center;margin:10px 0"></div>
 <div class="actions"><button class="btn" type="submit">Submit verification</button></div>
 <p class="fine">When you press Submit, your answers are sent directly to <strong>farmliftinternational@gmail.com</strong>. We reply only from that address.</p>
 </form>
@@ -208,6 +212,8 @@ var TO='farmliftinternational@gmail.com';
 var ENDPOINT='/api/send.php';
 var form=document.getElementById('app'),err=document.getElementById('err'),okBox=document.getElementById('ok'),failBox=document.getElementById('fail'),notice=document.querySelector('.notice'),btn=form.querySelector('button[type=submit]');
 var lastRef='',lastText='',sending=false;
+var TURNSTILE_SITE_KEY=''; // set your Cloudflare Turnstile site key (optional; leave empty to skip)
+var turnstileToken='';
 function v(id){return document.getElementById(id).value.trim();}
 function radio(n){var r=form.querySelector('input[name="'+n+'"]:checked');return r?r.value:'';}
 function kinds(){return Array.prototype.map.call(document.querySelectorAll('#kinds input:checked'),function(i){return i.value;});}
@@ -216,6 +222,16 @@ function show(m,el){
   err.textContent=m;err.style.display='block';clearInvalid();
   if(el){el.setAttribute('aria-invalid','true');if(el.focus){el.focus();}if(el.scrollIntoView){el.scrollIntoView({block:'center'});}}
   else{err.scrollIntoView({block:'center'});}
+}
+if (TURNSTILE_SITE_KEY) {
+  (function(){
+    var tsScript=document.createElement('script');
+    tsScript.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=_ftRenderVer&render=explicit';
+    tsScript.async=true;document.head.appendChild(tsScript);
+    window._ftRenderVer=function(){
+      turnstile.render('turnstile-box',{sitekey:TURNSTILE_SITE_KEY,callback:function(t){turnstileToken=t;},'expired-callback':function(){turnstileToken='';}});
+    };
+  })();
 }
 function build(ref){
 return [
@@ -229,7 +245,7 @@ return [
 'Declaration accepted: true information, consent to verification and sharing with prospective employers, understands no guarantee, fixed term 12-24 months, assistance only under written contract, no fees.'
 ].join('\n');
 }
-function setBusy(b){sending=b;btn.disabled=b;btn.textContent=b?'Sending…':'Submit verification';}
+function setBusy(b){sending=b;btn.disabled=b;btn.textContent=b?'Sending…':'Submit verification'; if(!b){turnstileToken='';}}
 function showOk(ref){form.style.display='none';notice.style.display='none';failBox.style.display='none';document.getElementById('refid').textContent=ref;okBox.style.display='block';window.scrollTo(0,0);okBox.focus();}
 function showFail(text){document.getElementById('out').value=text;document.getElementById('mail').href='mailto:'+TO+'?subject='+encodeURIComponent('Candidate verification – '+v('name')+' ['+lastRef+']')+'&body='+encodeURIComponent(text);form.style.display='none';notice.style.display='none';okBox.style.display='none';failBox.style.display='block';window.scrollTo(0,0);failBox.focus();}
 form.addEventListener('submit',function(e){
@@ -244,6 +260,7 @@ if(v('term')!=='Yes'){return show('Our vacancies are fixed-term roles of 12 to 2
 if(!document.getElementById('rc').checked){return show('Please agree that we may contact your references.',document.getElementById('rc'));}
 if(!(document.getElementById('c1').checked&&document.getElementById('c2').checked&&document.getElementById('c3').checked)){return show('Please accept all three declarations to continue.',document.getElementById('c1'));}
 if(sending){return;}
+if(TURNSTILE_SITE_KEY&&!turnstileToken){return show('Please complete the CAPTCHA.');}
 if(document.getElementById('hp').value){showOk('FV-'+Date.now().toString(36).toUpperCase());return;}
 var ref='FV-'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();
 lastRef=ref;lastText=build(ref);send(ref,lastText);
@@ -255,6 +272,7 @@ var timer=setTimeout(function(){if(ctl){ctl.abort();}},20000);
 var payload={
 _subject:'Candidate verification – '+v('name')+' ['+ref+']',_replyto:v('email'),
 _honey:document.getElementById('hp').value||'',
+_turnstile:turnstileToken||'',
 reference_id:ref,first_application_ref:v('refid_in'),full_name:v('name'),email:v('email'),phone:v('phone'),
 employer1:v('e1name')+' | '+v('e1loc')+' | '+v('e1dates')+' | '+v('e1title'),duties:v('e1duty'),size:v('e1size'),milking_method:v('e1milk'),worked_with:kinds().join('; '),
 employer2:(v('e2name')||'None')+' | '+(v('e2dates')||'-')+' | '+(v('e2title')||'-'),

@@ -1,0 +1,127 @@
+/**
+ * api/send.js — Vercel serverless function (Node + Resend)
+ * Alternative to api/send.php for static hosts (Vercel / Netlify).
+ * Receives the same JSON payload as the HTML forms.
+ *
+ * Deploy: put this file at api/send.js, set env vars:
+ *   RESEND_API_KEY  (from https://resend.com)
+ *   ADMIN_EMAIL     (default farmliftinternational@gmail.com)
+ *   FROM_EMAIL      (a verified Resend domain, e.g. no-reply@farmliftinternational.com)
+ *   FROM_NAME       (default Farm Lift Website)
+ *   TURNSTILE_SECRET (optional; leave empty to skip CAPTCHA)
+ *
+ * Then change ENDPOINT in each form's <script> from '/api/send.php' to '/api/send.js'.
+ */
+
+import { Resend } from 'resend';
+
+const resend = new Resend(process.env.RESEND_API_KEY);
+
+const SKIP = ['_honey', '_subject', '_replyto', '_turnstile'];
+
+function buildBody(data) {
+  const lines = [];
+  for (const [key, value] of Object.entries(data)) {
+    if (SKIP.includes(key)) continue;
+    if (value === null || value === undefined) {
+      lines.push(`${key}: `);
+    } else if (typeof value === 'object') {
+      lines.push(`${key}: ${JSON.stringify(value)}`);
+    } else {
+      lines.push(`${key}: ${value}`);
+    }
+  }
+  return lines.join('\n');
+}
+
+export default async function handler(req, res) {
+  // CORS
+  const origin = req.headers.origin || '*';
+  res.setHeader('Access-Control-Allow-Origin', origin);
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+
+  if (req.method === 'OPTIONS') {
+    res.status(204).end();
+    return;
+  }
+  if (req.method !== 'POST') {
+    res.status(405).json({ success: false, message: 'Method not allowed' });
+    return;
+  }
+
+  let data;
+  try {
+    data = JSON.parse(req.body || '{}');
+  } catch {
+    res.status(400).json({ success: false, message: 'Invalid JSON payload' });
+    return;
+  }
+  if (!data || typeof data !== 'object') {
+    res.status(400).json({ success: false, message: 'Invalid JSON payload' });
+    return;
+  }
+
+  // Honeypot
+  if (data._honey) {
+    res.status(200).json({ success: true });
+    return;
+  }
+
+  // Optional Turnstile
+  const turnstileSecret = process.env.TURNSTILE_SECRET || '';
+  const turnstileToken = data._turnstile || '';
+  if (turnstileSecret && !turnstileToken) {
+    res.status(400).json({ success: false, message: 'CAPTCHA required' });
+    return;
+  }
+  if (turnstileSecret && turnstileToken) {
+    try {
+      const verify = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          secret: turnstileSecret,
+          response: turnstileToken,
+          remoteip: (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim(),
+        }),
+      });
+      const verifyJson = await verify.json();
+      if (!verifyJson || verifyJson.success !== true) {
+        res.status(400).json({ success: false, message: 'CAPTCHA verification failed' });
+        return;
+      }
+    } catch {
+      res.status(400).json({ success: false, message: 'CAPTCHA verification failed' });
+      return;
+    }
+  }
+
+  // Rate limiting (Vercel: in-memory per deployment; pair with Vercel Rate Limit in production)
+  // NOTE: For production rate limiting on Vercel, enable Vercel Rate Limit or use Upstash/KV.
+
+  const to = process.env.ADMIN_EMAIL || 'farmliftinternational@gmail.com';
+  const subject = data._subject || 'Farm Lift submission';
+  const replyTo = data._replyto && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data._replyto)
+    ? data._replyto : undefined;
+  const body = buildBody(data);
+  const fromEmail = process.env.FROM_EMAIL || 'no-reply@farmliftinternational.com';
+  const fromName = process.env.FROM_NAME || 'Farm Lift Website';
+
+  try {
+    await resend.emails.send({
+      from: `${fromName} <${fromEmail}>`,
+      to: [to],
+      reply_to: replyTo,
+      subject,
+      text: body,
+    });
+    res.status(200).json({ success: true });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ success: false, message: 'Email delivery failed' });
+  }
+}

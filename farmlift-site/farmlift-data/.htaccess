@@ -1,0 +1,13 @@
+# farmlift-data/.htaccess — block all direct access to submission storage.
+# This directory should ideally live OUTSIDE the web root. If it must be inside,
+# this denies public HTTP access to everything here.
+Options -Indexes
+<FilesMatch "\.(jsonl|json|csv|log|php)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Content-Type "text/plain; charset=UTF-8"
+    Header always set Cache-Control "no-store"
+</IfModule>

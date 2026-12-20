@@ -1,0 +1,23 @@
+# api/.htaccess — protect Farm Lift API directory (cPanel / Apache hosts)
+# - Blocks directory listing
+# - Denies direct access to everything except send.php
+# - Security headers
+
+Options -Indexes
+
+<FilesMatch "\.(php|jsonl|csv|log)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+<Files "send.php">
+    Order Allow,Deny
+    Allow from all
+</Files>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>

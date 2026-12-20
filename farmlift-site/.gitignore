@@ -1,0 +1,8 @@
+# Runtime data (created by api/send.php) — never commit submissions
+farmlift-data/*.jsonl
+farmlift-data/rate_*.json
+farmlift-data/submissions.jsonl
+api/submissions.csv
+
+# Local verification server
+*.log

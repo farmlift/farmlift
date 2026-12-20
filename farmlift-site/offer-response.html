@@ -73,7 +73,10 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;font-size:14px;color
       <h1>Your response to our offer</h1>
       <p>Complete this form only if Farm Lift International has sent you a written offer or draft contract and invited you to this step. It takes about ten minutes.</p>
     </div>
-    <img src="images/flyer-recruitment-poster.png" alt="Farm Lift International recruitment flyer" loading="lazy" decoding="async">
+    <img src="images/flyer-recruitment-poster.jpg"
+         srcset="images/flyer-recruitment-poster-480.webp 480w, images/flyer-recruitment-poster-1024.webp 1024w, images/flyer-recruitment-poster-1600.webp 1600w"
+         sizes="(max-width:640px) 100vw, 150px"
+         alt="Farm Lift International recruitment flyer" loading="lazy" decoding="async">
   </div>
 </div>
 </header>
@@ -144,6 +147,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;font-size:14px;color
 </fieldset>
 
 <p class="err" id="err" role="alert"></p>
+<div id="turnstile-box" style="display:flex;gap:8px;align-items:center;margin:10px 0"></div>
 <div class="actions"><button class="btn" type="submit">Submit response</button></div>
 <p class="fine">When you press Submit, your response is sent directly to <strong>farmliftinternational@gmail.com</strong>.</p>
 </form>
@@ -171,6 +175,8 @@ var TO='farmliftinternational@gmail.com';
 var ENDPOINT='/api/send.php';
 var form=document.getElementById('app'),err=document.getElementById('err'),okBox=document.getElementById('ok'),failBox=document.getElementById('fail'),notice=document.querySelector('.notice'),btn=form.querySelector('button[type=submit]');
 var lastRef='',lastText='',lastDec='',sending=false;
+var TURNSTILE_SITE_KEY=''; // set your Cloudflare Turnstile site key (optional; leave empty to skip)
+var turnstileToken='';
 function v(id){return document.getElementById(id).value.trim();}
 function radio(n){var r=form.querySelector('input[name="'+n+'"]:checked');return r?r.value:'';}
 function clearInvalid(){Array.prototype.forEach.call(form.querySelectorAll('[aria-invalid="true"]'),function(e){e.removeAttribute('aria-invalid');});}
@@ -188,6 +194,16 @@ function toggle(){
   Array.prototype.forEach.call(document.querySelectorAll('.more3'),function(e){e.style.display=dec?'none':'flex';});
 }
 Array.prototype.forEach.call(document.querySelectorAll('input[name=decision]'),function(r){r.addEventListener('change',toggle);});
+if (TURNSTILE_SITE_KEY) {
+  (function(){
+    var tsScript=document.createElement('script');
+    tsScript.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=_ftRenderOff&render=explicit';
+    tsScript.async=true;document.head.appendChild(tsScript);
+    window._ftRenderOff=function(){
+      turnstile.render('turnstile-box',{sitekey:TURNSTILE_SITE_KEY,callback:function(t){turnstileToken=t;},'expired-callback':function(){turnstileToken='';}});
+    };
+  })();
+}
 function build(ref){
 var dec=radio('decision');
 var L=['FARM LIFT INTERNATIONAL – OFFER RESPONSE','Reference ID: '+ref,'Offer/contract ref: '+v('offer_ref'),'Verification ref: '+v('ver_ref'),'',
@@ -203,7 +219,7 @@ if(dec!=='Decline'){
 L.push('','Declarations accepted: true information'+(dec!=='Decline'?'; read the offer; not a contract, no visa guarantee, assistance only under written contract; no fee, official fees paid directly to authorities.':'.'));
 return L.join('\n');
 }
-function setBusy(b){sending=b;btn.disabled=b;btn.textContent=b?'Sending…':'Submit response';}
+function setBusy(b){sending=b;btn.disabled=b;btn.textContent=b?'Sending…':'Submit response'; if(!b){turnstileToken='';}}
 function showOk(ref,dec){
   form.style.display='none';notice.style.display='none';failBox.style.display='none';document.getElementById('refid').textContent=ref;
   var t={
@@ -233,6 +249,7 @@ if(dec!=='Decline'){
 }
 if(!document.getElementById('c1').checked){return show('Please confirm that your information is true.',document.getElementById('c1'));}
 if(sending){return;}
+if(TURNSTILE_SITE_KEY&&!turnstileToken){return show('Please complete the CAPTCHA.');}
 if(document.getElementById('hp').value){showOk('FO-'+Date.now().toString(36).toUpperCase(),dec);return;}
 var ref='FO-'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();
 lastRef=ref;lastDec=dec;lastText=build(ref);send(ref,lastText,dec);
@@ -244,6 +261,7 @@ var timer=setTimeout(function(){if(ctl){ctl.abort();}},20000);
 var payload={
 _subject:'Offer response ('+dec+') – '+v('name')+' ['+ref+']',_replyto:v('email'),
 _honey:document.getElementById('hp').value||'',
+_turnstile:turnstileToken||'',
 reference_id:ref,offer_ref:v('offer_ref'),verification_ref:v('ver_ref'),decision:dec,full_name:v('name'),email:v('email'),phone:v('phone'),comments:v('qtext')||'None',full_text:text
 };
 if(dec!=='Decline'){

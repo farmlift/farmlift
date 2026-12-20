@@ -74,7 +74,10 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;font-size:14px;color
       <h1>Apply for farm helper vacancies</h1>
       <p>Complete this form to be considered when vacancies are available. Our vacancies are fixed-term roles of 12 to 24 months. It takes about five minutes.</p>
     </div>
-    <img src="images/greenhouse-worker-strawberries.jpg" alt="Farm worker tending strawberry plants in a greenhouse" loading="lazy" decoding="async">
+    <img src="images/greenhouse-worker-strawberries.jpg"
+         srcset="images/greenhouse-worker-strawberries-480.webp 480w, images/greenhouse-worker-strawberries-1024.webp 1024w, images/greenhouse-worker-strawberries-1600.webp 1600w"
+         sizes="(max-width:640px) 100vw, 150px"
+         alt="Farm worker tending strawberry plants in a greenhouse" loading="lazy" decoding="async">
   </div>
 </div>
 </header>
@@ -163,6 +166,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;font-size:14px;color
 </fieldset>
 
 <p class="err" id="err" role="alert"></p>
+<div id="turnstile-box" style="display:flex;gap:8px;align-items:center;margin:10px 0"></div>
 <div class="actions"><button class="btn" type="submit">Submit application</button></div>
 <p class="fine">When you press Submit, your application is sent directly to <strong>farmliftinternational@gmail.com</strong>. We reply only from that address. Never send passport copies, ID or bank details.</p>
 </form>
@@ -190,6 +194,8 @@ var TO='farmliftinternational@gmail.com';
 var ENDPOINT='/api/send.php';
 var form=document.getElementById('app'),err=document.getElementById('err'),okBox=document.getElementById('ok'),failBox=document.getElementById('fail'),notice=document.querySelector('.notice'),btn=form.querySelector('button[type=submit]');
 var lastText='',lastRef='',sending=false;
+var TURNSTILE_SITE_KEY=''; // set your Cloudflare Turnstile site key (optional; leave empty to skip)
+var turnstileToken='';
 function v(id){return document.getElementById(id).value.trim();}
 function radio(n){var r=form.querySelector('input[name="'+n+'"]:checked');return r?r.value:'';}
 function roles(){return Array.prototype.map.call(document.querySelectorAll('#roles input:checked'),function(i){return i.value;});}
@@ -199,6 +205,17 @@ function show(m,el){
   clearInvalid();
   if(el){el.setAttribute('aria-invalid','true');if(el.focus){el.focus();}if(el.scrollIntoView){el.scrollIntoView({block:'center'});}}
   else{err.scrollIntoView({block:'center'});}
+}
+if (TURNSTILE_SITE_KEY) {
+  (function(){
+    var tsBox=document.getElementById('turnstile-box');
+    var tsScript=document.createElement('script');
+    tsScript.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=_ftRenderApply&render=explicit';
+    tsScript.async=true;document.head.appendChild(tsScript);
+    window._ftRenderApply=function(){
+      turnstile.render('turnstile-box',{sitekey:TURNSTILE_SITE_KEY,callback:function(t){turnstileToken=t;},'expired-callback':function(){turnstileToken='';}});
+    };
+  })();
 }
 function build(ref){
 return [
@@ -225,11 +242,12 @@ if(v('years')!=='None'&&(!v('lastfarm')||!v('dates'))){return show('Please add y
 if(v('season')!=='Yes'){return show('Our vacancies are fixed-term roles of 12 to 24 months. Please confirm you can commit to that term to apply.',document.getElementById('season'));}
 if(!(document.getElementById('c1').checked&&document.getElementById('c2').checked&&document.getElementById('c3').checked)){return show('Please accept all three declarations to continue.',document.getElementById('c1'));}
 if(sending){return;}
+if(TURNSTILE_SITE_KEY&&!turnstileToken){return show('Please complete the CAPTCHA.');}
 if(document.getElementById('hp').value){showOk('FL-'+Date.now().toString(36).toUpperCase());return;}
 var ref='FL-'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();
 lastRef=ref;lastText=build(ref);send(ref,lastText);
 });
-function setBusy(b){sending=b;btn.disabled=b;btn.textContent=b?'Sending…':'Submit application';}
+function setBusy(b){sending=b;btn.disabled=b;btn.textContent=b?'Sending…':'Submit application'; if(!b){turnstileToken='';}}
 function showOk(ref){form.style.display='none';notice.style.display='none';failBox.style.display='none';document.getElementById('refid').textContent=ref;okBox.style.display='block';window.scrollTo(0,0);okBox.focus();}
 function showFail(text){document.getElementById('out').value=text;document.getElementById('mail').href='mailto:'+TO+'?subject='+encodeURIComponent('Candidate application – '+v('name')+' ['+lastRef+']')+'&body='+encodeURIComponent(text);form.style.display='none';notice.style.display='none';okBox.style.display='none';failBox.style.display='block';window.scrollTo(0,0);failBox.focus();}
 function send(ref,text){
@@ -240,6 +258,7 @@ var payload={
 _subject:'Candidate application – '+v('name')+' ['+ref+']',
 _replyto:v('email'),
 _honey:document.getElementById('hp').value||'',
+_turnstile:turnstileToken||'',
 reference_id:ref,full_name:v('name'),email:v('email'),phone:v('phone'),nationality:v('nat'),country_of_residence:v('res'),age_18_plus:radio('adult'),
 roles_of_interest:roles().join('; '),earliest_availability:v('avail'),can_commit_12_24_months:v('season'),years_experience:v('years'),english_level:v('eng'),
 most_recent_farm:v('lastfarm')||'Not answered',dates_worked:v('dates')||'Not answered',reference_contact:v('ref')||'Not provided',licence:v('lic')||'Not provided',
