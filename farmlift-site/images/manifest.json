@@ -1,0 +1,490 @@
+[
+  {
+    "filename": "flyer-recruitment-poster.png",
+    "originalName": "20261220_221858_0000.png",
+    "width": 1638,
+    "height": 2048,
+    "alt": "Farm Lift International recruitment flyer \u2013 Work in American Agriculture, employer-funded, zero worker fees",
+    "role": "flyer",
+    "usedOn": [
+      "index.html hero",
+      "offer-response.html header"
+    ]
+  },
+  {
+    "filename": "flyer-recruitment-poster-alt.png",
+    "originalName": "20261220_221858_0000_1.png",
+    "width": 1638,
+    "height": 2048,
+    "alt": "Farm Lift International recruitment flyer alternate view",
+    "role": "flyer",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "tractor-field-wide.jpg",
+    "originalName": "33519bea469a3ec2283f52ea374e4208.jpg",
+    "width": 736,
+    "height": 483,
+    "alt": "Tractor working in a wide farm field",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "greenhouse-worker-strawberries.jpg",
+    "originalName": "44e541559042b537f9e5c57b9de334cb.jpg",
+    "width": 736,
+    "height": 1104,
+    "alt": "Farm worker tending strawberry plants in a greenhouse",
+    "role": "card",
+    "usedOn": [
+      "apply.html header",
+      "index.html role tile greenhouse"
+    ]
+  },
+  {
+    "filename": "workers-packing-produce.jpg",
+    "originalName": "4840e1aebf0201c12308b4f4d9d17a1b.jpg",
+    "width": 736,
+    "height": 414,
+    "alt": "Farm workers packing fresh produce",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "nursery-seedlings.jpg",
+    "originalName": "4c6211bc1a93e01bf6e692f8d65a2b61.jpg",
+    "width": 736,
+    "height": 736,
+    "alt": "Young seedlings in a farm nursery",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "tractor-worker-chicken.jpg",
+    "originalName": "5109ae09d2450da9d6b04f1a276ac6f8.jpg",
+    "width": 736,
+    "height": 981,
+    "alt": "Farm worker holding a chicken with a tractor in the background",
+    "role": "card",
+    "usedOn": [
+      "verification.html header",
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "livestock-cattle-field.jpg",
+    "originalName": "72cbd24b2223413acd045503399dd1b0.jpg",
+    "width": 736,
+    "height": 981,
+    "alt": "Cattle grazing in a farm field with livestock",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "fruit-vegetable-harvest.jpg",
+    "originalName": "8918857000bb04f2abb35696ea44a8d6.jpg",
+    "width": 736,
+    "height": 460,
+    "alt": "Freshly harvested fruits and vegetables",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "poultry-chicken-coop.jpg",
+    "originalName": "9a5f3804fd93506c6ecbc694bed69dde.jpg",
+    "width": 736,
+    "height": 1104,
+    "alt": "Poultry chickens in a farm coop",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "greenhouse-interior.jpg",
+    "originalName": "a1f34d4f78924eda6059ed8992f4e19c.jpg",
+    "width": 736,
+    "height": 736,
+    "alt": "Rows of plants inside a greenhouse",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "crop-farming-harvest.jpg",
+    "originalName": "a672ff172c834d26741ddbe9bd87d437.jpg",
+    "width": 736,
+    "height": 981,
+    "alt": "Crop farming harvest in a field",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "farm-workers-team.jpg",
+    "originalName": "b87b59c2ed51b6cd293719181b7c1003.jpg",
+    "width": 736,
+    "height": 736,
+    "alt": "Team of farm workers posing together",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "tractor-driver-field.jpg",
+    "originalName": "db1401bec737701d46d039687d159dbf.jpg",
+    "width": 736,
+    "height": 981,
+    "alt": "Tractor driver operating machinery in a field",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "role-crop-harvesting.jpg",
+    "originalName": "IMG-20261214-WA0099.jpg",
+    "width": 960,
+    "height": 1280,
+    "alt": "Workers harvesting crops in a field",
+    "role": "card",
+    "usedOn": [
+      "index.html role tile crop harvesting",
+      "apply.html header alt"
+    ]
+  },
+  {
+    "filename": "role-greenhouse-operations.jpg",
+    "originalName": "IMG-20261214-WA0100.jpg",
+    "width": 960,
+    "height": 1280,
+    "alt": "Greenhouse operations with rows of plants",
+    "role": "card",
+    "usedOn": [
+      "index.html role tile greenhouse"
+    ]
+  },
+  {
+    "filename": "role-fruit-vegetable-picking.jpg",
+    "originalName": "IMG-20261214-WA0101.jpg",
+    "width": 960,
+    "height": 1280,
+    "alt": "Workers picking fruits and vegetables",
+    "role": "card",
+    "usedOn": [
+      "index.html role tile fruit vegetable picking"
+    ]
+  },
+  {
+    "filename": "gallery-livestock-cows.jpg",
+    "originalName": "IMG-20261214-WA0102.jpg",
+    "width": 1198,
+    "height": 1280,
+    "alt": "Dairy cows in a livestock pen",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "gallery-tractor-work.jpg",
+    "originalName": "IMG-20261214-WA0103.jpg",
+    "width": 960,
+    "height": 1280,
+    "alt": "Tractor working in a farm field",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "gallery-poultry-house.jpg",
+    "originalName": "IMG-20261214-WA0107.jpg",
+    "width": 960,
+    "height": 1280,
+    "alt": "Poultry house with chickens",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "gallery-greenhouse-rows.jpg",
+    "originalName": "IMG-20261214-WA0108.jpg",
+    "width": 960,
+    "height": 1280,
+    "alt": "Rows of crops growing in a greenhouse",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "gallery-fruit-orchard.jpg",
+    "originalName": "IMG-20261214-WA0112.jpg",
+    "width": 960,
+    "height": 1280,
+    "alt": "Fruit orchard with trees",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "gallery-harvest-basket.jpg",
+    "originalName": "IMG-20261214-WA0119.jpg",
+    "width": 1920,
+    "height": 2560,
+    "alt": "Basket of freshly harvested produce",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "gallery-tractor-closeup.jpg",
+    "originalName": "IMG-20261214-WA0120.jpg",
+    "width": 1920,
+    "height": 2560,
+    "alt": "Close-up of a tractor in a field",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "gallery-worker-field.jpg",
+    "originalName": "IMG-20261214-WA0121.jpg",
+    "width": 1920,
+    "height": 2560,
+    "alt": "Farm worker walking through a field",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "gallery-calves-pen.jpg",
+    "originalName": "IMG-20261214-WA0128.jpg",
+    "width": 960,
+    "height": 1280,
+    "alt": "Young calves in a farm pen",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "gallery-greenhouse-strawberries.jpg",
+    "originalName": "IMG-20261214-WA0131.jpg",
+    "width": 1920,
+    "height": 2560,
+    "alt": "Strawberry plants growing in a greenhouse",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "gallery-packing-shed.jpg",
+    "originalName": "IMG-20261214-WA0132.jpg",
+    "width": 1920,
+    "height": 2560,
+    "alt": "Produce packing shed with workers",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "gallery-crop-rows.jpg",
+    "originalName": "IMG-20261214-WA0134.jpg",
+    "width": 1920,
+    "height": 2560,
+    "alt": "Rows of crops in a large field",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "gallery-dairy-milking.jpg",
+    "originalName": "IMG-20261214-WA0137.jpg",
+    "width": 1920,
+    "height": 2560,
+    "alt": "Dairy milking operation",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "gallery-goats-pen.jpg",
+    "originalName": "IMG-20261214-WA0138.jpg",
+    "width": 960,
+    "height": 1280,
+    "alt": "Goats in a farm pen",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "gallery-field-work.jpg",
+    "originalName": "IMG-20261214-WA0140.jpg",
+    "width": 1920,
+    "height": 2560,
+    "alt": "General farm field work",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "gallery-harvest-team.jpg",
+    "originalName": "IMG-20261214-WA0141.jpg",
+    "width": 1920,
+    "height": 2560,
+    "alt": "Harvest team working together",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "gallery-nursery-plants.jpg",
+    "originalName": "IMG-20261214-WA0143.jpg",
+    "width": 1920,
+    "height": 2560,
+    "alt": "Nursery plants ready for planting",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "gallery-poultry-free-range.jpg",
+    "originalName": "IMG-20261214-WA0148.jpg",
+    "width": 960,
+    "height": 1280,
+    "alt": "Free-range poultry on a farm",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "gallery-tractor-loader.jpg",
+    "originalName": "IMG-20261214-WA0149.jpg",
+    "width": 1197,
+    "height": 1280,
+    "alt": "Tractor with loader attachment",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "gallery-orchard-apples.jpg",
+    "originalName": "IMG-20261214-WA0154.jpg",
+    "width": 1920,
+    "height": 2560,
+    "alt": "Apple orchard with fruit trees",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "gallery-greenhouse-workers.jpg",
+    "originalName": "IMG-20261214-WA0155.jpg",
+    "width": 1920,
+    "height": 2560,
+    "alt": "Workers inside a greenhouse",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "gallery-livestock-sheep.jpg",
+    "originalName": "IMG-20261214-WA0158.jpg",
+    "width": 1920,
+    "height": 2560,
+    "alt": "Sheep in a livestock pen",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "gallery-harvest-crate.jpg",
+    "originalName": "IMG-20261214-WA0160.jpg",
+    "width": 1920,
+    "height": 2560,
+    "alt": "Crate of harvested produce",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "gallery-field-workers.jpg",
+    "originalName": "IMG-20261214-WA0161.jpg",
+    "width": 1920,
+    "height": 2560,
+    "alt": "Farm workers in a field",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "gallery-packing-line.jpg",
+    "originalName": "IMG-20261214-WA0163.jpg",
+    "width": 1920,
+    "height": 2560,
+    "alt": "Produce packing line",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "gallery-tractor-driver.jpg",
+    "originalName": "IMG-20261214-WA0164.jpg",
+    "width": 1920,
+    "height": 2560,
+    "alt": "Tractor driver in a field",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  },
+  {
+    "filename": "gallery-greenhouse-interior.jpg",
+    "originalName": "IMG-20261214-WA0165.jpg",
+    "width": 1920,
+    "height": 2560,
+    "alt": "Interior of a working greenhouse",
+    "role": "gallery",
+    "usedOn": [
+      "index.html gallery"
+    ]
+  }
+]

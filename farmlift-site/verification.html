@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Farm Lift International – Candidate Verification</title>
+<meta name="claude:search" content="Second-step verification form for shortlisted candidates of Farm Lift International, Blaine, Minnesota. Candidates give employer history, references, skills answers and interview availability. Sent automatically. No fees.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1e8;--card:#fff;--ink:#16291f;--muted:#4d6154;--line:#d8d3c2;--green:#123524;--green2:#1f5136;--gold:#c9a227;--goldtxt:#7a5f06;--field:#fbfaf6;--err:#a32020}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a13;--card:#16261c;--ink:#eef0e8;--muted:#b4c2b8;--line:#2f4538;--green:#0a1f14;--green2:#2c6b47;--goldtxt:#e5c86a;--field:#101e16;--err:#ff8a8a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.5;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+header{background:var(--green);color:#f7f3ea}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;flex-wrap:wrap}
+.brand{font-family:'Fraunces',serif;font-weight:800;font-size:24px}
+.tag{font-size:12px;font-weight:600;letter-spacing:.14em;color:#e5c86a}
+.hero{padding:8px 0 34px;display:grid;grid-template-columns:1fr 150px;gap:20px;align-items:center}
+.hero h1{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(30px,6vw,44px);line-height:1.1;margin:0 0 12px}
+.hero p{margin:0;max-width:600px;color:#dfe6dc;font-size:17px}
+.hero img{width:150px;height:110px;object-fit:cover;border-radius:14px;border:2px solid var(--gold)}
+main{padding:28px 0 56px}
+.notice{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:22px;font-size:15px;color:var(--muted)}
+.notice strong{color:var(--ink)}
+fieldset{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 22px 8px;margin:0 0 22px;min-width:0}
+legend{float:left;width:100%;padding:0;margin:0 0 18px;font-family:'Fraunces',serif;font-weight:800;font-size:22px;display:flex;align-items:center;gap:12px}
+legend+*{clear:both}
+.num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#123524;font-family:'Inter',sans-serif;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.f{margin-bottom:18px;min-width:0}
+.f.full{grid-column:1/-1}
+label.l,.l{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.req{color:var(--goldtxt)}
+input[type=text],input[type=email],input[type=tel],input[type=month],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:46px}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--green2)}
+input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--err)}
+.hint{font-size:13px;color:var(--muted);margin-top:5px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{display:flex;align-items:center;gap:10px;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:15px;cursor:pointer}
+.opt input{width:18px;height:18px;accent-color:var(--green2);flex:none}
+.radios{display:flex;gap:10px;flex-wrap:wrap}
+.radios .opt{flex:1 1 130px}
+.radio-group{border:0;padding:0;margin:0 0 18px;min-width:0}
+.radio-group legend{float:none;width:auto;padding:0;margin:0 0 8px;font-family:'Inter',sans-serif;font-weight:600;font-size:14px;display:block}
+.consent{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px;font-size:15px}
+.consent input{width:20px;height:20px;margin-top:2px;accent-color:var(--green2);flex:none}
+.err{color:var(--err);font-size:15px;font-weight:600;margin:0 0 14px;display:none;background:var(--card);border:1px solid var(--err);border-radius:10px;padding:12px 14px}
+.btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:17px;border-radius:12px;padding:15px 28px;background:var(--green);color:#f7f3ea;min-height:50px;text-decoration:none}
+.btn:hover{background:var(--green2)}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--green2)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+#ok{display:none;background:var(--card);border:2px solid var(--green2);border-radius:14px;padding:26px 22px}
+#ok h2{font-family:'Fraunces',serif;margin:0 0 8px;font-size:26px}
+#fail{display:none;background:var(--card);border:2px solid var(--err);border-radius:14px;padding:26px 22px}
+#fail h2{font-family:'Fraunces',serif;margin:0 0 8px;font-size:24px}
+#fail textarea{margin:14px 0;min-height:200px;font-size:14px}
+.okbadge{width:44px;height:44px;border-radius:50%;background:var(--gold);color:#123524;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px;margin-bottom:12px}
+.ref{font-weight:700;letter-spacing:.06em}
+.btn[disabled]{opacity:.6;cursor:wait}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;font-size:14px;color:var(--muted)}
+.fine{font-size:13px;color:var(--muted);margin-top:18px}
+@media(max-width:640px){.grid,.opts{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero img{width:100%;height:150px}fieldset{padding:20px 16px 6px}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+  <div class="top"><a href="index.html" class="brand" style="color:#f7f3ea;text-decoration:none">Farm Lift International</a><div class="tag">CANDIDATE VERIFICATION</div></div>
+  <div class="hero">
+    <div>
+      <h1>Next step: verify your experience</h1>
+      <p>Complete this form only if Farm Lift International has invited you to the next stage. It helps us check your experience before any interview. It takes about ten minutes.</p>
+    </div>
+    <img src="images/tractor-worker-chicken.jpg" alt="Farm worker holding a chicken with a tractor in the background" loading="lazy" decoding="async">
+  </div>
+</div>
+</header>
+
+<main class="wrap">
+<div class="notice"><strong>Please note.</strong> Being invited to this step does not guarantee a job or a visa. Farm Lift International never charges applicants any fee. If anyone asks you for money in our name, do not pay and tell us. Please do not enter passport numbers, ID numbers or bank details anywhere on this form.</div>
+
+<form id="app" novalidate>
+<input type="text" name="_honey" id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true">
+
+<fieldset>
+<legend><span class="num">1</span>Who you are</legend>
+<div class="grid">
+  <div class="f"><label class="l" for="refid_in">Application reference number <span class="req">*</span></label><input id="refid_in" type="text" placeholder="FL-XXXXXXXX" required><div class="hint">The number shown after your first application. If lost, type "not available".</div></div>
+  <div class="f"><label class="l" for="name">Full name <span class="req">*</span></label><input id="name" type="text" required><div class="hint">As it appears on your passport.</div></div>
+  <div class="f"><label class="l" for="email">Email address <span class="req">*</span></label><input id="email" type="email" required><div class="hint">Use the same email as your first application.</div></div>
+  <div class="f"><label class="l" for="phone">Phone or WhatsApp number <span class="req">*</span></label><input id="phone" type="tel" placeholder="+212 600 000000" required><div class="hint">Include your country code.</div></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend><span class="num">2</span>Your work history</legend>
+<p class="hint" style="margin-top:-6px">List your most recent farm job first. A second job is optional.</p>
+<div class="grid">
+  <div class="f"><label class="l" for="e1name">Farm or employer name <span class="req">*</span></label><input id="e1name" type="text" required></div>
+  <div class="f"><label class="l" for="e1loc">Town or region and country <span class="req">*</span></label><input id="e1loc" type="text" required></div>
+  <div class="f"><label class="l" for="e1dates">Dates worked <span class="req">*</span></label><input id="e1dates" type="text" placeholder="e.g. Mar 2021 to Aug 2024" required><div class="hint">Month and year, start to end.</div></div>
+  <div class="f"><label class="l" for="e1title">Your job title <span class="req">*</span></label><input id="e1title" type="text" required></div>
+  <div class="f full"><label class="l" for="e1duty">What were your daily duties? <span class="req">*</span></label><textarea id="e1duty" maxlength="600" placeholder="Milking, feeding, calf care, health checks, tractor work, cleaning." required></textarea></div>
+  <div class="f"><label class="l" for="e1size">How many animals or how large was the farm? <span class="req">*</span></label><input id="e1size" type="text" placeholder="e.g. 60 milking cows" required></div>
+  <div class="f"><label class="l" for="e1milk">How did you milk? <span class="req">*</span></label>
+    <select id="e1milk" required><option value="">Select</option><option>Milking machine in a parlour</option><option>Portable or bucket milking machine</option><option>By hand</option><option>Not applicable</option></select></div>
+  <div class="f full"><span class="l" id="kinds-label">Animals or crops you have worked with <span class="req">*</span></span>
+    <div class="opts" id="kinds" role="group" aria-labelledby="kinds-label">
+      <label class="opt"><input type="checkbox" value="Dairy cows">Dairy cows</label>
+      <label class="opt"><input type="checkbox" value="Beef cattle">Beef cattle</label>
+      <label class="opt"><input type="checkbox" value="Calves">Calves</label>
+      <label class="opt"><input type="checkbox" value="Sheep">Sheep</label>
+      <label class="opt"><input type="checkbox" value="Goats">Goats</label>
+      <label class="opt"><input type="checkbox" value="Poultry">Poultry</label>
+      <label class="opt"><input type="checkbox" value="Field crops">Field crops</label>
+      <label class="opt"><input type="checkbox" value="Greenhouse">Greenhouse</label>
+    </div></div>
+  <div class="f full"><label class="l" for="e2name">Second farm or employer (optional)</label><input id="e2name" type="text"></div>
+  <div class="f"><label class="l" for="e2dates">Dates worked there (optional)</label><input id="e2dates" type="text"></div>
+  <div class="f"><label class="l" for="e2title">Job title there (optional)</label><input id="e2title" type="text"></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend><span class="num">3</span>References</legend>
+<div class="grid">
+  <div class="f"><label class="l" for="r1name">Reference 1: name <span class="req">*</span></label><input id="r1name" type="text" required></div>
+  <div class="f"><label class="l" for="r1rel">Their relationship to you <span class="req">*</span></label><input id="r1rel" type="text" placeholder="e.g. farm owner, supervisor" required></div>
+  <div class="f"><label class="l" for="r1phone">Their phone number <span class="req">*</span></label><input id="r1phone" type="tel" placeholder="+212 600 000000" required><div class="hint">Include the country code.</div></div>
+  <div class="f"><label class="l" for="r1email">Their email (optional)</label><input id="r1email" type="email"></div>
+  <div class="f"><label class="l" for="r2name">Reference 2: name (optional)</label><input id="r2name" type="text"></div>
+  <div class="f"><label class="l" for="r2phone">Reference 2: phone (optional)</label><input id="r2phone" type="tel"></div>
+</div>
+<label class="consent"><input type="checkbox" id="rc"><span>I agree that Farm Lift International may contact my references to confirm my work history. <span class="req">*</span></span></label>
+</fieldset>
+
+<fieldset>
+<legend><span class="num">4</span>Skills check</legend>
+<div class="grid">
+  <div class="f full"><label class="l" for="s1">Describe your morning milking routine, step by step. <span class="req">*</span></label><textarea id="s1" maxlength="700" required></textarea><div class="hint">Write in your own words. Short sentences are fine.</div></div>
+  <div class="f full"><label class="l" for="s2">Which tractor or machines have you operated, and what safety checks do you do before starting? <span class="req">*</span></label><textarea id="s2" maxlength="600" required></textarea></div>
+  <div class="f full"><label class="l" for="lic">Driving or machinery licence (optional)</label><input id="lic" type="text" placeholder="Type and country of issue"></div>
+  <div class="f"><label class="l" for="early">Can you work from 5:00 am and on weekends? <span class="req">*</span></label>
+    <select id="early" required><option value="">Select</option><option>Yes</option><option>No</option><option>Sometimes</option></select></div>
+  <div class="f"><label class="l" for="eng">English level <span class="req">*</span></label>
+    <select id="eng" required><option value="">Select</option><option>Basic</option><option>Conversational</option><option>Fluent</option></select></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend><span class="num">5</span>Interview and availability</legend>
+<div class="grid">
+  <div class="f full"><label class="l" for="slot">Best days and times for a short video call <span class="req">*</span></label><input id="slot" type="text" placeholder="e.g. weekdays 4 to 7 pm Morocco time" required><div class="hint">Please include your time zone.</div></div>
+  <div class="f"><label class="l" for="net">Do you have a stable internet connection for video? <span class="req">*</span></label>
+    <select id="net" required><option value="">Select</option><option>Yes</option><option>Sometimes</option><option>No</option></select></div>
+  <div class="f"><label class="l" for="avail">Earliest start date <span class="req">*</span></label><input id="avail" type="month" required></div>
+  <div class="f"><label class="l" for="term">Can you commit to a fixed term of 12 to 24 months? <span class="req">*</span></label>
+    <select id="term" required><option value="">Select</option><option>Yes</option><option>No</option></select></div>
+  <div class="f"><label class="l" for="pexp">Passport expiry month and year</label><input id="pexp" type="month"><div class="hint">Month and year only, never the passport number.</div></div>
+  <fieldset class="f full radio-group">
+    <legend>Do you hold a valid passport? <span class="req">*</span></legend>
+    <div class="radios">
+      <label class="opt"><input type="radio" name="pass" value="Yes" required>Yes</label>
+      <label class="opt"><input type="radio" name="pass" value="No">No passport</label>
+    </div>
+  </fieldset>
+  <div class="f full"><label class="l" for="refused">Have you ever been refused a visa or permit for any country?</label>
+    <select id="refused"><option value="">Select</option><option>No</option><option>Yes</option><option>Prefer not to say</option></select></div>
+  <div class="f full"><label class="l" for="note">Anything else we should know?</label><textarea id="note" maxlength="300"></textarea></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend><span class="num">6</span>Declaration</legend>
+<label class="consent"><input type="checkbox" id="c1"><span>I confirm that everything I have written is true and complete. False information will end my application. <span class="req">*</span></span></label>
+<label class="consent"><input type="checkbox" id="c2"><span>I agree that Farm Lift International may use my details to verify my application and share them with prospective employers for recruitment purposes. I will not send passport copies, ID or bank details unless asked through an official channel. <span class="req">*</span></span></label>
+<label class="consent"><input type="checkbox" id="c3"><span>I understand that this step does not guarantee employment or a visa, that vacancies are fixed-term (12 to 24 months), that Farm Lift International can assist with the visa and work permit process only under an agreed written contract, that approval is decided by the authorities, and that Farm Lift International charges no fee. <span class="req">*</span></span></label>
+</fieldset>
+
+<p class="err" id="err" role="alert"></p>
+<div class="actions"><button class="btn" type="submit">Submit verification</button></div>
+<p class="fine">When you press Submit, your answers are sent directly to <strong>farmliftinternational@gmail.com</strong>. We reply only from that address.</p>
+</form>
+
+<section id="ok" aria-live="polite" tabindex="-1">
+<div class="okbadge" aria-hidden="true">&#10003;</div>
+<h2 style="font-family:'Fraunces',serif;margin:0 0 8px;font-size:26px">Verification received</h2>
+<p>Thank you. Your reference number is <span class="ref" id="refid"></span>. Please keep it.</p>
+<p>Next, we will check your work history and contact your references. If everything checks out, we will email you from <strong>farmliftinternational@gmail.com</strong> to schedule a short video interview. This step does not guarantee a job or a visa. We never charge fees.</p>
+</section>
+
+<section id="fail" role="alert" aria-live="assertive" tabindex="-1">
+<h2>We could not send your answers</h2>
+<p>Nothing has been lost. Check your internet connection and try again. If it keeps failing, email the text below to <strong>farmliftinternational@gmail.com</strong>.</p>
+<textarea id="out" readonly aria-label="Verification text"></textarea>
+<div class="actions"><button class="btn" id="retry" type="button">Try again</button><a class="btn alt" id="mail" href="#" style="text-decoration:none">Send by email instead</a><button class="btn alt" id="copy" type="button">Copy answers</button><button class="btn alt" id="back" type="button">Edit my answers</button></div>
+</section>
+</main>
+
+<footer><div class="wrap">Farm Lift International · 1302 Ghia St NE, Blaine, Minnesota 55014, USA · farmliftinternational@gmail.com</div></footer>
+
+<script>
+(function(){
+var TO='farmliftinternational@gmail.com';
+var ENDPOINT='/api/send.php';
+var form=document.getElementById('app'),err=document.getElementById('err'),okBox=document.getElementById('ok'),failBox=document.getElementById('fail'),notice=document.querySelector('.notice'),btn=form.querySelector('button[type=submit]');
+var lastRef='',lastText='',sending=false;
+function v(id){return document.getElementById(id).value.trim();}
+function radio(n){var r=form.querySelector('input[name="'+n+'"]:checked');return r?r.value:'';}
+function kinds(){return Array.prototype.map.call(document.querySelectorAll('#kinds input:checked'),function(i){return i.value;});}
+function clearInvalid(){Array.prototype.forEach.call(form.querySelectorAll('[aria-invalid="true"]'),function(e){e.removeAttribute('aria-invalid');});}
+function show(m,el){
+  err.textContent=m;err.style.display='block';clearInvalid();
+  if(el){el.setAttribute('aria-invalid','true');if(el.focus){el.focus();}if(el.scrollIntoView){el.scrollIntoView({block:'center'});}}
+  else{err.scrollIntoView({block:'center'});}
+}
+function build(ref){
+return [
+'FARM LIFT INTERNATIONAL – CANDIDATE VERIFICATION','Reference ID: '+ref,'First application ref: '+v('refid_in'),'',
+'Full name: '+v('name'),'Email: '+v('email'),'Phone: '+v('phone'),'',
+'EMPLOYER 1','Name: '+v('e1name'),'Location: '+v('e1loc'),'Dates: '+v('e1dates'),'Title: '+v('e1title'),'Duties: '+v('e1duty'),'Size: '+v('e1size'),'Milking method: '+v('e1milk'),'Worked with: '+kinds().join('; '),'',
+'EMPLOYER 2','Name: '+(v('e2name')||'None'),'Dates: '+(v('e2dates')||'-'),'Title: '+(v('e2title')||'-'),'',
+'REFERENCES','Ref 1: '+v('r1name')+' | '+v('r1rel')+' | '+v('r1phone')+' | '+(v('r1email')||'no email'),'Ref 2: '+(v('r2name')||'None')+' | '+(v('r2phone')||'-'),'Permission to contact: Yes','',
+'SKILLS','Milking routine: '+v('s1'),'Machinery and safety checks: '+v('s2'),'Licence: '+(v('lic')||'Not provided'),'Can work from 5:00 and weekends: '+v('early'),'English: '+v('eng'),'',
+'AVAILABILITY','Video call times: '+v('slot'),'Stable internet: '+v('net'),'Earliest start: '+v('avail'),'Commit to 12-24 months: '+v('term'),'Valid passport: '+radio('pass'),'Passport expiry (month/year): '+(v('pexp')||'n/a'),'Ever refused a visa/permit: '+(v('refused')||'Not answered'),'Notes: '+(v('note')||'None'),'',
+'Declaration accepted: true information, consent to verification and sharing with prospective employers, understands no guarantee, fixed term 12-24 months, assistance only under written contract, no fees.'
+].join('\n');
+}
+function setBusy(b){sending=b;btn.disabled=b;btn.textContent=b?'Sending…':'Submit verification';}
+function showOk(ref){form.style.display='none';notice.style.display='none';failBox.style.display='none';document.getElementById('refid').textContent=ref;okBox.style.display='block';window.scrollTo(0,0);okBox.focus();}
+function showFail(text){document.getElementById('out').value=text;document.getElementById('mail').href='mailto:'+TO+'?subject='+encodeURIComponent('Candidate verification – '+v('name')+' ['+lastRef+']')+'&body='+encodeURIComponent(text);form.style.display='none';notice.style.display='none';okBox.style.display='none';failBox.style.display='block';window.scrollTo(0,0);failBox.focus();}
+form.addEventListener('submit',function(e){
+e.preventDefault();err.style.display='none';clearInvalid();
+var ids=['refid_in','name','email','phone','e1name','e1loc','e1dates','e1title','e1duty','e1size','e1milk','r1name','r1rel','r1phone','s1','s2','early','eng','slot','net','avail','term'];
+for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(!v(ids[i])){var lbl=document.querySelector('label[for="'+ids[i]+'"]');return show('Please complete: '+(lbl?lbl.textContent.replace('*','').trim():'required field'),el);}}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))){return show('Please enter a valid email address.',document.getElementById('email'));}
+if(!kinds().length){return show('Please select the animals or crops you have worked with.');}
+if(!radio('pass')){return show('Please tell us whether you hold a valid passport.');}
+if(radio('pass')==='Yes'&&!v('pexp')){return show('Please enter the month and year your passport expires.',document.getElementById('pexp'));}
+if(v('term')!=='Yes'){return show('Our vacancies are fixed-term roles of 12 to 24 months. Please confirm you can commit to that term to continue.',document.getElementById('term'));}
+if(!document.getElementById('rc').checked){return show('Please agree that we may contact your references.',document.getElementById('rc'));}
+if(!(document.getElementById('c1').checked&&document.getElementById('c2').checked&&document.getElementById('c3').checked)){return show('Please accept all three declarations to continue.',document.getElementById('c1'));}
+if(sending){return;}
+if(document.getElementById('hp').value){showOk('FV-'+Date.now().toString(36).toUpperCase());return;}
+var ref='FV-'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();
+lastRef=ref;lastText=build(ref);send(ref,lastText);
+});
+function send(ref,text){
+setBusy(true);
+var ctl=('AbortController' in window)?new AbortController():null;
+var timer=setTimeout(function(){if(ctl){ctl.abort();}},20000);
+var payload={
+_subject:'Candidate verification – '+v('name')+' ['+ref+']',_replyto:v('email'),
+_honey:document.getElementById('hp').value||'',
+reference_id:ref,first_application_ref:v('refid_in'),full_name:v('name'),email:v('email'),phone:v('phone'),
+employer1:v('e1name')+' | '+v('e1loc')+' | '+v('e1dates')+' | '+v('e1title'),duties:v('e1duty'),size:v('e1size'),milking_method:v('e1milk'),worked_with:kinds().join('; '),
+employer2:(v('e2name')||'None')+' | '+(v('e2dates')||'-')+' | '+(v('e2title')||'-'),
+reference1:v('r1name')+' | '+v('r1rel')+' | '+v('r1phone')+' | '+(v('r1email')||'no email'),reference2:(v('r2name')||'None')+' | '+(v('r2phone')||'-'),
+milking_routine:v('s1'),machinery_and_safety:v('s2'),licence:v('lic')||'Not provided',early_and_weekends:v('early'),english:v('eng'),
+video_call_times:v('slot'),stable_internet:v('net'),earliest_start:v('avail'),commit_12_24_months:v('term'),valid_passport:radio('pass'),passport_expiry:v('pexp')||'n/a',visa_refused_before:v('refused')||'Not answered',notes:v('note')||'None',full_text:text
+};
+fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload),signal:ctl?ctl.signal:undefined})
+.then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {ok:r.ok,d:d};});})
+.then(function(res){clearTimeout(timer);setBusy(false);if(res.ok&&(res.d.success===true||res.d.success==='true')){showOk(ref);}else{showFail(text);}})
+.catch(function(){clearTimeout(timer);setBusy(false);showFail(text);});
+}
+document.getElementById('retry').addEventListener('click',function(){if(!lastText){return;}failBox.style.display='none';form.style.display='block';notice.style.display='block';send(lastRef,lastText);});
+document.getElementById('copy').addEventListener('click',function(){var t=document.getElementById('out');var b=this;function ok(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy answers';},2000);}try{navigator.clipboard.writeText(t.value).then(ok,function(){t.select();document.execCommand('copy');ok();});}catch(x){t.select();try{document.execCommand('copy');ok();}catch(y){}}});
+document.getElementById('back').addEventListener('click',function(){failBox.style.display='none';form.style.display='block';notice.style.display='block';window.scrollTo(0,0);});
+})();
+</script>
+</body>
+</html>

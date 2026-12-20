@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Farm Lift International – Offer Response</title>
+<meta name="claude:search" content="Third-step offer response and document readiness form for candidates of Farm Lift International who received a written offer. Candidates accept, ask questions or decline, confirm document readiness and travel details. Sent automatically. No fees.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1e8;--card:#fff;--ink:#16291f;--muted:#4d6154;--line:#d8d3c2;--green:#123524;--green2:#1f5136;--gold:#c9a227;--goldtxt:#7a5f06;--field:#fbfaf6;--err:#a32020}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a13;--card:#16261c;--ink:#eef0e8;--muted:#b4c2b8;--line:#2f4538;--green:#0a1f14;--green2:#2c6b47;--goldtxt:#e5c86a;--field:#101e16;--err:#ff8a8a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.5;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+header{background:var(--green);color:#f7f3ea}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;flex-wrap:wrap}
+.brand{font-family:'Fraunces',serif;font-weight:800;font-size:24px}
+.tag{font-size:12px;font-weight:600;letter-spacing:.14em;color:#e5c86a}
+.hero{padding:8px 0 34px;display:grid;grid-template-columns:1fr 150px;gap:20px;align-items:center}
+.hero h1{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(30px,6vw,44px);line-height:1.1;margin:0 0 12px}
+.hero p{margin:0;max-width:600px;color:#dfe6dc;font-size:17px}
+.hero img{width:150px;height:110px;object-fit:cover;border-radius:14px;border:2px solid var(--gold)}
+main{padding:28px 0 56px}
+.notice{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:22px;font-size:15px;color:var(--muted)}
+.notice strong{color:var(--ink)}
+fieldset{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 22px 8px;margin:0 0 22px;min-width:0}
+legend{float:left;width:100%;padding:0;margin:0 0 18px;font-family:'Fraunces',serif;font-weight:800;font-size:22px;display:flex;align-items:center;gap:12px}
+legend+*{clear:both}
+.num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#123524;font-family:'Inter',sans-serif;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.f{margin-bottom:18px;min-width:0}
+.f.full{grid-column:1/-1}
+label.l,.l{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.req{color:var(--goldtxt)}
+input[type=text],input[type=email],input[type=tel],input[type=month],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:46px}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--green2)}
+input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--err)}
+.hint{font-size:13px;color:var(--muted);margin-top:5px}
+.opt{display:flex;align-items:center;gap:10px;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:15px;cursor:pointer}
+.opt input{width:18px;height:18px;accent-color:var(--green2);flex:none}
+.radios{display:flex;gap:10px;flex-wrap:wrap}
+.radios.col{flex-direction:column}
+.radio-group{border:0;padding:0;margin:0 0 18px;min-width:0}
+.radio-group legend{float:none;width:auto;padding:0;margin:0 0 8px;font-family:'Inter',sans-serif;font-weight:600;font-size:14px;display:block}
+.consent{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px;font-size:15px}
+.consent input{width:20px;height:20px;margin-top:2px;accent-color:var(--green2);flex:none}
+.err{color:var(--err);font-size:15px;font-weight:600;margin:0 0 14px;display:none;background:var(--card);border:1px solid var(--err);border-radius:10px;padding:12px 14px}
+.btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:17px;border-radius:12px;padding:15px 28px;background:var(--green);color:#f7f3ea;min-height:50px;text-decoration:none}
+.btn:hover{background:var(--green2)}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--green2)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+#ok{display:none;background:var(--card);border:2px solid var(--green2);border-radius:14px;padding:26px 22px}
+#ok h2{font-family:'Fraunces',serif;margin:0 0 8px;font-size:26px}
+#fail{display:none;background:var(--card);border:2px solid var(--err);border-radius:14px;padding:26px 22px}
+#fail h2{font-family:'Fraunces',serif;margin:0 0 8px;font-size:24px}
+#fail textarea{margin:14px 0;min-height:200px;font-size:14px}
+.okbadge{width:44px;height:44px;border-radius:50%;background:var(--gold);color:#123524;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px;margin-bottom:12px}
+.ref{font-weight:700;letter-spacing:.06em}
+.btn[disabled]{opacity:.6;cursor:wait}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;font-size:14px;color:var(--muted)}
+.fine{font-size:13px;color:var(--muted);margin-top:18px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero img{width:100%;height:150px}fieldset{padding:20px 16px 6px}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+  <div class="top"><a href="index.html" class="brand" style="color:#f7f3ea;text-decoration:none">Farm Lift International</a><div class="tag">OFFER RESPONSE</div></div>
+  <div class="hero">
+    <div>
+      <h1>Your response to our offer</h1>
+      <p>Complete this form only if Farm Lift International has sent you a written offer or draft contract and invited you to this step. It takes about ten minutes.</p>
+    </div>
+    <img src="images/flyer-recruitment-poster.png" alt="Farm Lift International recruitment flyer" loading="lazy" decoding="async">
+  </div>
+</div>
+</header>
+
+<main class="wrap">
+<div class="notice"><strong>Please note.</strong> This form is not a contract and does not guarantee a visa. Any work arrangement exists only under the written contract you sign separately. Farm Lift International never charges applicants any fee. Never type or email passport numbers, ID numbers or bank details here.</div>
+
+<form id="app" novalidate>
+<input type="text" name="_honey" id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true">
+
+<fieldset>
+<legend><span class="num">1</span>Who you are</legend>
+<div class="grid">
+  <div class="f"><label class="l" for="offer_ref">Offer or contract reference <span class="req">*</span></label><input id="offer_ref" type="text" placeholder="From your offer email" required></div>
+  <div class="f"><label class="l" for="ver_ref">Your verification reference <span class="req">*</span></label><input id="ver_ref" type="text" placeholder="FV-XXXXXXXX" required></div>
+  <div class="f"><label class="l" for="name">Full name <span class="req">*</span></label><input id="name" type="text" required><div class="hint">As it appears on your passport.</div></div>
+  <div class="f"><label class="l" for="email">Email address <span class="req">*</span></label><input id="email" type="email" required><div class="hint">Use the same email as before.</div></div>
+  <div class="f"><label class="l" for="phone">Phone or WhatsApp number <span class="req">*</span></label><input id="phone" type="tel" placeholder="+212 600 000000" required><div class="hint">Include your country code.</div></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend><span class="num">2</span>Your response</legend>
+<fieldset class="radio-group">
+  <legend>What is your decision? <span class="req">*</span></legend>
+  <div class="radios col">
+    <label class="opt"><input type="radio" name="decision" value="Accept" required>I accept the offer as written</label>
+    <label class="opt"><input type="radio" name="decision" value="Questions">I have questions or want changes</label>
+    <label class="opt"><input type="radio" name="decision" value="Decline">I decline the offer</label>
+  </div>
+</fieldset>
+<div class="f full"><label class="l" for="qtext">Your questions, requested changes, or reason for declining</label><textarea id="qtext" maxlength="800"></textarea><div class="hint">Required if you have questions or want changes. Optional otherwise.</div></div>
+</fieldset>
+
+<fieldset id="more">
+<legend><span class="num">3</span>Document readiness</legend>
+<p class="hint" style="margin-top:-6px">Tell us what you could provide if asked. Do not send any documents or numbers now.</p>
+<div class="grid">
+  <div class="f"><label class="l" for="d_pass">Valid passport <span class="req">*</span></label><select id="d_pass"><option value="">Select</option><option>Yes, I have it</option><option>I can get it</option><option>Not sure</option><option>No</option></select></div>
+  <div class="f"><label class="l" for="d_photo">Recent passport-style photo <span class="req">*</span></label><select id="d_photo"><option value="">Select</option><option>Yes, I have it</option><option>I can get it</option><option>Not sure</option><option>No</option></select></div>
+  <div class="f"><label class="l" for="d_police">Police clearance certificate <span class="req">*</span></label><select id="d_police"><option value="">Select</option><option>Yes, I have it</option><option>I can get it</option><option>Not sure</option><option>No</option></select></div>
+  <div class="f"><label class="l" for="d_work">Letters or proof of past farm work <span class="req">*</span></label><select id="d_work"><option value="">Select</option><option>Yes, I have it</option><option>I can get it</option><option>Not sure</option><option>No</option></select></div>
+  <div class="f"><label class="l" for="d_lic">Driving or machinery licence or certificate <span class="req">*</span></label><select id="d_lic"><option value="">Select</option><option>Yes, I have it</option><option>I can get it</option><option>Not sure</option><option>No</option></select></div>
+  <div class="f"><label class="l" for="d_med">Willing to attend a medical exam if required <span class="req">*</span></label><select id="d_med"><option value="">Select</option><option>Yes</option><option>No</option><option>Not sure</option></select></div>
+  <div class="f full"><label class="l" for="vcountry">Country and city where you would apply for a visa <span class="req">*</span></label><input id="vcountry" type="text" placeholder="e.g. Casablanca, Morocco"></div>
+</div>
+</fieldset>
+
+<fieldset id="more2">
+<legend><span class="num">4</span>Travel and contact</legend>
+<div class="grid">
+  <div class="f"><label class="l" for="depart">Earliest month you could travel <span class="req">*</span></label><input id="depart" type="month"></div>
+  <div class="f"><label class="l" for="flex">How flexible is that date? <span class="req">*</span></label><select id="flex"><option value="">Select</option><option>Fixed date</option><option>Flexible by 1 month</option><option>Flexible by 2 months or more</option></select></div>
+  <div class="f"><label class="l" for="ec_name">Emergency contact: name <span class="req">*</span></label><input id="ec_name" type="text"></div>
+  <div class="f"><label class="l" for="ec_rel">Their relationship to you <span class="req">*</span></label><input id="ec_rel" type="text"></div>
+  <div class="f"><label class="l" for="ec_phone">Their phone number <span class="req">*</span></label><input id="ec_phone" type="tel" placeholder="+212 600 000000"></div>
+  <div class="f"><label class="l" for="besttime">Best times to reach you (with time zone) <span class="req">*</span></label><input id="besttime" type="text" placeholder="e.g. evenings, Morocco time"></div>
+  <div class="f full"><label class="l" for="needs">Anything we should plan for? (optional)</label><textarea id="needs" maxlength="300"></textarea></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend><span class="num">5</span>Declaration</legend>
+<label class="consent"><input type="checkbox" id="c1"><span>I confirm that everything I have written is true. False information will end my application. <span class="req">*</span></span></label>
+<label class="consent more3"><input type="checkbox" id="c2"><span>I have read the whole written offer or draft contract, and I understand the role, location, pay, term and conditions. <span class="req">*</span></span></label>
+<label class="consent more3"><input type="checkbox" id="c3"><span>I understand that this form is not a contract, that I must sign a separate written contract, that visa approval is decided by the authorities and is not guaranteed, and that Farm Lift International can assist only with the visa and work permit process under that contract. <span class="req">*</span></span></label>
+<label class="consent more3"><input type="checkbox" id="c4"><span>I understand that Farm Lift International charges me no fee, that official government fees are paid by me directly to the authorities, and that I should never send documents or money to anyone except through the official channel. <span class="req">*</span></span></label>
+</fieldset>
+
+<p class="err" id="err" role="alert"></p>
+<div class="actions"><button class="btn" type="submit">Submit response</button></div>
+<p class="fine">When you press Submit, your response is sent directly to <strong>farmliftinternational@gmail.com</strong>.</p>
+</form>
+
+<section id="ok" aria-live="polite" tabindex="-1">
+<div class="okbadge" aria-hidden="true">&#10003;</div>
+<h2 style="font-family:'Fraunces',serif;margin:0 0 8px;font-size:26px">Response received</h2>
+<p>Thank you. Your reference number is <span class="ref" id="refid"></span>. Please keep it.</p>
+<p id="oktext"></p>
+</section>
+
+<section id="fail" role="alert" aria-live="assertive" tabindex="-1">
+<h2>We could not send your response</h2>
+<p>Nothing has been lost. Check your internet connection and try again. If it keeps failing, email the text below to <strong>farmliftinternational@gmail.com</strong>.</p>
+<textarea id="out" readonly aria-label="Offer response text"></textarea>
+<div class="actions"><button class="btn" id="retry" type="button">Try again</button><a class="btn alt" id="mail" href="#" style="text-decoration:none">Send by email instead</a><button class="btn alt" id="copy" type="button">Copy response</button><button class="btn alt" id="back" type="button">Edit my answers</button></div>
+</section>
+</main>
+
+<footer><div class="wrap">Farm Lift International · 1302 Ghia St NE, Blaine, Minnesota 55014, USA · farmliftinternational@gmail.com</div></footer>
+
+<script>
+(function(){
+var TO='farmliftinternational@gmail.com';
+var ENDPOINT='/api/send.php';
+var form=document.getElementById('app'),err=document.getElementById('err'),okBox=document.getElementById('ok'),failBox=document.getElementById('fail'),notice=document.querySelector('.notice'),btn=form.querySelector('button[type=submit]');
+var lastRef='',lastText='',lastDec='',sending=false;
+function v(id){return document.getElementById(id).value.trim();}
+function radio(n){var r=form.querySelector('input[name="'+n+'"]:checked');return r?r.value:'';}
+function clearInvalid(){Array.prototype.forEach.call(form.querySelectorAll('[aria-invalid="true"]'),function(e){e.removeAttribute('aria-invalid');});}
+function show(m,el){
+  err.textContent=m;err.style.display='block';clearInvalid();
+  if(el){el.setAttribute('aria-invalid','true');if(el.focus){el.focus();}if(el.scrollIntoView){el.scrollIntoView({block:'center'});}}
+  else{err.scrollIntoView({block:'center'});}
+}
+var DOCS=[['d_pass','Valid passport'],['d_photo','Passport-style photo'],['d_police','Police clearance certificate'],['d_work','Proof of past farm work'],['d_lic','Licence or certificate'],['d_med','Willing to attend medical exam']];
+function docsText(){return DOCS.map(function(d){return d[1]+': '+(v(d[0])||'n/a');}).join('\n');}
+function toggle(){
+  var dec=radio('decision')==='Decline';
+  document.getElementById('more').style.display=dec?'none':'block';
+  document.getElementById('more2').style.display=dec?'none':'block';
+  Array.prototype.forEach.call(document.querySelectorAll('.more3'),function(e){e.style.display=dec?'none':'flex';});
+}
+Array.prototype.forEach.call(document.querySelectorAll('input[name=decision]'),function(r){r.addEventListener('change',toggle);});
+function build(ref){
+var dec=radio('decision');
+var L=['FARM LIFT INTERNATIONAL – OFFER RESPONSE','Reference ID: '+ref,'Offer/contract ref: '+v('offer_ref'),'Verification ref: '+v('ver_ref'),'',
+'Full name: '+v('name'),'Email: '+v('email'),'Phone: '+v('phone'),'','DECISION: '+dec,'Comments: '+(v('qtext')||'None')];
+if(dec!=='Decline'){
+  L=L.concat([
+    '','DOCUMENT READINESS',docsText(),'Visa application city/country: '+v('vcountry'),
+    '','TRAVEL AND CONTACT','Earliest travel month: '+v('depart'),'Flexibility: '+v('flex'),
+    'Emergency contact: '+v('ec_name')+' | '+v('ec_rel')+' | '+v('ec_phone'),
+    'Best times to reach: '+v('besttime'),'Planning notes: '+(v('needs')||'None')
+  ]);
+}
+L.push('','Declarations accepted: true information'+(dec!=='Decline'?'; read the offer; not a contract, no visa guarantee, assistance only under written contract; no fee, official fees paid directly to authorities.':'.'));
+return L.join('\n');
+}
+function setBusy(b){sending=b;btn.disabled=b;btn.textContent=b?'Sending…':'Submit response';}
+function showOk(ref,dec){
+  form.style.display='none';notice.style.display='none';failBox.style.display='none';document.getElementById('refid').textContent=ref;
+  var t={
+    Accept:'Thank you for accepting. Next, we will email you the written contract steps and tell you, through our official channel, how and when to send documents. Nothing is final until a written contract is signed.',
+    Questions:'Thank you. We will reply to your questions by email from farmliftinternational@gmail.com.',
+    Decline:'Thank you for letting us know. We wish you well.'
+  }[dec]||'';
+  document.getElementById('oktext').textContent=(t?t+' ':'')+'This form is not a contract and does not guarantee a visa. We never charge fees.';
+  okBox.style.display='block';window.scrollTo(0,0);okBox.focus();
+}
+function showFail(text){
+  document.getElementById('out').value=text;
+  document.getElementById('mail').href='mailto:'+TO+'?subject='+encodeURIComponent('Offer response – '+v('name')+' ['+lastRef+']')+'&body='+encodeURIComponent(text);
+  form.style.display='none';notice.style.display='none';okBox.style.display='none';failBox.style.display='block';window.scrollTo(0,0);failBox.focus();
+}
+form.addEventListener('submit',function(e){
+e.preventDefault();err.style.display='none';clearInvalid();
+var base=['offer_ref','ver_ref','name','email','phone'];
+for(var i=0;i<base.length;i++){if(!v(base[i])){var lbl=document.querySelector('label[for="'+base[i]+'"]');return show('Please complete: '+(lbl?lbl.textContent.replace('*','').trim():base[i]),document.getElementById(base[i]));}}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))){return show('Please enter a valid email address.',document.getElementById('email'));}
+var dec=radio('decision');if(!dec){return show('Please choose your decision.');}
+if(dec==='Questions'&&!v('qtext')){return show('Please write your questions or the changes you would like.',document.getElementById('qtext'));}
+if(dec!=='Decline'){
+  var more=['d_pass','d_photo','d_police','d_work','d_lic','d_med','vcountry','depart','flex','ec_name','ec_rel','ec_phone','besttime'];
+  for(var j=0;j<more.length;j++){var el=document.getElementById(more[j]);if(!v(more[j])){var lbl2=document.querySelector('label[for="'+more[j]+'"]');return show('Please complete: '+(lbl2?lbl2.textContent.replace('*','').trim():more[j]),el);}}
+  if(!(document.getElementById('c2').checked&&document.getElementById('c3').checked&&document.getElementById('c4').checked)){return show('Please accept all declarations to continue.',document.getElementById('c2'));}
+}
+if(!document.getElementById('c1').checked){return show('Please confirm that your information is true.',document.getElementById('c1'));}
+if(sending){return;}
+if(document.getElementById('hp').value){showOk('FO-'+Date.now().toString(36).toUpperCase(),dec);return;}
+var ref='FO-'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();
+lastRef=ref;lastDec=dec;lastText=build(ref);send(ref,lastText,dec);
+});
+function send(ref,text,dec){
+setBusy(true);
+var ctl=('AbortController' in window)?new AbortController():null;
+var timer=setTimeout(function(){if(ctl){ctl.abort();}},20000);
+var payload={
+_subject:'Offer response ('+dec+') – '+v('name')+' ['+ref+']',_replyto:v('email'),
+_honey:document.getElementById('hp').value||'',
+reference_id:ref,offer_ref:v('offer_ref'),verification_ref:v('ver_ref'),decision:dec,full_name:v('name'),email:v('email'),phone:v('phone'),comments:v('qtext')||'None',full_text:text
+};
+if(dec!=='Decline'){
+  payload.document_passport=v('d_pass');
+  payload.document_photo=v('d_photo');
+  payload.document_police_clearance=v('d_police');
+  payload.document_work_proof=v('d_work');
+  payload.document_licence=v('d_lic');
+  payload.willing_medical_exam=v('d_med');
+  payload.visa_city_country=v('vcountry');
+  payload.earliest_travel=v('depart');
+  payload.travel_flexibility=v('flex');
+  payload.emergency_contact=v('ec_name')+' | '+v('ec_rel')+' | '+v('ec_phone');
+  payload.best_times=v('besttime');
+  payload.planning_notes=v('needs')||'None';
+}
+fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload),signal:ctl?ctl.signal:undefined})
+.then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {ok:r.ok,d:d};});})
+.then(function(res){clearTimeout(timer);setBusy(false);if(res.ok&&(res.d.success===true||res.d.success==='true')){showOk(ref,dec);}else{showFail(text);}})
+.catch(function(){clearTimeout(timer);setBusy(false);showFail(text);});
+}
+document.getElementById('retry').addEventListener('click',function(){if(!lastText){return;}failBox.style.display='none';form.style.display='block';notice.style.display='block';send(lastRef,lastText,lastDec);});
+document.getElementById('copy').addEventListener('click',function(){var t=document.getElementById('out');var b=this;function ok(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy response';},2000);}try{navigator.clipboard.writeText(t.value).then(ok,function(){t.select();document.execCommand('copy');ok();});}catch(x){t.select();try{document.execCommand('copy');ok();}catch(y){}}});
+document.getElementById('back').addEventListener('click',function(){failBox.style.display='none';form.style.display='block';notice.style.display='block';window.scrollTo(0,0);});
+toggle();
+})();
+</script>
+</body>
+</html>
