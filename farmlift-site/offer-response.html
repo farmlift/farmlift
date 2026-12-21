@@ -262,6 +262,7 @@ var payload={
 _subject:'Offer response ('+dec+') – '+v('name')+' ['+ref+']',_replyto:v('email'),
 _honey:document.getElementById('hp').value||'',
 _turnstile:turnstileToken||'',
+form_type:'offer-response',
 reference_id:ref,offer_ref:v('offer_ref'),verification_ref:v('ver_ref'),decision:dec,full_name:v('name'),email:v('email'),phone:v('phone'),comments:v('qtext')||'None',full_text:text
 };
 if(dec!=='Decline'){

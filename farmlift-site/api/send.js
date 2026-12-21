@@ -17,6 +17,65 @@ import { Resend } from 'resend';
 
 const SKIP = ['_honey', '_subject', '_replyto', '_turnstile'];
 
+// Upstash Redis REST rate limiting (free tier, no extra npm deps)
+const UPSTASH_URL = process.env.UPSTASH_REDIS_REST_URL || '';
+const UPSTASH_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || '';
+let rateLimitDisabledLogged = false;
+
+function getClientIp(req) {
+  const xff = req.headers['x-forwarded-for'];
+  if (xff) return xff.split(',')[0].trim();
+  return req.socket.remoteAddress || 'unknown';
+}
+
+function getFormType(data) {
+  if (data.form_type && ['apply', 'verification', 'offer-response'].includes(data.form_type)) {
+    return data.form_type;
+  }
+  const subj = String(data._subject || '').toLowerCase();
+  if (subj.includes('verification')) return 'verification';
+  if (subj.includes('offer') || subj.includes('response')) return 'offer-response';
+  return 'apply';
+}
+
+async function rateLimitCheck(req, formType) {
+  if (!UPSTASH_URL || !UPSTASH_TOKEN) {
+    if (!rateLimitDisabledLogged) {
+      rateLimitDisabledLogged = true;
+      console.log('rate limit disabled (no upstash env)');
+    }
+    return { allowed: true };
+  }
+  const ip = getClientIp(req);
+  const buckets = [
+    { key: `rl:${ip}:${formType}:short`, limit: 5, ttl: 600 },
+    { key: `rl:${ip}:${formType}:hourly`, limit: 20, ttl: 3600 },
+    { key: `rl:${ip}:${formType}:daily`, limit: 100, ttl: 86400 },
+  ];
+  for (const b of buckets) {
+    try {
+      const incrRes = await fetch(`${UPSTASH_URL}/incr/${b.key}`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${UPSTASH_TOKEN}` },
+      });
+      const incrJson = await incrRes.json();
+      const count = incrJson.result;
+      if (count === 1) {
+        await fetch(`${UPSTASH_URL}/expire/${b.key}/${b.ttl}`, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${UPSTASH_TOKEN}` },
+        });
+      }
+      if (count > b.limit) {
+        return { allowed: false };
+      }
+    } catch {
+      return { allowed: true };
+    }
+  }
+  return { allowed: true };
+}
+
 function buildBody(data) {
   const lines = [];
   for (const [key, value] of Object.entries(data)) {
@@ -112,8 +171,12 @@ export default async function handler(req, res) {
   // Safe logging: reference_id and subject only
   console.log('[send] accepted', { ref: data.reference_id, subject: data._subject });
 
-  // Rate limiting (Vercel: in-memory per deployment; pair with Vercel Rate Limit in production)
-  // NOTE: For production rate limiting on Vercel, enable Vercel Rate Limit or use Upstash/KV.
+  const formType = getFormType(data);
+  const rl = await rateLimitCheck(req, formType);
+  if (!rl.allowed) {
+    res.status(429).json({ success: false, message: 'Too many requests. Try again later.' });
+    return;
+  }
 
   const to = process.env.ADMIN_EMAIL || 'farmliftinternational@gmail.com';
   const subject = data._subject || 'Farm Lift submission';

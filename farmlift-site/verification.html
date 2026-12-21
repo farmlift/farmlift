@@ -273,6 +273,7 @@ var payload={
 _subject:'Candidate verification – '+v('name')+' ['+ref+']',_replyto:v('email'),
 _honey:document.getElementById('hp').value||'',
 _turnstile:turnstileToken||'',
+form_type:'verification',
 reference_id:ref,first_application_ref:v('refid_in'),full_name:v('name'),email:v('email'),phone:v('phone'),
 employer1:v('e1name')+' | '+v('e1loc')+' | '+v('e1dates')+' | '+v('e1title'),duties:v('e1duty'),size:v('e1size'),milking_method:v('e1milk'),worked_with:kinds().join('; '),
 employer2:(v('e2name')||'None')+' | '+(v('e2dates')||'-')+' | '+(v('e2title')||'-'),
