@@ -109,6 +109,9 @@ export default async function handler(req, res) {
     }
   }
 
+  // Safe logging: reference_id and subject only
+  console.log('[send] accepted', { ref: data.reference_id, subject: data._subject });
+
   // Rate limiting (Vercel: in-memory per deployment; pair with Vercel Rate Limit in production)
   // NOTE: For production rate limiting on Vercel, enable Vercel Rate Limit or use Upstash/KV.
 
