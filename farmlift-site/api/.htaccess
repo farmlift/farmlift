@@ -5,6 +5,12 @@
 
 Options -Indexes
 
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^send$ send.php [L]
+    RewriteRule ^send/$ send.php [L]
+</IfModule>
+
 <FilesMatch "\.(php|jsonl|csv|log)$">
     Order Allow,Deny
     Deny from all

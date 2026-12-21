@@ -24,10 +24,12 @@ farmlift-site/
 ├── apply.html                 # Step 1: Candidate Application
 ├── verification.html          # Step 2: Candidate Verification (invite-only)
 ├── offer-response.html        # Step 3: Offer Response (invite-only)
+├── package.json               # Vercel/Node deps (Resend) + ESM
+├── .vercelignore              # keeps api/send.php out of the Vercel build (PHP host only)
 ├── api/
-│   ├── send.php               # PHP backend (SMTP) — for cPanel/PHP hosts
+│   ├── send.php               # PHP backend (SMTP) for cPanel; public route /api/send rewrites here
 │   ├── send.js                # Vercel serverless function (Node + Resend)
-│   ├── .htaccess              # blocks direct access to php/jsonl/csv/log
+│   ├── .htaccess              # rewrites /api/send to send.php; blocks php/jsonl/csv/log
 │   └── (runtime: ../farmlift-data/ outside web root if configured)
 ├── farmlift-data/             # Runtime storage (JSONL + rate counters). .htaccess denies access.
 │   └── .htaccess
@@ -50,7 +52,7 @@ farmlift-site/
 
 ## Forms / submission
 
-Each form POSTs JSON to `var ENDPOINT='/api/send.php';` (change to `/api/send.js` for Vercel or a Worker URL for other static hosts). Payload includes `_subject`, `_replyto`, `_honey` (honeypot), `_turnstile` (optional), `reference_id`, every named field, and `full_text`. Success is detected via `res.ok && (res.d.success === true || res.d.success === 'true')`. Retry reuses the same reference ID; failure shows Copy / mailto / Try again / Edit answers.
+Each form POSTs JSON to `var ENDPOINT='/api/send';`. On Apache that rewrites to `api/send.php`; on Vercel it rewrites to `api/send.js`. The public `/api/send` path avoids platform firewall rules that challenge direct `.php` paths. Payload includes `_subject`, `_replyto`, `_honey` (honeypot), `_turnstile` (optional), `reference_id`, every named field, and `full_text`. Success is detected via `res.ok && (res.d.success === true || res.d.success === 'true')`. Retry reuses the same reference ID; failure shows Copy / mailto / Try again / Edit answers.
 
 ### Backend security (api/send.php)
 - **SMTP via PHPMailer-style self-contained client** (no `mail()`). Requires `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`. If SMTP is not configured it returns 500 (it will not silently spam-folder).
@@ -60,7 +62,7 @@ Each form POSTs JSON to `var ENDPOINT='/api/send.php';` (change to `/api/send.js
 - **Security headers**: X-Frame-Options DENY, X-Content-Type-Options nosniff, Referrer-Policy strict-origin-when-cross-origin.
 
 ### api/send.js (Vercel)
-Uses Resend. Env vars: `RESEND_API_KEY`, `ADMIN_EMAIL`, `FROM_EMAIL` (verified Resend domain), `FROM_NAME`, `TURNSTILE_SECRET` (optional). Same payload contract and honeypot/Turnstile handling. For production rate limiting on Vercel enable Vercel Rate Limit or use Upstash/KV (the in-memory limiter is per-deployment).
+Uses Resend. Env vars: `RESEND_API_KEY`, `ADMIN_EMAIL`, `FROM_EMAIL` (verified Resend domain), `FROM_NAME`, `TURNSTILE_SECRET` (optional). Same payload contract and honeypot/Turnstile handling. `package.json` pins the Resend SDK and ESM mode; Vercel's clean URL serves `/api/send` from `api/send.js`, so the forms keep working without editing `ENDPOINT`. The direct `/api/send.php` path is intentionally not used publicly because Vercel's platform firewall can challenge `.php` paths. For production rate limiting on Vercel enable Vercel Rate Limit or use Upstash/KV (the in-memory limiter is per-deployment).
 
 ## Email deliverability (SMTP + domain auth)
 
@@ -80,9 +82,11 @@ Uses Resend. Env vars: `RESEND_API_KEY`, `ADMIN_EMAIL`, `FROM_EMAIL` (verified R
 
 ## Deployment
 
-- **Netlify**: upload `farmlift-site/`; headers come from `netlify.toml`. Forms post to `/api/send.php` — **wrong for static Netlify**, so switch `ENDPOINT` to a Netlify function or a Worker/Resend endpoint.
-- **Vercel**: `farmlift-site` root with `vercel.json`; set `ENDPOINT='/api/send.js'` and env vars (Resend). The Vercel project `farmlift` currently points at `apps/web`, so add a separate Vercel project or move `farmlift-site` to its root if deploying it standalone.
-- **cPanel/PHP**: upload to `public_html/`; set `DATA_DIR` outside `public_html` (e.g. `/home/user/farmlift-data`), configure SMTP env vars, ensure `.htaccess` files are not blocked by host restrictions.
+Live: https://farmlift-site.vercel.app (project `krapay/farmlift-site`, deployment `dpl_HeKAGqTwEwwQBygfp1gkZLak2pzw`). The form endpoint is live at `/api/send` and fails closed with `RESEND_API_KEY is not configured` until a Resend key and verified sender domain are added. The provided Vercel team `team_aXPSI3ttZ8ml5T2bBw2Y9VoF` was not accessible from the current login (`krapay`); the site is deployed under `krapay` and can be moved in the Vercel dashboard if that team is required.
+
+- **Netlify**: upload `farmlift-site/`; headers come from `netlify.toml`. Forms post to `/api/send` — **wrong for static Netlify** (no rewrite/function), so add a Netlify function or Worker/Resend endpoint for `/api/send`.
+- **Vercel**: `farmlift-site` root with `vercel.json`; set env vars (Resend). Vercel's clean URL serves `/api/send` from `/api/send.js`, and `.vercelignore` excludes the PHP file so Vercel does not see a conflicting `api/send.php`/`api/send.js` path. No `ENDPOINT` edit is needed. The existing Vercel project `web` points at `apps/web`; create a separate project for `farmlift-site` (or move it to the repo root) rather than reusing `web`.
+- **cPanel/PHP**: upload to `public_html/`; `api/.htaccess` rewrites `/api/send` to `send.php`. Set `DATA_DIR` outside `public_html` (e.g. `/home/user/farmlift-data`), configure SMTP env vars, ensure `.htaccess` files are not blocked by host restrictions.
 
 ## Pre-launch checklist
 

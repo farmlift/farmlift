@@ -1,0 +1,5 @@
+# Vercel runs api/send.js (Node + Resend). api/send.php is for cPanel/Apache hosts.
+api/send.php
+
+# Runtime storage is created by the PHP backend on cPanel; not needed on Vercel.
+farmlift-data/

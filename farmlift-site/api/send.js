@@ -15,8 +15,6 @@
 
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 const SKIP = ['_honey', '_subject', '_replyto', '_turnstile'];
 
 function buildBody(data) {
@@ -54,13 +52,24 @@ export default async function handler(req, res) {
   }
 
   let data;
-  try {
-    data = JSON.parse(req.body || '{}');
-  } catch {
-    res.status(400).json({ success: false, message: 'Invalid JSON payload' });
-    return;
+  if (typeof req.body === 'string') {
+    try {
+      data = JSON.parse(req.body);
+    } catch {
+      data = null;
+    }
+  } else if (Buffer.isBuffer(req.body)) {
+    try {
+      data = JSON.parse(req.body.toString('utf8'));
+    } catch {
+      data = null;
+    }
+  } else if (req.body && typeof req.body === 'object') {
+    data = req.body;
+  } else {
+    data = null;
   }
-  if (!data || typeof data !== 'object') {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
     res.status(400).json({ success: false, message: 'Invalid JSON payload' });
     return;
   }
@@ -111,14 +120,23 @@ export default async function handler(req, res) {
   const fromEmail = process.env.FROM_EMAIL || 'no-reply@farmliftinternational.com';
   const fromName = process.env.FROM_NAME || 'Farm Lift Website';
 
+  if (!process.env.RESEND_API_KEY) {
+    res.status(500).json({ success: false, message: 'RESEND_API_KEY is not configured' });
+    return;
+  }
+
   try {
-    await resend.emails.send({
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const result = await resend.emails.send({
       from: `${fromName} <${fromEmail}>`,
       to: [to],
       reply_to: replyTo,
       subject,
       text: body,
     });
+    if (result && result.error) {
+      throw new Error(result.error.message || 'Resend delivery failed');
+    }
     res.status(200).json({ success: true });
   } catch (err) {
     console.error(err);
