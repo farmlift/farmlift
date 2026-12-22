@@ -44,7 +44,7 @@ interface ApplePaySession {
 }
 
 interface PayPalSdk {
-  findEligibleMethods(input: { currencyCode: "USD"; amount: string }): Promise<EligibleMethods>;
+  findEligibleMethods(input: { currencyCode: "USD"; countryCode: "US"; amount: string }): Promise<EligibleMethods>;
   createPayPalOneTimePaymentSession(options: SessionOptions): PaymentSession;
   createPayLaterOneTimePaymentSession(options: SessionOptions): PaymentSession;
   createPayPalCreditOneTimePaymentSession(options: SessionOptions): PaymentSession;
@@ -212,7 +212,7 @@ export function PayPalV6Checkout({ mode, clientId }: { mode: Mode; clientId: str
       if (!sdk) throw new Error("PayPal checkout could not be initialized.");
 
       initializationStage = "eligibility";
-      const eligible = await sdk.findEligibleMethods({ currencyCode: "USD", amount: (amountMinor / 100).toFixed(2) });
+      const eligible = await sdk.findEligibleMethods({ currencyCode: "USD", countryCode: "US", amount: (amountMinor / 100).toFixed(2) });
       if (cancelled) return;
       const isEligible: Record<EligibleMethod, boolean> = {
         paypal: eligible.isEligible("paypal"),
@@ -442,10 +442,17 @@ export function PayPalV6Checkout({ mode, clientId }: { mode: Mode; clientId: str
       if (isEligible.advanced_cards && cardFields.current) {
         const session = sdk.createCardFieldsOneTimePaymentSession();
         cardSession.current = session;
-        for (const [type, placeholder] of [["number", "Card number"], ["expiry", "MM/YY"], ["cvv", "CVV"]] as const) {
+        for (const [type, placeholder, id] of [
+          ["number", "Card number", "paypal-card-fields-number"],
+          ["expiry", "MM/YY", "paypal-card-fields-expiry"],
+          ["cvv", "CVV", "paypal-card-fields-cvv"],
+        ] as const) {
+          const mount = document.createElement("div");
+          mount.id = id;
+          mount.className = "min-h-12 w-full rounded-md border border-border bg-white px-3 py-2";
           const field = session.createCardFieldsComponent({ type, placeholder });
-          field.className = "min-h-12 w-full rounded-md border border-border bg-white px-3 py-2";
-          cardFields.current.appendChild(field);
+          mount.appendChild(field);
+          cardFields.current.appendChild(mount);
         }
         setCardFieldsEligible(true);
       }
@@ -539,7 +546,7 @@ export function PayPalV6Checkout({ mode, clientId }: { mode: Mode; clientId: str
       <section hidden={!cardFieldsEligible} aria-label="Pay by card">
         <div ref={cardFields} className="grid gap-3" />
         <form onSubmit={submitCard} className="mt-3">
-          <button type="submit" disabled={loading} className="min-h-12 w-full rounded-md border border-border bg-white px-4 font-semibold text-textdark hover:bg-ivory disabled:opacity-50">Pay by card</button>
+          <button id="pay-button" type="submit" disabled={loading} className="min-h-12 w-full rounded-md border border-border bg-white px-4 font-semibold text-textdark hover:bg-ivory disabled:opacity-50">Pay by card</button>
         </form>
       </section>
     </div>
