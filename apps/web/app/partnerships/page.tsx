@@ -12,10 +12,10 @@ export const metadata = pageMetadata(
 );
 
 const interests = [
-  ["Farmer learning", "Ideas related to practical agricultural learning and farmer-led priorities."],
-  ["Resources and tools", "Exploring access to appropriate seeds, equipment, technology, and useful learning materials."],
-  ["Sustainable agriculture", "Knowledge sharing related to soil, water, climate resilience, and farm livelihoods."],
-  ["Markets and value addition", "Exploring market information, processing, handling, and distribution questions."],
+  ["Farmer learning", "Ideas related to practical agricultural learning and farmer-led priorities. Discussions may include training topics, demonstrations, or learning materials, subject to separate planning and confirmed availability."],
+  ["Resources and tools", "Exploring access to appropriate seeds, equipment, technology, and useful learning materials. Any proposed offer or distribution would need review for local suitability, quality, logistics, and an agreed process."],
+  ["Sustainable agriculture", "Knowledge sharing related to soil, water, climate resilience, and farm livelihoods. Collaboration ideas should be grounded in local conditions and do not imply an existing project."],
+  ["Markets and value addition", "Exploring market information, processing, handling, and distribution questions. Inquiries may include US–East Africa collaboration but do not imply a buyer, shipment, or implementation agreement."],
 ] as const;
 
 export default function Partnerships() {

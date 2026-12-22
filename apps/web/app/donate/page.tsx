@@ -63,6 +63,6 @@ async function DonateContent() {
 export default function Donate() {
   return <div className="flex flex-col flex-1"><Section bg="white" py="16"><Container>
     <Heading level={1} className="mb-3 text-center mx-auto max-w-2xl">Support Farm Lift International</Heading>
-    <Suspense fallback={<p className="text-center text-textmuted">Donations are not yet available.</p>}><DonateContent /></Suspense>
+    <Suspense fallback={<p className="text-center text-textmuted">Loading payment options…</p>}><DonateContent /></Suspense>
   </Container></Section></div>;
 }

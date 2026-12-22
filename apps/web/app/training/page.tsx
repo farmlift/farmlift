@@ -12,10 +12,10 @@ export const metadata = pageMetadata(
 );
 
 const topics = [
-  { name: "Soil and water", detail: "Soil observation, water use, and locally appropriate conservation choices." },
-  { name: "Crop production", detail: "Planning, crop care, harvest handling, and questions to take to a local adviser." },
-  { name: "Poultry and livestock", detail: "Daily observation, safe handling, prevention, and when to seek veterinary help." },
-  { name: "Farm planning", detail: "Basic records, costs, seasonal decisions, and identifying resources a farm may need." },
+  { name: "Soil and water", detail: "Soil observation, water use, and locally appropriate conservation choices. Learners can compare practices with local conditions and seek specialist advice where needed." },
+  { name: "Crop production", detail: "Planning, crop care, and harvest handling. Learning can help farmers identify practical questions to take to a local adviser." },
+  { name: "Poultry and livestock", detail: "Daily observation, safe handling, and prevention. Diagnosis and treatment decisions should be guided by a qualified local veterinarian." },
+  { name: "Farm planning", detail: "Basic records, costs, seasonal decisions, and identifying resources a farm may need. Simple records can support farm decisions but do not replace advice from a qualified financial professional." },
 ];
 
 export default function Training() {
