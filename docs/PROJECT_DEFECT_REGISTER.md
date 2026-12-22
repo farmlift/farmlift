@@ -20,6 +20,7 @@ Audit baseline: 2026-12-22. Scope: `apps/web` institutional site, `farmlift-site
 | FL-014 | High | No CMS, database, authentication, administration app, donor ledger, application workflow, or product checkout is implemented in the repository. | Document as an architectural limitation and roadmap item; do not imply these systems exist. |
 | FL-015 | High | PayPal has no webhook verification, donation ledger, automatic reconciliation, refund, dispute, or recovery workflow. | Keep the payment limitation visible and require a separate backend design and payment owner review before claiming full financial operations. |
 | FL-016 | High | `farmlift-site` email hardening depends on Vercel env configuration and a deployment before production behavior can be confirmed. | Phase commits are on `codex/harden-send`; the verified branch preview is ready, but production promotion was rejected by Vercel MCP approval policy `never`. Live email verification remains pending. |
+| FL-017 | Medium | An invalid verification invite returned a Resend configuration error first when the email key was absent, contradicting the documented 403 invite response. | Reordered invite validation ahead of the Resend configuration guard. A local handler smoke check now returns 403 for an invalid invite, 200 for the honeypot, and 500 for a real apply submission without the required Resend key. |
 
 ## Release blockers
 

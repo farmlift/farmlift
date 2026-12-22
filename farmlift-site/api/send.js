@@ -67,11 +67,6 @@ export default async function handler(req, res) {
   if (!data) return res.status(400).json({ success: false, message: 'Invalid JSON payload.' });
   if (data._honey) return res.status(200).json({ success: true });
 
-  // Keep the honeypot path available even when email delivery is not configured.
-  if (!process.env.RESEND_API_KEY) {
-    return res.status(500).json({ success: false, message: 'RESEND_API_KEY is not configured' });
-  }
-
   const formType = getFormType(data);
   const subject = typeof data._subject === 'string' && data._subject ? data._subject : 'Farm Lift submission';
   const ip = getClientIp(req);
@@ -96,6 +91,11 @@ export default async function handler(req, res) {
     if (!inviteRecord || inviteRecord.used || inviteRecord.form !== formType || !Number.isFinite(inviteRecord.exp) || inviteRecord.exp <= Date.now()) {
       return res.status(403).json({ success: false, message: 'Invite invalid or expired.' });
     }
+  }
+
+  // Keep the honeypot and invite-rejection paths available even when email delivery is not configured.
+  if (!process.env.RESEND_API_KEY) {
+    return res.status(500).json({ success: false, message: 'RESEND_API_KEY is not configured' });
   }
 
   const replyTo = typeof data._replyto === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data._replyto)

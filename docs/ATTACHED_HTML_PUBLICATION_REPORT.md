@@ -37,6 +37,7 @@ The PDF `Farm Lift International Logo.pdf` was inspected visually. Its pages con
 | Accessibility audit | Passed with zero violations and zero errors across all 19 configured routes, including all four new resource routes |
 | Production build | Passed (`pnpm run build`; 47 static pages generated, three guide routes and the photo library included) |
 | Local responsive and route checks | Passed at 390px and 1440px on all three guide pages and the photo library; no horizontal overflow. Site UI review also passed at 320, 375, 390, 430, 768, 1024, and 1440px. |
+| Recruitment API local smoke checks | Passed: invalid verification invite returned 403 without Resend configuration; honeypot returned 200; apply submission without Resend configuration returned 500. `node --check api/send.js` passed. |
 | Commit and push | Passed: commit `4bbd7dfca55d99c7d54ef57397c7c78c9a95bf58` pushed to `origin/codex/harden-send` |
 | Vercel preview | Passed: deployment `dpl_HcCfMGpRuCkRNRuBSCkVM9bQ4he2` reached `READY` for that exact commit |
 | Vercel production deployment | Blocked: Vercel MCP rejected the authorized promotion with `MCP tool call requires approval, but approval policy is never` |
