@@ -1,5 +1,5 @@
 import { Resend } from 'resend';
-import { checkRateLimit, redisCommand } from './_ratelimit.js';
+import { checkRateLimit, getUpstashConfig, redisCommand } from './_ratelimit.js';
 import { loadInvite } from './invites.js';
 
 const SKIP = new Set(['_honey', '_subject', '_replyto', '_turnstile', 'turnstile_token', 'invite_token']);
@@ -30,6 +30,26 @@ function buildBody(data) {
     .filter(([key]) => !SKIP.has(key))
     .map(([key, value]) => `${key}: ${value == null ? '' : typeof value === 'object' ? JSON.stringify(value) : value}`)
     .join('\n');
+}
+
+async function backupSubmission(data, formType, subject) {
+  if (!getUpstashConfig()) return;
+  const payload = Object.fromEntries(Object.entries(data).filter(([key]) => key !== 'full_text'));
+  const entry = {
+    ts: new Date().toISOString(),
+    form_type: formType,
+    reference_id: data.reference_id || '',
+    subject,
+    payload,
+  };
+  try {
+    await redisCommand([
+      ['LPUSH', 'farmlift:submissions', JSON.stringify(entry)],
+      ['LTRIM', 'farmlift:submissions', '0', '9999'],
+    ]);
+  } catch {
+    // Backup is best effort and must not change successful email delivery.
+  }
 }
 
 export default async function handler(req, res) {
@@ -117,6 +137,7 @@ export default async function handler(req, res) {
         }
       }
     }
+    await backupSubmission(data, formType, subject);
     return res.status(200).json({ success: true });
   } catch {
     console.error('[send] delivery failed');

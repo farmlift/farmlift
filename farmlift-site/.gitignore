@@ -3,6 +3,9 @@ farmlift-data/*.jsonl
 farmlift-data/rate_*.json
 farmlift-data/submissions.jsonl
 api/submissions.csv
+submissions.csv
+.env
+.env.local
 
 # Local verification server
 *.log
