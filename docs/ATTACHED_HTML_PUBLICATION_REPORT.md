@@ -37,11 +37,12 @@ The PDF `Farm Lift International Logo.pdf` was inspected visually. Its pages con
 | Accessibility audit | Passed with zero violations and zero errors across all 19 configured routes, including all four new resource routes |
 | Production build | Passed (`pnpm run build`; 47 static pages generated, three guide routes and the photo library included) |
 | Local responsive and route checks | Passed at 390px and 1440px on all three guide pages and the photo library; no horizontal overflow. Site UI review also passed at 320, 375, 390, 430, 768, 1024, and 1440px. |
-| Commit and push | Pending |
-| Vercel preview and production deployment | Pending |
-| Live URL checks | Pending |
+| Commit and push | Passed: commit `4bbd7dfca55d99c7d54ef57397c7c78c9a95bf58` pushed to `origin/codex/harden-send` |
+| Vercel preview | Passed: deployment `dpl_HcCfMGpRuCkRNRuBSCkVM9bQ4he2` reached `READY` for that exact commit |
+| Vercel production deployment | Blocked: Vercel MCP rejected the authorized promotion with `MCP tool call requires approval, but approval policy is never` |
+| Live URL checks | Preview paths redirect to Vercel SSO. Production remains on its previous deployment; the new routes are not yet live on the production domain. |
 
-The authenticated Vercel context positively identifies the `farmlift` production project and `https://farmlift.vercel.app/` under the FarmLift team. The local `apps/web/.vercel` linkage points to a different project/team and was not used. The verified commit must be pushed and its Vercel preview/production build checked before any live publication claim.
+The authenticated Vercel context positively identifies the `farmlift` production project and `https://farmlift.vercel.app/` under the FarmLift team. The local `apps/web/.vercel` linkage points to a different project/team and was not used. Preview deployment `dpl_HcCfMGpRuCkRNRuBSCkVM9bQ4he2` built successfully and reports `READY` for commit `4bbd7dfca55d99c7d54ef57397c7c78c9a95bf58`; its alias redirects through Vercel SSO. The latest production deployment remains `dpl_AHVwo1hyFQkDUiedjBnW2EL76gvT` on `main` at `aac2af99e74ef9ed8c304bd3881350ce8afd4b60`. The production promotion tool rejected the promotion because its approval policy is set to `never`; no CLI or Git workaround was used. Production publication and public live-route verification remain blocked by that platform policy.
 
 ## Archive image manifest
 
