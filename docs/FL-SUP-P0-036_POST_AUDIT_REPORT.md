@@ -57,7 +57,8 @@ The branch now gives each programme focus area a second explanatory sentence, wh
 
 - Vercel CLI is installed at version 68.0.0 and its existing account authentication was confirmed.
 - The Vercel MCP is already available in this environment. Its documentation search succeeded and its read-only team list returned the FarmLift team.
-- `vercel setup plugin` could not configure the Codex plugin because its Codex CLI inspection failed (“Install or update the Codex CLI, sign in with `codex login`”). The current managed Codex runtime nevertheless has working Vercel MCP access; no user-wide CLI install or authentication change was made.
+- `vercel setup plugin` could not inspect the local Codex CLI shim. The documented `npx plugins add vercel/vercel-plugin --yes` fallback then installed Vercel's official plugin at user scope for Codex and registered it for GitHub Copilot CLI and VS Code.
+- The installer reported that agent tools need a restart before new plugin commands load. This active agent session cannot restart itself; the current session's Vercel MCP tools remain available and authenticated.
 - Human approval remains enabled for Vercel mutations; no Vercel approval policy was changed.
 
 ## Verification
