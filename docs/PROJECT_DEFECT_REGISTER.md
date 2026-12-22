@@ -19,12 +19,13 @@ Audit baseline: 2026-12-22. Scope: `apps/web` institutional site, `farmlift-site
 | FL-013 | Low | Donate Suspense fallback says donations are unavailable while configured payment controls may render after resolution. | Replace fallback with a neutral loading message. |
 | FL-014 | High | No CMS, database, authentication, administration app, donor ledger, application workflow, or product checkout is implemented in the repository. | Document as an architectural limitation and roadmap item; do not imply these systems exist. |
 | FL-015 | High | PayPal has no webhook verification, donation ledger, automatic reconciliation, refund, dispute, or recovery workflow. | Keep the payment limitation visible and require a separate backend design and payment owner review before claiming full financial operations. |
-| FL-016 | High | `farmlift-site` email hardening depends on Vercel env configuration and a deployment before production behavior can be confirmed. | Phase commits are on `codex/harden-send`; latest branch preview `dpl_B1HGtjBZu49QWUp8bneW46qjZnRB` is ready, but production promotion was rejected by Vercel MCP approval policy `never`. Live email verification remains pending. |
+| FL-016 | High | `farmlift-site` email hardening depends on Vercel env configuration and production publication before live behavior can be confirmed. | Configured the `farmlift-brqt` Vercel project root to `farmlift-site/`; redeployment `dpl_89jyBrijZPnL8pK8PxuHqoJQbC24` is ready. Preview redirects to Vercel SSO. The project has no env vars, including `RESEND_API_KEY`. Production promotion was rejected by Vercel MCP approval policy `never`; Gmail delivery is unverified. |
 | FL-017 | Medium | An invalid verification invite returned a Resend configuration error first when the email key was absent, contradicting the documented 403 invite response. | Reordered invite validation ahead of the Resend configuration guard. A local handler smoke check now returns 403 for an invalid invite, 200 for the honeypot, and 500 for a real apply submission without the required Resend key. |
 
 ## Release blockers
 
-- Verify whether the pushed branch is built by the identified production Vercel project and confirm actual deployment settings without exposing values.
-- Run the form verification script against the intended recruitment deployment and confirm its real test email in Gmail Inbox.
+- Configure `RESEND_API_KEY` and required invite/rate-limit settings in the intended applicant Vercel project; values must be entered in Vercel, never committed.
+- Publish the applicant routes and the institutional resource pages after the Vercel production promotion gate is cleared.
+- Run the form verification script against the live recruitment deployment and confirm its real test email in Gmail; Gmail access is not connected here.
 - Confirm event status, product claims, and country-level operating scope with the responsible Farm Lift owner before promoting them as current facts.
 - Keep payment and administrative workflows described as unavailable until the required services and controls exist.

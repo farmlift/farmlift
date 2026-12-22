@@ -4,8 +4,8 @@ Static landing/portal + three application forms (apply, verification, offer-resp
 
 ## Vercel form service
 
-- **Live URL:** https://farmlift-site.vercel.app
-- **Repository:** `krapay/farmlift-site`
+- **Deployment status:** Configured in Vercel project `farmlift-brqt` with repository root directory `farmlift-site`; production publication is still pending.
+- **Repository:** `farmlift/farmlift` (site files are in the `farmlift-site/` directory).
 - **Email endpoint:** `POST /api/send` uses Resend and sends from `onboarding@resend.dev` to `farmliftinternational@gmail.com`.
 - **Invite endpoint:** `POST /api/invites` issues single-use links for `/verification` and `/offer-response`; `/apply` stays public.
 
@@ -22,10 +22,10 @@ Static landing/portal + three application forms (apply, verification, offer-resp
 
 Upstash is optional. Without both Upstash values, rate limiting is disabled, invite issuance is unavailable, and Redis backup is skipped. Rate buckets are 5 requests per 10 minutes, 20 per hour, and 100 per day for each IP and form type.
 
-Issue a verification invite from a trusted shell after setting `ADMIN_KEY` locally (do not paste its value into documentation or logs):
+After production is published and `ADMIN_KEY` is configured, issue a verification invite from a trusted shell (do not paste its value into documentation or logs). Replace `<production-domain>` with the verified live form host:
 
 ```bash
-curl -X POST 'https://farmlift-site.vercel.app/api/invites' \
+curl -X POST 'https://<production-domain>/api/invites' \
   -H "x-admin-key: ${ADMIN_KEY}" \
   -H 'Content-Type: application/json' \
   --data '{"form":"verification","email":"candidate@example.com","expires_days":14}'
@@ -133,7 +133,7 @@ Uses Resend from `onboarding@resend.dev` to `farmliftinternational@gmail.com`. R
 
 ## Deployment
 
-Live URL: https://farmlift-site.vercel.app (project `krapay/farmlift-site`). The endpoint returns `RESEND_API_KEY is not configured` for real submissions until the Vercel secret is present; honeypot requests still return success without sending email.
+The Vercel project root is configured to `farmlift-site/`. The latest branch redeployment is ready, but Vercel SSO protects preview access and the production form routes have not been published. No `RESEND_API_KEY` is configured in the Vercel project, so real submissions cannot be delivered. Honeypot requests return success without sending email. Confirm the production host and configure the sender credential before accepting applications.
 
 - **Netlify**: upload `farmlift-site/`; headers come from `netlify.toml`. Forms post to `/api/send` — **wrong for static Netlify** (no rewrite/function), so add a Netlify function or Worker/Resend endpoint for `/api/send`.
 - **Vercel**: `farmlift-site` root with `vercel.json`; configure the variables in the table above. Vercel's clean URL serves `/api/send` from `/api/send.js`, and `.vercelignore` excludes the PHP file. No `ENDPOINT` edit is needed. The separate `apps/web` project is the main Farm Lift institutional site.
