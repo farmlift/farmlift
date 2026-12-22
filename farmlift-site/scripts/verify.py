@@ -52,7 +52,7 @@ img_files = {f for f in os.listdir(img_dir)
 referenced = set()
 for p in PAGES:
     html = open(os.path.join(ROOT, p), encoding="utf-8").read()
-    for m in re.finditer(r'src="([^"]+)"', html):
+    for m in re.finditer(r'<img\b[^>]*\bsrc="([^"]+)"', html, flags=re.IGNORECASE):
         referenced.add(m.group(1))
     for m in re.finditer(r'srcset="([^"]+)"', html):
         for part in m.group(1).split(","):
