@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded',function(){
     .catch(lockInvite);
 });
 var lastRef='',lastText='',sending=false;
-var TURNSTILE_SITE_KEY=''; // set your Cloudflare Turnstile site key (optional; leave empty to skip)
+const TURNSTILE_SITE_KEY=''; // set your Cloudflare Turnstile site key (optional; leave empty to skip)
 var turnstileToken='';
 function v(id){return document.getElementById(id).value.trim();}
 function radio(n){var r=form.querySelector('input[name="'+n+'"]:checked');return r?r.value:'';}
@@ -250,6 +250,8 @@ if (TURNSTILE_SITE_KEY) {
       turnstile.render('turnstile-box',{sitekey:TURNSTILE_SITE_KEY,callback:function(t){turnstileToken=t;},'expired-callback':function(){turnstileToken='';}});
     };
   })();
+} else {
+  document.getElementById('turnstile-box').hidden=true;
 }
 function build(ref){
 return [

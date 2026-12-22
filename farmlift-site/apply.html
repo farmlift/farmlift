@@ -194,7 +194,7 @@ var TO='farmliftinternational@gmail.com';
 var ENDPOINT='/api/send';
 var form=document.getElementById('app'),err=document.getElementById('err'),okBox=document.getElementById('ok'),failBox=document.getElementById('fail'),notice=document.querySelector('.notice'),btn=form.querySelector('button[type=submit]');
 var lastText='',lastRef='',sending=false;
-var TURNSTILE_SITE_KEY=''; // set your Cloudflare Turnstile site key (optional; leave empty to skip)
+const TURNSTILE_SITE_KEY=''; // set your Cloudflare Turnstile site key (optional; leave empty to skip)
 var turnstileToken='';
 function v(id){return document.getElementById(id).value.trim();}
 function radio(n){var r=form.querySelector('input[name="'+n+'"]:checked');return r?r.value:'';}
@@ -216,6 +216,8 @@ if (TURNSTILE_SITE_KEY) {
       turnstile.render('turnstile-box',{sitekey:TURNSTILE_SITE_KEY,callback:function(t){turnstileToken=t;},'expired-callback':function(){turnstileToken='';}});
     };
   })();
+} else {
+  document.getElementById('turnstile-box').hidden=true;
 }
 function build(ref){
 return [
@@ -258,7 +260,7 @@ var payload={
 _subject:'Candidate application – '+v('name')+' ['+ref+']',
 _replyto:v('email'),
 _honey:document.getElementById('hp').value||'',
-_turnstile:turnstileToken||'',
+_turnstile:turnstileToken||'',turnstile_token:turnstileToken||'',
 form_type:'apply',
 reference_id:ref,full_name:v('name'),email:v('email'),phone:v('phone'),nationality:v('nat'),country_of_residence:v('res'),age_18_plus:radio('adult'),
 roles_of_interest:roles().join('; '),earliest_availability:v('avail'),can_commit_12_24_months:v('season'),years_experience:v('years'),english_level:v('eng'),

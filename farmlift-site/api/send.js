@@ -2,7 +2,7 @@ import { Resend } from 'resend';
 import { checkRateLimit, redisCommand } from './_ratelimit.js';
 import { loadInvite } from './invites.js';
 
-const SKIP = new Set(['_honey', '_subject', '_replyto', '_turnstile', 'invite_token']);
+const SKIP = new Set(['_honey', '_subject', '_replyto', '_turnstile', 'turnstile_token', 'invite_token']);
 const INVITE_FORMS = new Set(['verification', 'offer-response']);
 
 function getClientIp(req) {
@@ -80,24 +80,20 @@ export default async function handler(req, res) {
 
   const replyTo = typeof data._replyto === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data._replyto)
     ? data._replyto : undefined;
-  const turnstileSecret = process.env.TURNSTILE_SECRET || '';
-  const turnstileToken = data._turnstile || '';
-  if (turnstileSecret && !turnstileToken) {
-    return res.status(400).json({ success: false, message: 'CAPTCHA required' });
-  }
-  if (turnstileSecret && turnstileToken) {
+  const turnstileSecret = process.env.TURNSTILE_SECRET_KEY || '';
+  const turnstileToken = data.turnstile_token || '';
+  if (turnstileSecret) {
     try {
+      if (!turnstileToken) throw new Error('Missing token');
       const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams({ secret: turnstileSecret, response: turnstileToken, remoteip: ip }),
       });
       const result = await response.json();
-      if (!response.ok || result?.success !== true) {
-        return res.status(400).json({ success: false, message: 'CAPTCHA verification failed' });
-      }
+      if (!response.ok || result?.success !== true) throw new Error('Verification failed');
     } catch {
-      return res.status(400).json({ success: false, message: 'CAPTCHA verification failed' });
+      return res.status(403).json({ success: false, message: 'Verification failed.' });
     }
   }
 
