@@ -4,6 +4,7 @@ import { Container } from "@/app/components/Container";
 import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
 import { Card } from "@/app/components/Card";
+import { PhotoFigure } from "@/app/components/PhotoFigure";
 
 export const metadata = pageMetadata(
   "News & Updates — Farm Lift International",
@@ -31,6 +32,7 @@ export default function News() {
       <Heading level={1} className="mb-3">News &amp; Updates</Heading>
       <p className="max-w-2xl text-textmuted">Information currently published on the Farm Lift International website. No dated press releases are listed here.</p>
     </div>
+    <PhotoFigure id="013cf4851014ee5c7cff749a4216df11" className="mb-8 max-w-4xl" disclaimer="Illustrative reference image; not a documentary record of the giveaway." />
     <div className="grid gap-6 md:grid-cols-2">{updates.map((item) => <Card key={item.href}>
       <Heading level={2} className="my-3">{item.title}</Heading>
       <p className="mb-5 text-sm leading-relaxed text-textmuted">{item.detail}</p>

@@ -5,20 +5,21 @@ import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
 import { Button } from "@/app/components/Button";
 import { Card } from "@/app/components/Card";
-import { IllustrationFigure } from "@/app/components/IllustrationFigure";
+import { PhotoFigure } from "@/app/components/PhotoFigure";
+import { programmes } from "@/lib/content/programmes";
 
 export const metadata = pageMetadata(
   "Farm Lift International — Farms feed us. We lift them.",
   "Farm Lift International is an agriculture support organisation based in Blaine, Minnesota, working with small and family farms in the United States and across East Africa."
 );
 
-const focusAreas = [
-  ["Farmer Support & Training", "Practical training on sustainable farming, crops, poultry, and livestock for small and family farms, including women in agriculture."],
-  ["Seeds & Equipment Access", "Helping farmers obtain seeds and tools."],
-  ["Food Security", "Supporting food security through work with small and family farms."],
-  ["Sustainable Farming", "Supporting sustainable farming practices."],
-  ["Farm Livelihoods", "Supporting farm livelihoods through training, seeds, tools, and product sales."],
-  ["Agricultural Education", "Practical agricultural learning for small and family farms."],
+const programmeSummaries = [
+  "Farm Lift focuses on practical support and learning for small and family farms, including women in agriculture.",
+  "Farm Lift focuses on practical learning about sustainable farming, crops, poultry, and livestock.",
+  "Farm Lift focuses on appropriate technology and modern agricultural approaches for small farms.",
+  "Farm Lift promotes locally appropriate practices for soil health, water management, and climate resilience.",
+  "Farm Lift focuses on financial inclusion and farm enterprise development.",
+  "Farm Lift focuses on market access and value addition; product sales help fund small-farm support.",
 ] as const;
 
 export default function Home() {
@@ -29,18 +30,17 @@ export default function Home() {
           <div className="grid items-center gap-9 lg:grid-cols-[1fr_1fr] lg:gap-14">
             <div className="relative z-10 max-w-3xl py-4 lg:py-8">
               <Heading level={1} className="mb-6 max-w-3xl leading-[1.02]">
-                Farms feed us.<br />
-                We lift them.
+                Empowering Farmers.<br />Transforming East Africa.
               </Heading>
               <p className="mb-8 max-w-2xl text-lg leading-relaxed text-textmuted">
-                Farm Lift International focuses on practical resources, agricultural learning, appropriate technology, and stronger farm livelihoods.
+                Farm Lift International is an agriculture support organisation based in Blaine, Minnesota, working with small and family farms across the United States and East Africa through farmer training, seed and equipment access, and product sales that fund small-farm support.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Button variant="primary" href="/programmes" size="md">Explore our work</Button>
                 <Button variant="secondary" href="/contact" size="md">Talk with us about farm support</Button>
               </div>
             </div>
-            <IllustrationFigure id="farmLandscape" className="home-hero__figure" />
+            <PhotoFigure id="013cf4851014ee5c7cff749a4216df11" className="home-hero__figure" />
           </div>
         </Container>
       </Section>
@@ -71,11 +71,11 @@ export default function Home() {
           <div className="text-center max-w-3xl mx-auto mb-12">
             <Heading level={2} className="mb-3 text-center mx-auto max-w-2xl">About Farm Lift</Heading>
             <p className="text-textmuted text-sm leading-relaxed">
-              Based in Blaine, Minnesota, Farm Lift International focuses on practical agricultural support for small and family farms. Its stated geographic focus includes the United States and East Africa; country-level activity is not confirmed on this site.
+              Farm Lift International is a corporate LLC based in Blaine, Minnesota, working with small and family farms — including women in agriculture — across the United States and East Africa. Its focus includes food security, sustainable farming, and farm livelihoods.
             </p>
           </div>
           <div className="grid items-stretch gap-6 lg:grid-cols-[1.1fr_.9fr]">
-            <IllustrationFigure id="collaborativeLearning" className="min-h-72" />
+            <PhotoFigure id="1cfdf2751401b53eb027ed11e0aad046" className="min-h-72" />
             <Card>
               <div className="editorial-mark mb-5" aria-hidden="true">01</div>
               <Heading level={3} className="mb-2">Farmer-led progress</Heading>
@@ -94,22 +94,30 @@ export default function Home() {
           </div>
           <div className="grid gap-8 lg:grid-cols-3">
             {[
-              { media: "irrigationTechnology" as const, title: "Practical tools and technology", focus: [focusAreas[1], focusAreas[5]] },
-              { media: "soilAndCrops" as const, title: "Sustainable farming and food", focus: [focusAreas[2], focusAreas[3]] },
-              { media: "collaborativeLearning" as const, title: "Farmer support and livelihoods", focus: [focusAreas[0], focusAreas[4]] },
+              { media: "3862d8e495cf2e3662d1fc5fe6ec5ec5", title: "Farmer support & training", detail: "Practical training on sustainable farming, crops, poultry, and livestock — for small and family farms, including women in agriculture." },
+              { media: "20e6a70ed897dbf8f7ab77934574ac94", title: "Seeds & equipment access", detail: "Helping farmers obtain the seeds and tools they need for productive, sustainable farms." },
+              { media: "25be4f94ac301b09ba5820c4fada12ef", title: "Product sales funding small-farm support", detail: "Sales of ready-to-eat Mateera watermelon seeds help fund Farm Lift’s small-farm work across the U.S. and East Africa." },
             ].map((story) => <article key={story.title} className="focus-story">
-              <IllustrationFigure id={story.media} className="focus-story__figure" />
+              <PhotoFigure id={story.media} className="focus-story__figure" />
               <div className="px-1 pt-5">
                 <Heading level={3} className="mb-3">{story.title}</Heading>
-                <ul className="space-y-4">
-                  {story.focus.map(([title, description]) => <li key={title}>
-                    <h4 className="text-sm font-semibold text-forest">{title}</h4>
-                    <p className="mt-1 text-sm leading-relaxed text-textmuted">{description}</p>
-                  </li>)}
-                </ul>
+                <p className="text-sm leading-relaxed text-textmuted">{story.detail}</p>
                 <Link href="/programmes" className="mt-5 inline-flex font-semibold text-forest underline underline-offset-4">View areas of focus</Link>
               </div>
             </article>)}
+          </div>
+        </Container>
+      </Section>
+
+      <Section bg="white" py="16">
+        <Container>
+          <Heading level={2} className="mb-8">Programme areas</Heading>
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {programmes.map((programme, index) => <Card key={programme.slug}>
+              <Heading level={3} className="mb-2">{programme.title}</Heading>
+              <p className="mb-4 text-sm leading-relaxed text-textmuted">{programmeSummaries[index]}</p>
+              <Link href={`/programmes/${programme.slug}`} className="font-semibold text-forest underline underline-offset-4">Explore this area</Link>
+            </Card>)}
           </div>
         </Container>
       </Section>
@@ -120,18 +128,23 @@ export default function Home() {
             <Card>
               <Heading level={2} className="mb-3">Mateera Watermelon Seeds</Heading>
               <p className="text-textmuted text-sm leading-relaxed mb-5">
-                A product listing describes 8 oz (227 g) bags. Contact Farm Lift to confirm current product details, availability, price, and ordering terms.
+                Ready-to-eat watermelon seeds, 8 oz (227 g). The product listing says the seeds are farmed in Africa, processed and packed in the United States, and shipped across all 50 states. Order details are available through Instagram.
               </p>
-              <Link href="/products" className="font-semibold text-forest underline underline-offset-4">Product details</Link>
+              <Link href="/products" className="font-semibold text-forest underline underline-offset-4">View product</Link>
             </Card>
             <Card>
-              <Heading level={2} className="mb-3">Event status</Heading>
+              <Heading level={2} className="mb-3">Holiday Tractor Giveaway</Heading>
               <p className="text-textmuted text-sm leading-relaxed mb-5">
                 A previously listed December 21, 2026 date has passed. Farm Lift has not confirmed the event&apos;s outcome or a future date.
               </p>
-              <Link href="/giveaway" className="font-semibold text-forest underline underline-offset-4">Read the event update</Link>
+              <Link href="/giveaway" className="font-semibold text-forest underline underline-offset-4">Giveaway details</Link>
             </Card>
           </div>
+          <Card bg="warmcream" className="mt-6">
+            <Heading level={2} className="mb-2">Support Farm Lift</Heading>
+            <p className="mb-4 text-sm text-textmuted">Farm Lift International is a corporate LLC. Contributions are not tax-deductible.</p>
+            <div className="flex flex-wrap gap-4"><Link href="/products" className="font-semibold text-forest underline underline-offset-4">Buy our products</Link><a href="https://www.instagram.com/farmliftinternational/" className="font-semibold text-forest underline underline-offset-4">Follow on Instagram</a><Link href="/donate" className="font-semibold text-forest underline underline-offset-4">Support online</Link></div>
+          </Card>
         </Container>
       </Section>
     </div>

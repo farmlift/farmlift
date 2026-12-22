@@ -4,11 +4,11 @@ import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
 import { Card } from "@/app/components/Card";
 import { Notice } from "@/app/components/Notice";
-import { IllustrationFigure } from "@/app/components/IllustrationFigure";
+import { PhotoFigure } from "@/app/components/PhotoFigure";
 
 export const metadata = pageMetadata(
   "About Farm Lift International",
-  "Learn about Farm Lift International, its founder Alice Massey, its Blaine, Minnesota base, and stated agricultural focus."
+  "Learn about Farm Lift International, its Blaine, Minnesota base, and agricultural focus."
 );
 
 export default function About() {
@@ -26,7 +26,7 @@ export default function About() {
           </div>
 
           <div className="grid items-stretch gap-6 mb-12 lg:grid-cols-[.9fr_1.1fr]">
-            <IllustrationFigure id="irrigationTechnology" className="min-h-72" />
+            <PhotoFigure id="9b09b4798dba48642128074b5e459789" className="min-h-72" />
             <div className="grid gap-6 sm:grid-cols-2">
             <Card>
               <Heading level={2} className="mb-2">Our Focus</Heading>
@@ -46,11 +46,6 @@ export default function About() {
             </Card>
             </div>
           </div>
-
-          <Card className="mb-8">
-            <Heading level={2} className="mb-2">Founder</Heading>
-            <p className="text-sm leading-relaxed text-textmuted">Farm Lift International was founded by Alice Massey.</p>
-          </Card>
 
           <Card bg="warmcream" shadow={false} padded>
             <Heading level={2} className="mb-3">Organisation Details</Heading>

@@ -23,7 +23,7 @@ export default function Impact() {
     <div className="mb-10 max-w-3xl">
       <p className="eyebrow mb-3 text-golddark">Evidence and accountability</p>
       <Heading level={1} className="mb-3">Impact Reporting</Heading>
-      <p className="text-sm leading-relaxed text-textmuted">Farm Lift International has not published verified impact figures on this site. This page sets out a transparent reporting method and does not claim that a measurement system or programme results already exist.</p>
+      <p className="text-sm leading-relaxed text-textmuted">Farm Lift International is developing its impact-tracking and reporting framework. Verified results will be published as they are confirmed.</p>
     </div>
     <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{steps.map((step) => <Card key={step.title}>
       <Heading level={2} className="mb-2 text-xl">{step.title}</Heading>

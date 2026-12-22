@@ -5,6 +5,7 @@ import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
 import { Card } from "@/app/components/Card";
 import { Notice } from "@/app/components/Notice";
+import { PhotoFigure } from "@/app/components/PhotoFigure";
 
 export const metadata = pageMetadata(
   "Agricultural Resources — Farm Lift International",
@@ -75,8 +76,9 @@ export default function Resources() {
     <div className="mb-10 max-w-3xl">
       <p className="eyebrow mb-3 text-golddark">Learning library</p>
       <Heading level={1} className="mb-3">Agricultural Resources</Heading>
-      <p className="text-sm leading-relaxed text-textmuted">Browse Farm Lift’s illustrated learning guides alongside selected references from agricultural and veterinary authorities. External links open material published by the organization named on its card.</p>
+      <p className="text-sm leading-relaxed text-textmuted">Explore Farm Lift International&apos;s cattle health, soil health, and poultry guides alongside selected references from agricultural and veterinary authorities. Additional resources will be published as they are developed and reviewed.</p>
     </div>
+    <PhotoFigure id="19477f38429ba398844ef33f613ff38d" className="mb-8 max-w-4xl" />
     <h2 className="mb-5 text-2xl font-semibold text-forest">Farm Lift learning guides</h2>
     <div className="mb-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
       {guides.map((guide) => <Card key={guide.href}>

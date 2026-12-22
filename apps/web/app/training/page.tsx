@@ -5,6 +5,7 @@ import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
 import { Card } from "@/app/components/Card";
 import { Notice } from "@/app/components/Notice";
+import { PhotoFigure } from "@/app/components/PhotoFigure";
 
 export const metadata = pageMetadata(
   "Training & Learning — Farm Lift International",
@@ -12,10 +13,10 @@ export const metadata = pageMetadata(
 );
 
 const topics = [
-  { name: "Soil and water", detail: "Soil observation, water use, and locally appropriate conservation choices. Learners can compare practices with local conditions and seek specialist advice where needed." },
-  { name: "Crop production", detail: "Planning, crop care, and harvest handling. Learning can help farmers identify practical questions to take to a local adviser." },
-  { name: "Poultry and livestock", detail: "Daily observation, safe handling, and prevention. Diagnosis and treatment decisions should be guided by a qualified local veterinarian." },
-  { name: "Farm planning", detail: "Basic records, costs, seasonal decisions, and identifying resources a farm may need. Simple records can support farm decisions but do not replace advice from a qualified financial professional." },
+  { name: "Sustainable farming", detail: "Explore soil health, water management, and climate-resilient practices for small and family farms. Any practice needs to fit local conditions and reviewed professional guidance." },
+  { name: "Crops", detail: "Consider crop selection, planting, and management for productive farms. Learning materials can help farmers identify questions to discuss with local advisers." },
+  { name: "Poultry", detail: "Review poultry care, including pasture-raised chickens. Health, housing, and treatment decisions should follow qualified local veterinary guidance." },
+  { name: "Livestock", detail: "Explore practical livestock management for small and family farms. Diagnosis and treatment decisions belong with a qualified local veterinarian." },
 ];
 
 export default function Training() {
@@ -23,8 +24,9 @@ export default function Training() {
     <div className="mb-10 max-w-3xl">
       <p className="eyebrow mb-3 text-golddark">Learning and practice</p>
       <Heading level={1} className="mb-3">Training &amp; Learning</Heading>
-      <p className="text-sm leading-relaxed text-textmuted">Farm Lift International identifies practical agricultural learning as a focus. The topics below describe a learning outline; they do not confirm a current course, schedule, trainer, or local programme.</p>
+      <p className="text-sm leading-relaxed text-textmuted">Farm Lift International provides practical training on sustainable farming, crops, poultry, and livestock for small and family farms, including women in agriculture, in the United States and across East Africa. Ask Farm Lift to confirm current availability, location, and registration details.</p>
     </div>
+    <PhotoFigure id="0e8270247205aed723b94c18a05cbf9a" className="mb-8 max-w-4xl" />
     <div className="grid gap-5 sm:grid-cols-2">{topics.map((topic, index) => <Card key={topic.name}>
       <p className="eyebrow mb-3 text-golddark">Topic {String(index + 1).padStart(2, "0")}</p>
       <Heading level={2} className="mb-2">{topic.name}</Heading>
@@ -39,6 +41,6 @@ export default function Training() {
       </ul>
     </Card>
     <Notice variant="pending" title="Check current availability">Training availability, location, fees, and registration details are not published here. Contact Farm Lift to ask what is currently available.</Notice>
-    <p className="mt-6"><Link href="/contact" className="font-semibold text-forest underline underline-offset-4">Ask about training</Link></p>
+    <p className="mt-6"><Link href="/contact" className="font-semibold text-forest underline underline-offset-4">Get in touch about training</Link></p>
   </Container></Section></div>;
 }

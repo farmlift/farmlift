@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/app/components/Container";
 import { Section } from "@/app/components/Section";
@@ -9,7 +10,7 @@ import { PayPalDonateSdkButton } from "./PayPalDonateSdkButton";
 import { PayPalV6Checkout } from "./PayPalV6Checkout";
 
 export const metadata = pageMetadata(
-  "Donate — Farm Lift International",
+  "Support Farm Lift — Farm Lift International",
   "Make a one-time USD contribution to Farm Lift International through PayPal."
 );
 
@@ -65,7 +66,13 @@ async function DonateContent() {
 
 export default function Donate() {
   return <div className="flex flex-col flex-1"><Section bg="white" py="16"><Container>
-    <Heading level={1} className="mb-3 text-center mx-auto max-w-2xl">Support Farm Lift International</Heading>
+    <Heading level={1} className="mb-3 text-center mx-auto max-w-2xl">Support Farm Lift</Heading>
+    <p className="mx-auto mb-8 max-w-2xl text-center text-sm font-medium leading-relaxed text-textmuted">Farm Lift International is a corporate LLC. Contributions are not tax-deductible.</p>
+    <div className="mx-auto mb-10 flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-3 text-sm font-semibold">
+      <Link className="text-forest underline underline-offset-4" href="/products">Buy our products</Link>
+      <a className="text-forest underline underline-offset-4" href="https://www.instagram.com/farmliftinternational/" target="_blank" rel="noreferrer">Follow on Instagram</a>
+      <Link className="text-forest underline underline-offset-4" href="/contact">Contact us</Link>
+    </div>
     <Suspense fallback={<p className="text-center text-textmuted">Loading payment options…</p>}><DonateContent /></Suspense>
   </Container></Section></div>;
 }

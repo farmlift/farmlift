@@ -5,6 +5,7 @@ import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
 import { Card } from "@/app/components/Card";
 import { Notice } from "@/app/components/Notice";
+import { PhotoFigure } from "@/app/components/PhotoFigure";
 
 export const metadata = pageMetadata(
   "Tractor Giveaway Event Update — Farm Lift International",
@@ -18,6 +19,7 @@ export default function Giveaway() {
       <Heading level={1} className="mb-3">Tractor Giveaway Update</Heading>
       <p className="text-textmuted">An earlier notice listed December 21 without a year. The date and event status have not been confirmed.</p>
     </div>
+    <PhotoFigure id="0183f0e4c532d64afeccb718e2388bbe" className="mb-8 max-w-4xl" disclaimer="Illustrative reference image; not a documentary record of the giveaway." />
     <Card className="mb-6 max-w-3xl">
       <Heading level={2} className="mb-3">Current status</Heading>
       <p className="text-sm leading-relaxed text-textmuted">An earlier version of this page described a proposed giveaway of ten tractors for ten small farms in Blaine, Minnesota. The notice listed December 21 but did not specify a year. Farm Lift International has not confirmed the event date, whether it took place, who participated, or whether another event is planned. No application or selection process is currently provided here.</p>
