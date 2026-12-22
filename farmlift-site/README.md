@@ -2,6 +2,57 @@
 
 Static landing/portal + three application forms (apply, verification, offer-response) that submit directly to `farmliftinternational@gmail.com`.
 
+## Vercel form service
+
+- **Live URL:** https://farmlift-site.vercel.app
+- **Repository:** `krapay/farmlift-site`
+- **Email endpoint:** `POST /api/send` uses Resend and sends from `onboarding@resend.dev` to `farmliftinternational@gmail.com`.
+- **Invite endpoint:** `POST /api/invites` issues single-use links for `/verification` and `/offer-response`; `/apply` stays public.
+
+### Environment variables
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `RESEND_API_KEY` | Yes | Resend API credential used for delivery. Configure in Vercel; never place it in source or logs. |
+| `UPSTASH_REDIS_REST_URL` | No | Enables per-form rate limits, invite storage, and the bounded submission backup. |
+| `UPSTASH_REDIS_REST_TOKEN` | No | Enables the same Upstash features; configure together with the URL. |
+| `ADMIN_KEY` | No | Required to issue invites through `POST /api/invites`. |
+| `TURNSTILE_SITE_KEY` | No | Set the `TURNSTILE_SITE_KEY` constant at the top of each form script to render the widget. |
+| `TURNSTILE_SECRET_KEY` | No | Enables server-side Turnstile verification when the site key is configured. |
+
+Upstash is optional. Without both Upstash values, rate limiting is disabled, invite issuance is unavailable, and Redis backup is skipped. Rate buckets are 5 requests per 10 minutes, 20 per hour, and 100 per day for each IP and form type.
+
+Issue a verification invite from a trusted shell after setting `ADMIN_KEY` locally (do not paste its value into documentation or logs):
+
+```bash
+curl -X POST 'https://farmlift-site.vercel.app/api/invites' \
+  -H "x-admin-key: ${ADMIN_KEY}" \
+  -H 'Content-Type: application/json' \
+  --data '{"form":"verification","email":"candidate@example.com","expires_days":14}'
+```
+
+For an offer response, change `form` to `offer-response`. The response includes the single-use invitation URL.
+
+### Switching to a verified sender domain later
+
+After the sending domain is verified in Resend, set Vercel's `FROM_EMAIL` environment variable and change the single `from:` line in `api/send.js`:
+
+```diff
+-      from: 'Farm Lift Website <onboarding@resend.dev>',
++      from: process.env.FROM_EMAIL || 'onboarding@resend.dev',
+```
+
+### Pre-launch checklist
+
+- [ ] Confirm `RESEND_API_KEY` is configured in Vercel without exposing its value.
+- [ ] Confirm the sender stays `onboarding@resend.dev` and delivery stays addressed to `farmliftinternational@gmail.com` until a verified domain is approved.
+- [ ] Add both Upstash variables if rate limiting, invite issuance, and backup are required.
+- [ ] Add `ADMIN_KEY` if staff will issue verification or offer-response invites.
+- [ ] Keep both Turnstile settings empty to leave the forms unchanged, or configure a matching site/secret key pair.
+- [ ] Run `scripts/verify.sh` against the intended deployment and confirm the real test email in Gmail Inbox.
+- [ ] Issue a test invite and confirm it expires or becomes unusable after a successful form submission.
+- [ ] Confirm `/verification` and `/offer-response` do not expose form fields without a valid invite.
+
 ## Decision: which host and backend
 
 Pick **one** path. The forms default to `/api/send.php` (PHP). Switch with one `ENDPOINT` edit per form if you choose another.
@@ -52,7 +103,7 @@ farmlift-site/
 
 ## Forms / submission
 
-Each form POSTs JSON to `var ENDPOINT='/api/send';`. On Apache that rewrites to `api/send.php`; on Vercel it rewrites to `api/send.js`. The public `/api/send` path avoids platform firewall rules that challenge direct `.php` paths. Payload includes `_subject`, `_replyto`, `_honey` (honeypot), `_turnstile` (optional), `reference_id`, every named field, and `full_text`. Success is detected via `res.ok && (res.d.success === true || res.d.success === 'true')`. Retry reuses the same reference ID; failure shows Copy / mailto / Try again / Edit answers.
+Each form POSTs JSON to `var ENDPOINT='/api/send';`. The payload includes `_subject`, `_replyto`, `_honey` (honeypot), `form_type`, `reference_id`, every named field, and `full_text`. Turnstile adds `turnstile_token` only when enabled; verification and offer-response include `invite_token`. Success is detected via `res.ok && (res.d.success === true || res.d.success === 'true')`. Retry reuses the same reference ID; failure shows Copy / mailto / Try again / Edit answers.
 
 ### Backend security (api/send.php)
 - **SMTP via PHPMailer-style self-contained client** (no `mail()`). Requires `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`. If SMTP is not configured it returns 500 (it will not silently spam-folder).
@@ -62,7 +113,7 @@ Each form POSTs JSON to `var ENDPOINT='/api/send';`. On Apache that rewrites to 
 - **Security headers**: X-Frame-Options DENY, X-Content-Type-Options nosniff, Referrer-Policy strict-origin-when-cross-origin.
 
 ### api/send.js (Vercel)
-Uses Resend. Env vars: `RESEND_API_KEY`, `ADMIN_EMAIL`, `FROM_EMAIL` (verified Resend domain), `FROM_NAME`, `TURNSTILE_SECRET` (optional). Same payload contract and honeypot/Turnstile handling. `package.json` pins the Resend SDK and ESM mode; Vercel's clean URL serves `/api/send` from `api/send.js`, so the forms keep working without editing `ENDPOINT`. The direct `/api/send.php` path is intentionally not used publicly because Vercel's platform firewall can challenge `.php` paths. For production rate limiting on Vercel enable Vercel Rate Limit or use Upstash/KV (the in-memory limiter is per-deployment).
+Uses Resend from `onboarding@resend.dev` to `farmliftinternational@gmail.com`. Required env var: `RESEND_API_KEY`. Optional env vars: `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `ADMIN_KEY`, and `TURNSTILE_SECRET_KEY`; the site key is a constant in each form script. Upstash enables 5/10-minute, 20/hour, and 100/day per-IP per-form limits, invite storage, and bounded backup. Vercel's clean URL serves `/api/send` from `api/send.js`, so the forms keep working without editing `ENDPOINT`. The direct `/api/send.php` path is intentionally not used publicly because Vercel's platform firewall can challenge `.php` paths.
 
 ## Email deliverability (SMTP + domain auth)
 
@@ -77,15 +128,15 @@ Uses Resend. Env vars: `RESEND_API_KEY`, `ADMIN_EMAIL`, `FROM_EMAIL` (verified R
 ## Cloudflare Turnstile (optional CAPTCHA)
 1. Create a Turnstile site key in the Cloudflare dashboard (free).
 2. Set `TURNSTILE_SITE_KEY` at the top of each form's `<script>` (`var TURNSTILE_SITE_KEY='...'`).
-3. Set `TURNSTILE_SECRET` server-side (`api/send.php` env or `api/send.js` env).
+3. Set `TURNSTILE_SECRET` for `api/send.php`, or `TURNSTILE_SECRET_KEY` for the Vercel `api/send.js` endpoint.
 4. Leave both empty to disable. The widget renders only when the site key is set.
 
 ## Deployment
 
-Live: https://farmlift-site.vercel.app (project `krapay/farmlift-site`, deployment `dpl_HeKAGqTwEwwQBygfp1gkZLak2pzw`). The form endpoint is live at `/api/send` and fails closed with `RESEND_API_KEY is not configured` until a Resend key and verified sender domain are added. The provided Vercel team `team_aXPSI3ttZ8ml5T2bBw2Y9VoF` was not accessible from the current login (`krapay`); the site is deployed under `krapay` and can be moved in the Vercel dashboard if that team is required.
+Live URL: https://farmlift-site.vercel.app (project `krapay/farmlift-site`). The endpoint returns `RESEND_API_KEY is not configured` for real submissions until the Vercel secret is present; honeypot requests still return success without sending email.
 
 - **Netlify**: upload `farmlift-site/`; headers come from `netlify.toml`. Forms post to `/api/send` — **wrong for static Netlify** (no rewrite/function), so add a Netlify function or Worker/Resend endpoint for `/api/send`.
-- **Vercel**: `farmlift-site` root with `vercel.json`; set env vars (Resend). Vercel's clean URL serves `/api/send` from `/api/send.js`, and `.vercelignore` excludes the PHP file so Vercel does not see a conflicting `api/send.php`/`api/send.js` path. No `ENDPOINT` edit is needed. The existing Vercel project `web` points at `apps/web`; create a separate project for `farmlift-site` (or move it to the repo root) rather than reusing `web`.
+- **Vercel**: `farmlift-site` root with `vercel.json`; configure the variables in the table above. Vercel's clean URL serves `/api/send` from `/api/send.js`, and `.vercelignore` excludes the PHP file. No `ENDPOINT` edit is needed. The separate `apps/web` project is the main Farm Lift institutional site.
 - **cPanel/PHP**: upload to `public_html/`; `api/.htaccess` rewrites `/api/send` to `send.php`. Set `DATA_DIR` outside `public_html` (e.g. `/home/user/farmlift-data`), configure SMTP env vars, ensure `.htaccess` files are not blocked by host restrictions.
 
 ## Pre-launch checklist
