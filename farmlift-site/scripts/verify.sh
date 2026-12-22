@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BASE_URL="${BASE_URL:-https://farmlift-site.vercel.app}"
+BASE_URL="${BASE_URL:-https://farmlift-brqt.vercel.app}"
 
 request() {
   local method="$1"

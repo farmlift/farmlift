@@ -133,7 +133,7 @@ Uses Resend from `onboarding@resend.dev` to `farmliftinternational@gmail.com`. R
 
 ## Deployment
 
-The Vercel project root is configured to `farmlift-site/`. The latest branch redeployment is ready, but Vercel SSO protects preview access and the production form routes have not been published. No `RESEND_API_KEY` is configured in the Vercel project, so real submissions cannot be delivered. Honeypot requests return success without sending email. Confirm the production host and configure the sender credential before accepting applications.
+The Vercel project root is configured to `farmlift-site/`; the form verification script defaults to the configured project domain, `https://farmlift-brqt.vercel.app`. The latest branch redeployment is ready, but Vercel SSO protects non-custom domains and no custom domain is attached. Production form routes have not been published. No `RESEND_API_KEY` is configured in Vercel, so real submissions cannot be delivered. Honeypot requests return success without sending email. Do not accept applications through this deployment until public production access and the sender credential are configured.
 
 - **Netlify**: upload `farmlift-site/`; headers come from `netlify.toml`. Forms post to `/api/send` — **wrong for static Netlify** (no rewrite/function), so add a Netlify function or Worker/Resend endpoint for `/api/send`.
 - **Vercel**: `farmlift-site` root with `vercel.json`; configure the variables in the table above. Vercel's clean URL serves `/api/send` from `/api/send.js`, and `.vercelignore` excludes the PHP file. No `ENDPOINT` edit is needed. The separate `apps/web` project is the main Farm Lift institutional site.
