@@ -1,7 +1,9 @@
 import { Resend } from 'resend';
-import { checkRateLimit } from './_ratelimit.js';
+import { checkRateLimit, redisCommand } from './_ratelimit.js';
+import { loadInvite } from './invites.js';
 
-const SKIP = new Set(['_honey', '_subject', '_replyto', '_turnstile']);
+const SKIP = new Set(['_honey', '_subject', '_replyto', '_turnstile', 'invite_token']);
+const INVITE_FORMS = new Set(['verification', 'offer-response']);
 
 function getClientIp(req) {
   return String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown').split(',')[0].trim();
@@ -60,6 +62,22 @@ export default async function handler(req, res) {
     return res.status(429).json({ success: false, message: 'Too many requests. Try again later.', retryAfter: limit.retryAfter });
   }
 
+  const inviteToken = typeof data.invite_token === 'string' ? data.invite_token : '';
+  let inviteRecord = null;
+  if (INVITE_FORMS.has(formType)) {
+    if (!/^[0-9A-Za-z]{32}$/.test(inviteToken)) {
+      return res.status(403).json({ success: false, message: 'Invite invalid or expired.' });
+    }
+    try {
+      inviteRecord = await loadInvite(inviteToken);
+    } catch {
+      inviteRecord = null;
+    }
+    if (!inviteRecord || inviteRecord.used || inviteRecord.form !== formType || !Number.isFinite(inviteRecord.exp) || inviteRecord.exp <= Date.now()) {
+      return res.status(403).json({ success: false, message: 'Invite invalid or expired.' });
+    }
+  }
+
   const replyTo = typeof data._replyto === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data._replyto)
     ? data._replyto : undefined;
   const turnstileSecret = process.env.TURNSTILE_SECRET || '';
@@ -93,6 +111,16 @@ export default async function handler(req, res) {
       text: buildBody(data),
     });
     if (result?.error) throw new Error('Resend delivery failed');
+    if (inviteRecord) {
+      const remaining = Math.ceil((inviteRecord.exp - Date.now()) / 1000);
+      if (remaining > 0) {
+        try {
+          await redisCommand([['SET', `invite:${inviteToken}`, JSON.stringify({ ...inviteRecord, used: true }), 'EX', remaining, 'XX']]);
+        } catch {
+          // The email path succeeded; a Redis marking issue must not report a failed delivery.
+        }
+      }
+    }
     return res.status(200).json({ success: true });
   } catch {
     console.error('[send] delivery failed');

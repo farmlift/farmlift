@@ -84,8 +84,11 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;font-size:14px;color
 <main class="wrap">
 <div class="notice"><strong>Please note.</strong> This form is not a contract and does not guarantee a visa. Any work arrangement exists only under the written contract you sign separately. Farm Lift International never charges applicants any fee. Never type or email passport numbers, ID numbers or bank details here.</div>
 
-<form id="app" novalidate>
+<div id="invite_locked" role="status" style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 22px;margin-bottom:22px;font-size:15px;color:var(--muted);text-align:center"><strong>This page requires an invitation.</strong> Contact <strong>farmliftinternational@gmail.com</strong>.</div>
+
+<form id="app" novalidate hidden>
 <input type="text" name="_honey" id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true">
+<input type="hidden" id="invite_token" name="invite_token" value="">
 
 <fieldset>
 <legend><span class="num">1</span>Who you are</legend>
@@ -174,6 +177,21 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;font-size:14px;color
 var TO='farmliftinternational@gmail.com';
 var ENDPOINT='/api/send';
 var form=document.getElementById('app'),err=document.getElementById('err'),okBox=document.getElementById('ok'),failBox=document.getElementById('fail'),notice=document.querySelector('.notice'),btn=form.querySelector('button[type=submit]');
+var invitePanel=document.getElementById('invite_locked');
+function lockInvite(){form.replaceWith(invitePanel);invitePanel.hidden=false;}
+document.addEventListener('DOMContentLoaded',function(){
+  var token=new URLSearchParams(window.location.search).get('invite');
+  if(!token){lockInvite();return;}
+  fetch('/api/invites?check='+encodeURIComponent(token),{headers:{'Accept':'application/json'}})
+    .then(function(r){return r.json().then(function(d){return {ok:r.ok,data:d};});})
+    .then(function(result){
+      if(!result.ok||result.data.valid!==true||result.data.form!=='offer-response'){lockInvite();return;}
+      document.getElementById('invite_token').value=token;
+      invitePanel.hidden=true;
+      form.hidden=false;
+    })
+    .catch(lockInvite);
+});
 var lastRef='',lastText='',lastDec='',sending=false;
 var TURNSTILE_SITE_KEY=''; // set your Cloudflare Turnstile site key (optional; leave empty to skip)
 var turnstileToken='';
@@ -261,8 +279,9 @@ var timer=setTimeout(function(){if(ctl){ctl.abort();}},20000);
 var payload={
 _subject:'Offer response ('+dec+') – '+v('name')+' ['+ref+']',_replyto:v('email'),
 _honey:document.getElementById('hp').value||'',
-_turnstile:turnstileToken||'',
+_turnstile:turnstileToken||'',turnstile_token:turnstileToken||'',
 form_type:'offer-response',
+invite_token:document.getElementById('invite_token').value,
 reference_id:ref,offer_ref:v('offer_ref'),verification_ref:v('ver_ref'),decision:dec,full_name:v('name'),email:v('email'),phone:v('phone'),comments:v('qtext')||'None',full_text:text
 };
 if(dec!=='Decline'){
