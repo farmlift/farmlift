@@ -113,6 +113,37 @@ try {
     }
   }
 
+  for (const route of [
+    "/resources/cattle-diseases",
+    "/resources/healthy-soil",
+    "/resources/chicken-health",
+    "/resources/photo-library",
+  ]) {
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const response = await page.goto(`${baseUrl}${route}`, { waitUntil: "domcontentloaded" });
+      if (!response?.ok()) {
+        console.log(`resource_route=${route} width=${width} http=${response?.status() ?? "no-response"}`);
+        errors += 1;
+        continue;
+      }
+      await page.getByRole("heading", { level: 1 }).waitFor({ state: "visible" });
+      if (route !== "/resources/photo-library") {
+        const guideHeading = page.frameLocator("iframe[title]").getByRole("heading", { level: 1 });
+        await guideHeading.waitFor({ state: "visible" });
+      } else {
+        await page.locator("figure img").first().evaluate(image => image.decode());
+      }
+      const dimensions = await page.evaluate(() => ({
+        document: document.documentElement.scrollWidth,
+        body: document.body.scrollWidth,
+      }));
+      const overflow = dimensions.document > width || dimensions.body > width;
+      console.log(`resource_route=${route} width=${width} horizontal_overflow=${overflow}`);
+      if (overflow) errors += 1;
+    }
+  }
+
   await page.setViewportSize({ width: 390, height: 900 });
   await page.goto(`${baseUrl}/search?q=training`, { waitUntil: "domcontentloaded" });
   const resultHeading = page.getByRole("heading", { name: /result.*training|training.*result/i });

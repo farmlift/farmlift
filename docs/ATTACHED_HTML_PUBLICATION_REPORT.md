@@ -1,0 +1,48 @@
+# Attached HTML publication and asset report
+
+## Archive inspection
+
+The supplied `attachments (6).zip` was inspected from the project attachment. It contains 71 entries: five HTML entries (four distinct documents), 65 JPG entries, and one PDF. The archive has 64 unique JPG contents; the two files named `d749812e12c30762bf6d808e0aa10b59.jpg` and `d749812e12c30762bf6d808e0aa10b59_1.jpg` have identical bytes. One copy is retained in the public image library.
+
+The three agricultural guides have no script elements or inline event-handler attributes. Their photographs are embedded as data URIs, so the full guide content remains available without third-party image hosting. The guides include external educational references; no new external script or runtime dependency was introduced.
+
+## Original HTML files
+
+| Original archive entry | Handling | Public route |
+| --- | --- | --- |
+| `farm-lift-cattle-diseases.html` | Published as supplied, including its embedded illustrations, article structure, metadata, and references. | `/resources/cattle-diseases` (standalone source: `/guides/cattle-diseases.html`) |
+| `farm-lift-healthy-soil.html` | Published as supplied, including its embedded illustrations, article structure, metadata, and references. | `/resources/healthy-soil` (standalone source: `/guides/healthy-soil.html`) |
+| `farm-lift-healthy-soil (1).html` | Exact duplicate of `farm-lift-healthy-soil.html`; not published a second time. | Uses `/resources/healthy-soil` |
+| `farm-lift-chicken-health.html` | Published as supplied, including its embedded illustrations, article structure, metadata, and references. | `/resources/chicken-health` (standalone source: `/guides/chicken-health.html`) |
+| `Farm Lift International Logo.html` | Inspected, including its inline bundler scripts. Not published or executed as a public article. | None |
+
+The PDF `Farm Lift International Logo.pdf` was inspected visually. Its pages contain the Farm Lift sprout mark and wordmark lockups. The horizontal lockup is integrated in the site header at `apps/web/public/farm-lift-logo-lockup.jpg`.
+
+## Publication implementation
+
+- The three originals are in `apps/web/public/guides/` and are served directly as standalone HTML.
+- Each extensionless route wraps its corresponding same-origin HTML in a titled, script-disabled iframe. A direct standalone link is also available. The source guide styles and embedded images remain intact.
+- The Agricultural Resources page links to all three guides and to the photo library.
+- The three guide routes and photo library are included in the sitemap and website search index. The existing Knowledge navigation links to the Agricultural Resources index.
+- Archive JPGs are available in `apps/web/public/media/`. The photo library at `/resources/photo-library` displays all 64 unique images in Fields and soil, Poultry, and Swine groups with captions and alternative text based on visible content. Captions do not assert people, farms, locations, diagnoses, or activities that the images cannot establish.
+- The image catalog and its captions are maintained in `apps/web/lib/content/image-catalog.ts`.
+
+## Verification and release evidence
+
+| Check | Result |
+| --- | --- |
+| Archive entries and duplicate image handling | 71 entries; 64 unique JPG contents; one exact duplicate omitted |
+| Guide content | Passed; SHA-256 matches for each of the three archive source files and published copies |
+| Lint | Passed after correcting existing unescaped apostrophes and internal-link component usage |
+| Accessibility audit | Passed with zero violations and zero errors across all 19 configured routes, including all four new resource routes |
+| Production build | Passed (`pnpm run build`; 47 static pages generated, three guide routes and the photo library included) |
+| Local responsive and route checks | Passed at 390px and 1440px on all three guide pages and the photo library; no horizontal overflow. Site UI review also passed at 320, 375, 390, 430, 768, 1024, and 1440px. |
+| Commit and push | Pending |
+| Vercel preview and production deployment | Pending |
+| Live URL checks | Pending |
+
+The authenticated Vercel context positively identifies the `farmlift` production project and `https://farmlift.vercel.app/` under the FarmLift team. The local `apps/web/.vercel` linkage points to a different project/team and was not used. The verified commit must be pushed and its Vercel preview/production build checked before any live publication claim.
+
+## Archive image manifest
+
+The 64 unique image filenames and their individual captions are the source of truth in `apps/web/lib/content/image-catalog.ts`. A second copy of the archive image is intentionally omitted because it is byte-identical to the retained JPG. The four archive HTML entries are accounted for above; all 65 original JPG entries are accounted for by the 64 published images plus that duplicate.

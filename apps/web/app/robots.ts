@@ -1,8 +1,7 @@
 import { MetadataRoute } from "next";
 
 const baseUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://farmlift.org";
-// NOTE: https://farmlift.org is a placeholder until the organisation's domain is confirmed.
+  process.env.NEXT_PUBLIC_SITE_URL || "https://farmlift.vercel.app";
 
 export default function robots(): MetadataRoute.Robots {
   return {

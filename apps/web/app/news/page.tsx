@@ -4,21 +4,36 @@ import { Container } from "@/app/components/Container";
 import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
 import { Card } from "@/app/components/Card";
-import { StatusBadge } from "@/app/components/StatusBadge";
 
-export const metadata = pageMetadata("News — Farm Lift International", "Updates about Farm Lift International's Mateera watermelon seeds and holiday tractor giveaway.");
+export const metadata = pageMetadata(
+  "News & Updates — Farm Lift International",
+  "Current Farm Lift International announcements and the status of previously listed events."
+);
 
 const updates = [
-  { title: "Holiday Tractor Giveaway", detail: "10 tractors for 10 small farms — Blaine, Minnesota, December 21.", href: "/giveaway", link: "Giveaway details" },
-  { title: "Mateera Watermelon Seeds", detail: "Ready-to-eat watermelon (Mateera) seeds in 8 oz (227 g) bags.", href: "/products", link: "Product details" },
+  {
+    title: "Tractor Giveaway: status update",
+    detail: "The previously listed December 21, 2026 date has passed. The event outcome and any future date are unconfirmed on this site.",
+    href: "/giveaway",
+    link: "Read the event update",
+  },
+  {
+    title: "Mateera Watermelon Seeds",
+    detail: "Product information currently published by Farm Lift International. Contact the organization to confirm availability and ordering details.",
+    href: "/products",
+    link: "Product details",
+  },
 ];
 
 export default function News() {
   return <div className="flex flex-col flex-1"><Section bg="white" py="16"><Container>
-    <div className="mb-10"><Heading level={1} className="mb-3">News &amp; Updates</Heading><p className="max-w-2xl text-textmuted">Farm Lift International announcements and information.</p></div>
+    <div className="mb-10">
+      <Heading level={1} className="mb-3">News &amp; Updates</Heading>
+      <p className="max-w-2xl text-textmuted">Information currently published on the Farm Lift International website. No dated press releases are listed here.</p>
+    </div>
     <div className="grid gap-6 md:grid-cols-2">{updates.map((item) => <Card key={item.href}>
-      {item.href === "/giveaway" && <StatusBadge variant="event">Event</StatusBadge>}
-      <Heading level={2} className="my-3">{item.title}</Heading><p className="mb-5 text-sm leading-relaxed text-textmuted">{item.detail}</p>
+      <Heading level={2} className="my-3">{item.title}</Heading>
+      <p className="mb-5 text-sm leading-relaxed text-textmuted">{item.detail}</p>
       <Link href={item.href} className="font-semibold text-forest underline underline-offset-4">{item.link}</Link>
     </Card>)}</div>
   </Container></Section></div>;

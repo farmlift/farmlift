@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 
@@ -62,11 +63,7 @@ export function Header() {
     }}>
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:gap-5 sm:px-8 lg:px-12">
         <Link href="/" className="group flex shrink-0 items-center gap-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 sm:gap-3">
-          <span className="grid h-10 w-10 place-items-center rounded-md bg-forest text-base font-semibold tracking-[-0.08em] text-white transition-colors duration-200 group-hover:bg-agri sm:h-11 sm:w-11" aria-hidden="true">FL</span>
-          <span className="leading-tight">
-            <span className="block text-[.94rem] font-semibold tracking-[-0.04em] text-forest sm:text-lg">Farm Lift International</span>
-            <span className="mt-1 hidden text-[.68rem] font-semibold uppercase tracking-[.12em] text-golddark sm:block">Agriculture Support</span>
-          </span>
+          <Image src="/farm-lift-logo-lockup.jpg" alt="Farm Lift International" width={4800} height={1800} priority className="h-11 w-auto max-w-[min(12rem,55vw)] object-contain sm:h-12 sm:max-w-[16rem]" />
         </Link>
 
         <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">

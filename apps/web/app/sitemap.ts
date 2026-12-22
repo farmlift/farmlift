@@ -1,8 +1,7 @@
 import { MetadataRoute } from "next";
 
 const baseUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://farmlift.org";
-// NOTE: https://farmlift.org is a placeholder until the organisation's domain is confirmed.
+  process.env.NEXT_PUBLIC_SITE_URL || "https://farmlift.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -20,6 +19,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/partnerships`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/news`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/resources`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${baseUrl}/resources/cattle-diseases`, lastModified: now, changeFrequency: "yearly", priority: 0.7 },
+    { url: `${baseUrl}/resources/healthy-soil`, lastModified: now, changeFrequency: "yearly", priority: 0.7 },
+    { url: `${baseUrl}/resources/chicken-health`, lastModified: now, changeFrequency: "yearly", priority: 0.7 },
+    { url: `${baseUrl}/resources/photo-library`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${baseUrl}/get-involved`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/programmes/farmer-empowerment`, lastModified: now, changeFrequency: "yearly", priority: 0.6 },
     { url: `${baseUrl}/programmes/agricultural-education`, lastModified: now, changeFrequency: "yearly", priority: 0.6 },

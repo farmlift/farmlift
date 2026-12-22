@@ -37,6 +37,30 @@ export const searchDocuments: SearchDocument[] = [
     terms: "farm guides publications books knowledge library soil health tractor business planner",
   },
   {
+    href: "/resources/cattle-diseases",
+    title: "Cattle diseases: signs and prevention",
+    summary: "An illustrated guide to cattle disease warning signs and prevention.",
+    terms: "cattle livestock diseases animal health symptoms prevention veterinarian biosecurity",
+  },
+  {
+    href: "/resources/healthy-soil",
+    title: "Healthy soil: practical foundations",
+    summary: "An illustrated guide to soil observation, assessment, and conservation.",
+    terms: "soil health crops fields assessment compost erosion organic matter",
+  },
+  {
+    href: "/resources/chicken-health",
+    title: "Chicken health and flock care",
+    summary: "An illustrated guide to poultry health and flock care.",
+    terms: "chicken poultry flock disease vaccination biosecurity parasites hygiene",
+  },
+  {
+    href: "/resources/photo-library",
+    title: "Farm and livestock photo library",
+    summary: "A captioned photo collection of fields, soil, poultry, and swine.",
+    terms: "farm images photography fields soil chickens swine pigs visual library",
+  },
+  {
     href: "/impact",
     title: "Impact reporting",
     summary: "Status of Farm Lift's impact tracking and reporting framework.",

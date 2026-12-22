@@ -8,7 +8,7 @@ import { IllustrationFigure } from "@/app/components/IllustrationFigure";
 
 export const metadata = pageMetadata(
   "About Farm Lift International",
-  "Farm Lift International is a corporate LLC based in Blaine, Minnesota, working with small and family farms in the United States and across East Africa."
+  "Learn about Farm Lift International, its founder Alice Massey, its Blaine, Minnesota base, and stated agricultural focus."
 );
 
 export default function About() {
@@ -21,7 +21,7 @@ export default function About() {
               About Farm Lift International
             </Heading>
             <p className="text-textmuted">
-              Farm Lift International is a corporate LLC based in Blaine, Minnesota, working with small and family farms in the United States and across East Africa.
+              Farm Lift International is a Minnesota-based agricultural support organization focused on small and family farms.
             </p>
           </div>
 
@@ -46,6 +46,11 @@ export default function About() {
             </Card>
             </div>
           </div>
+
+          <Card className="mb-8">
+            <Heading level={2} className="mb-2">Founder</Heading>
+            <p className="text-sm leading-relaxed text-textmuted">Farm Lift International was founded by Alice Massey.</p>
+          </Card>
 
           <Card bg="warmcream" shadow={false} padded>
             <Heading level={2} className="mb-3">Organisation Details</Heading>

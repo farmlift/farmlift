@@ -6,7 +6,7 @@ import { Card } from "@/app/components/Card";
 
 export const metadata = pageMetadata(
   "Contact Farm Lift International",
-  "Get in touch with Farm Lift International through its social channels."
+  "Contact Farm Lift International by email or use its published Instagram channel for general inquiries."
 );
 
 const channels = [
@@ -14,11 +14,6 @@ const channels = [
     label: "Instagram",
     value: "@farmliftinternational",
     href: "https://www.instagram.com/farmliftinternational/",
-  },
-  {
-    label: "Facebook",
-    value: "Farm Lift International",
-    href: "https://www.facebook.com/search/pages/?q=Farm%20Lift%20International",
   },
 ];
 
@@ -33,7 +28,12 @@ export default function Contact() {
             </Heading>
             <p className="text-textmuted">Get in touch with Farm Lift International.</p>
           </div>
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid gap-6 md:grid-cols-3">
+            <Card>
+              <Heading level={2} className="mb-3">Email</Heading>
+              <p className="mb-3 text-sm leading-relaxed text-textmuted">For general questions, training, products, or partnership inquiries:</p>
+              <a className="break-all font-semibold text-forest underline underline-offset-4" href="mailto:farmliftinternational@gmail.com">farmliftinternational@gmail.com</a>
+            </Card>
             <Card>
               <Heading level={2} className="mb-3">Based in</Heading>
               <p className="text-textmuted text-sm">Blaine, Minnesota, United States</p>
@@ -49,7 +49,6 @@ export default function Contact() {
                     </a>
                   </li>
                 ))}
-                <li><span className="font-semibold text-forest">Directory: </span>Listed on WeHelp</li>
               </ul>
             </Card>
           </div>

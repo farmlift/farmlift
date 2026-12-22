@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 const exploreLinks = [
   ["About", "/about"], ["Programmes", "/programmes"], ["Regions", "/regions"], ["Impact", "/impact"],
@@ -22,8 +23,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-14 sm:px-8 md:grid-cols-[1.4fr_.7fr_1fr] md:gap-16 md:px-12 md:py-16">
         <div>
           <Link href="/" className="inline-flex items-center gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-[#143d2b]">
-            <span className="grid h-11 w-11 place-items-center rounded-md border border-white/20 text-base font-semibold tracking-[-0.08em] text-white" aria-hidden="true">FL</span>
-            <span className="text-lg font-semibold tracking-[-0.03em]">Farm Lift International</span>
+            <Image src="/farm-lift-logo-lockup.jpg" alt="Farm Lift International" width={4800} height={1800} className="h-12 w-auto max-w-[min(13rem,70vw)] rounded bg-white object-contain p-1" />
           </Link>
           <p className="eyebrow mt-5 text-[#f4d787]">Agriculture Support</p>
           <p className="mt-4 max-w-sm text-[1.05rem] leading-relaxed text-white/80">Farms feed us. We lift them.</p>

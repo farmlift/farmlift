@@ -5,6 +5,8 @@ import { programmes } from "@/lib/content/programmes";
 import { Container } from "@/app/components/Container";
 import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
+import { Card } from "@/app/components/Card";
+import { Notice } from "@/app/components/Notice";
 
 export function generateStaticParams() {
   return programmes.map(({ slug }) => ({ slug }));
@@ -35,12 +37,25 @@ export default async function ProgrammeDetail({ params }: { params: Promise<{ sl
           </div>
           <Heading level={1} className="mb-4">{programme.title}</Heading>
           <p className="mb-8 max-w-3xl text-textmuted leading-relaxed">{programme.shortDescription}</p>
-          <div className="max-w-3xl">
-            <Heading level={2} className="mb-4">Focus Areas</Heading>
-            <ul className="list-disc space-y-2 pl-5 text-textmuted text-sm">
-              {programme.focusAreas.map((area) => <li key={area}>{area}</li>)}
-            </ul>
+          <div className="grid gap-6 lg:grid-cols-2">
+            <Card>
+              <Heading level={2} className="mb-3">Purpose</Heading>
+              <p className="mb-5 text-sm leading-relaxed text-textmuted">{programme.aim}</p>
+              <Heading level={3} className="mb-2">Focus areas</Heading>
+              <ul className="list-disc space-y-2 pl-5 text-sm text-textmuted">
+                {programme.focusAreas.map((area) => <li key={area}>{area}</li>)}
+              </ul>
+            </Card>
+            <Card>
+              <Heading level={2} className="mb-3">Possible approaches</Heading>
+              <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-textmuted">
+                {programme.possibleApproaches.map((approach) => <li key={approach}>{approach}</li>)}
+              </ul>
+              <Heading level={3} className="mb-2 mt-6">Intended participants</Heading>
+              <p className="text-sm leading-relaxed text-textmuted">{programme.intendedParticipants}</p>
+            </Card>
           </div>
+          <Notice variant="info" title="Availability and scope">{programme.availability} Contact Farm Lift to ask what is currently available.</Notice>
           <div className="mt-8">
             <Link href="/programmes" className="text-forest hover:text-agri transition-colors">← Back to Programmes</Link>
           </div>

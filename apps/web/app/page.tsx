@@ -33,7 +33,7 @@ export default function Home() {
                 We lift them.
               </Heading>
               <p className="mb-8 max-w-2xl text-lg leading-relaxed text-textmuted">
-                Farm Lift International works with small and family farms through practical resources, training, technology, and equipment access.
+                Farm Lift International focuses on practical resources, agricultural learning, appropriate technology, and stronger farm livelihoods.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Button variant="primary" href="/programmes" size="md">Explore our work</Button>
@@ -71,7 +71,7 @@ export default function Home() {
           <div className="text-center max-w-3xl mx-auto mb-12">
             <Heading level={2} className="mb-3 text-center mx-auto max-w-2xl">About Farm Lift</Heading>
             <p className="text-textmuted text-sm leading-relaxed">
-              Farm Lift International is a corporate LLC based in Blaine, Minnesota, working with small and family farms in the United States and across East Africa through farmer training, seed and equipment access, and product sales that fund small-farm support.
+              Based in Blaine, Minnesota, Farm Lift International focuses on practical agricultural support for small and family farms. Its stated geographic focus includes the United States and East Africa; country-level activity is not confirmed on this site.
             </p>
           </div>
           <div className="grid items-stretch gap-6 lg:grid-cols-[1.1fr_.9fr]">
@@ -90,7 +90,7 @@ export default function Home() {
         <Container>
           <div className="text-center max-w-2xl mx-auto mb-12">
             <Heading level={2} className="mb-3 text-center mx-auto max-w-2xl">Areas of Focus</Heading>
-            <p className="text-textmuted text-sm">Areas of focus across the United States and East Africa.</p>
+            <p className="text-textmuted text-sm">Stated areas of focus; these are not a claim of active operations in each location.</p>
           </div>
           <div className="grid gap-8 lg:grid-cols-3">
             {[
@@ -120,16 +120,16 @@ export default function Home() {
             <Card>
               <Heading level={2} className="mb-3">Mateera Watermelon Seeds</Heading>
               <p className="text-textmuted text-sm leading-relaxed mb-5">
-                Ready-to-eat 8 oz (227 g) bags. Farmed in Africa, processed and packed in the United States, and shipped across all 50 U.S. states. Product sales help fund small-farm support.
+                A product listing describes 8 oz (227 g) bags. Contact Farm Lift to confirm current product details, availability, price, and ordering terms.
               </p>
               <Link href="/products" className="font-semibold text-forest underline underline-offset-4">Product details</Link>
             </Card>
             <Card>
-              <Heading level={2} className="mb-3">Holiday Tractor Giveaway</Heading>
+              <Heading level={2} className="mb-3">Event status</Heading>
               <p className="text-textmuted text-sm leading-relaxed mb-5">
-                10 tractors for 10 small farms in Blaine, Minnesota, on December 21.
+                A previously listed December 21, 2026 date has passed. Farm Lift has not confirmed the event&apos;s outcome or a future date.
               </p>
-              <Link href="/giveaway" className="font-semibold text-forest underline underline-offset-4">Giveaway details</Link>
+              <Link href="/giveaway" className="font-semibold text-forest underline underline-offset-4">Read the event update</Link>
             </Card>
           </div>
         </Container>

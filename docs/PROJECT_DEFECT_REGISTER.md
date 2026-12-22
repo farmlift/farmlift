@@ -1,0 +1,29 @@
+# Farm Lift project defect register
+
+Audit baseline: 2026-12-22. Scope: `apps/web` institutional site, `farmlift-site` applicant forms/API, repository documentation, and the provided image archive. This register distinguishes confirmed code findings from organizational facts that still need an owner or specialist source.
+
+| ID | Priority | Finding | Action / status |
+|---|---|---|---|
+| FL-001 | High | Giveaway page, home card, and news entry still advertise December 21, with no year or confirmed event state. The date is past. | Mark the date as past and event outcome unconfirmed; remove promotional framing. |
+| FL-002 | High | About page does not identify the founder. | Add the supplied verified fact that Alice Massey founded Farm Lift; no biography or photo is inferred. |
+| FL-003 | Medium | Six programme pages contain only short descriptions and focus lists. | Add objectives, intended audiences, focus approaches, and contact pathways, while labeling them as focus areas rather than active services. |
+| FL-004 | Medium | Resources page offers no usable resources. | Add a curated set of primary-source agricultural learning links with clear authorship and safety boundaries. |
+| FL-005 | Medium | Training page repeats four generic descriptions and gives no learning structure or availability note. | Add a topic-based outline and clarify that current availability must be confirmed. |
+| FL-006 | Medium | Impact page has no method or reporting structure. | Explain outputs, outcomes, evidence, consent, review, and publication without inventing metrics. |
+| FL-007 | Medium | Contact page lacks a visible direct email path. | Publish the documented Farm Lift contact email and a clear inquiry pathway. |
+| FL-008 | Medium | Site copy uses broad present-tense operating claims across the United States and East Africa, while country pages say they are geographic references only. | Reconcile copy so geographic focus is not mistaken for verified local operations. |
+| FL-009 | Medium | Homepage and news repeat an unconfirmed product-support claim and stale event details. | Retain only sourced product facts and label sales/support language as an organization statement; remove stale event promotion. |
+| FL-010 | Medium | Search's loading fallback was reported as a possible permanent state. Source inspection shows a server-rendered form and indexed result code; browser behavior still needs verification. | Verify rendered query results and empty states. |
+| FL-011 | Medium | Sitemap/robots default to placeholder `farmlift.org`, while layout metadata defaults to `farmlift.vercel.app`. | Align defaults to the documented live Vercel URL and preserve `NEXT_PUBLIC_SITE_URL` override. |
+| FL-012 | Medium | The archive JPGs have generic/hash names and varied subjects, so unsuitable captions or Farm Lift activity claims could mislead. | Owner supplied an explicit project ownership/authorized-control declaration. Publish the 64 unique JPGs in a captioned illustration library, grouped by visible subject; do not present them as Farm Lift operations or identify people/places. |
+| FL-013 | Low | Donate Suspense fallback says donations are unavailable while configured payment controls may render after resolution. | Replace fallback with a neutral loading message. |
+| FL-014 | High | No CMS, database, authentication, administration app, donor ledger, application workflow, or product checkout is implemented in the repository. | Document as an architectural limitation and roadmap item; do not imply these systems exist. |
+| FL-015 | High | PayPal has no webhook verification, donation ledger, automatic reconciliation, refund, dispute, or recovery workflow. | Keep the payment limitation visible and require a separate backend design and payment owner review before claiming full financial operations. |
+| FL-016 | High | `farmlift-site` email hardening depends on Vercel env configuration and a deployment before production behavior can be confirmed. | Phase commits and verification script are prepared; deployment and live delivery verification remain pending. |
+
+## Release blockers
+
+- Verify whether the pushed branch is built by the identified production Vercel project and confirm actual deployment settings without exposing values.
+- Run the form verification script against the intended recruitment deployment and confirm its real test email in Gmail Inbox.
+- Confirm event status, product claims, and country-level operating scope with the responsible Farm Lift owner before promoting them as current facts.
+- Keep payment and administrative workflows described as unavailable until the required services and controls exist.

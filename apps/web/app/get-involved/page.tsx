@@ -12,7 +12,7 @@ export default function GetInvolved() {
     <Heading level={1} className="mb-4">Get Involved</Heading>
     <p className="mb-8 max-w-2xl text-textmuted leading-relaxed">Connect with Farm Lift International through these public channels.</p>
     <div className="grid gap-6 md:grid-cols-3">
-      <Card><Heading level={2} className="mb-3">Products</Heading><p className="mb-4 text-sm text-textmuted">Explore Mateera watermelon seeds, with product sales helping fund small-farm support.</p><Link className="font-semibold text-forest underline underline-offset-4" href="/products">View product details</Link></Card>
+      <Card><Heading level={2} className="mb-3">Products</Heading><p className="mb-4 text-sm text-textmuted">Review the current Mateera product listing and contact Farm Lift to confirm availability and terms.</p><Link className="font-semibold text-forest underline underline-offset-4" href="/products">View product details</Link></Card>
       <Card><Heading level={2} className="mb-3">Follow Farm Lift</Heading><p className="text-sm text-textmuted"><a className="font-semibold text-forest underline underline-offset-4" href="https://www.instagram.com/farmliftinternational/">Instagram @farmliftinternational</a></p></Card>
       <Card><Heading level={2} className="mb-3">Training &amp; Partnerships</Heading><p className="mb-4 text-sm text-textmuted">Contact Farm Lift International about training and partnership inquiries.</p><Link className="font-semibold text-forest underline underline-offset-4" href="/contact">Contact us</Link></Card>
     </div>

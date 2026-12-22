@@ -8,7 +8,7 @@ import { IllustrationFigure } from "@/app/components/IllustrationFigure";
 
 export const metadata = pageMetadata(
   "Programmes — Farm Lift International",
-  "Farm Lift International works with small and family farms across the United States and East Africa. Our areas of focus include farmer support, training, and agricultural livelihoods."
+  "Explore Farm Lift International's stated focus areas for farmer support, agricultural learning, appropriate technology, sustainability, finance, and markets."
 );
 
 export default function Programmes() {
@@ -18,7 +18,7 @@ export default function Programmes() {
         <Container>
           <div className="text-center max-w-2xl mx-auto mb-12">
             <Heading level={1} className="mb-3 text-center mx-auto max-w-2xl">Areas of Focus</Heading>
-            <p className="text-textmuted">Farm Lift International works with small and family farms across the United States and East Africa. Our areas of focus:</p>
+            <p className="text-textmuted">These pages describe areas of focus and possible approaches. They do not confirm that a service is active in a particular location.</p>
           </div>
           <div className="space-y-12">
             {programmes.map((programme, index) => (
