@@ -42,6 +42,31 @@ The branch now gives each programme focus area a second explanatory sentence, wh
 | Training | Four topics cover soil and water, crop production, poultry and livestock, and farm planning. The text refers to local specialist guidance and does not imply an available course or schedule. |
 | Partnerships | Four categories describe possible inquiry areas. The page still says inquiries are not existing agreements and links to Contact. |
 
+### Before and after copy
+
+Programme summaries previously used one sentence each. Example before: “A focus on useful tools and technology that respond to real farm constraints.” The six current summaries are:
+
+- **Farmer Empowerment & Training:** “A focus on practical knowledge, farmer voice, and access to support for small and family farms. Learning priorities should reflect questions farmers raise, including the perspectives of women in agriculture.”
+- **Agricultural Education:** “A focus on accessible agricultural learning across crops, poultry, livestock, and farm management. Learning materials and demonstrations should use plain language and draw on reviewed guidance where available.”
+- **Agricultural Innovation:** “A focus on useful tools and technology that respond to real farm constraints. Cost, safety, repair, training, and local availability matter when considering whether an option fits a farm task.”
+- **Sustainable Agriculture & Climate Resilience:** “A focus on stewardship of soil, water, crops, livestock, and farm resources under changing conditions. Practices should be considered in light of local conditions and qualified guidance rather than treated as universal recommendations.”
+- **Agricultural Finance & Economic Empowerment:** “A focus on farm planning, financial knowledge, and stronger agricultural livelihoods. Topics include costs, income, seasonal decisions, and risk; Farm Lift is not presented as a lender or financial adviser.”
+- **Markets & Value Addition:** “A focus on market readiness, product quality, processing, and value-chain opportunities. Market information, storage, handling, and processing can be considered without promising a buyer or sale.”
+
+Training topics also moved from single sentences to two-sentence descriptions:
+
+- **Soil and water:** Before: “Soil observation, water use, and locally appropriate conservation choices.” After: “Soil observation, water use, and locally appropriate conservation choices. Learners can compare practices with local conditions and seek specialist advice where needed.”
+- **Crop production:** Before: “Planning, crop care, harvest handling, and questions to take to a local adviser.” After: “Planning, crop care, and harvest handling. Learning can help farmers identify practical questions to take to a local adviser.”
+- **Poultry and livestock:** Before: “Daily observation, safe handling, prevention, and when to seek veterinary help.” After: “Daily observation, safe handling, and prevention. Diagnosis and treatment decisions should be guided by a qualified local veterinarian.”
+- **Farm planning:** Before: “Basic records, costs, seasonal decisions, and identifying resources a farm may need.” After: “Basic records, costs, seasonal decisions, and identifying resources a farm may need. Simple records can support farm decisions but do not replace advice from a qualified financial professional.”
+
+Partnership interests moved from one sentence each to inquiry descriptions that also set limits:
+
+- **Farmer learning:** Before: “Ideas related to practical agricultural learning and farmer-led priorities.” After: “Ideas related to practical agricultural learning and farmer-led priorities. Discussions may include training topics, demonstrations, or learning materials, subject to separate planning and confirmed availability.”
+- **Resources and tools:** Before: “Exploring access to appropriate seeds, equipment, technology, and useful learning materials.” After: “Exploring access to appropriate seeds, equipment, technology, and useful learning materials. Any proposed offer or distribution would need review for local suitability, quality, logistics, and an agreed process.”
+- **Sustainable agriculture:** Before: “Knowledge sharing related to soil, water, climate resilience, and farm livelihoods.” After: “Knowledge sharing related to soil, water, climate resilience, and farm livelihoods. Collaboration ideas should be grounded in local conditions and do not imply an existing project.”
+- **Markets and value addition:** Before: “Exploring market information, processing, handling, and distribution questions.” After: “Exploring market information, processing, handling, and distribution questions. Inquiries may include US–East Africa collaboration but do not imply a buyer, shipment, or implementation agreement.”
+
 ## Other findings and limits
 
 - Contact page source includes a direct `mailto:farmliftinternational@gmail.com` link and Instagram. There is no general website contact form or phone number. A mailto link depends on the visitor having a mail app configured; it is not server-side email delivery.
@@ -69,4 +94,5 @@ The branch now gives each programme focus area a second explanatory sentence, wh
 - Live browser search interaction: PASS, five results for `training`.
 - Live Donate rendering: PASS for visible live-payment content and initialized PayPal methods; no fallback contradiction visible.
 - Live robots and sitemap: PASS HTTP 200; 27 live sitemap URLs.
+- Live route sweep: PASS; all 27 URLs listed in the production sitemap returned HTTP 200. The three guide routes, photo library, and `/apply` are not in the live sitemap and returned HTTP 404 on the current production deployment.
 - Live production deployment verification: the production project remains on `main` commit `aac2af99e74ef9ed8c304bd3881350ce8afd4b60`; current branch changes are not live.
