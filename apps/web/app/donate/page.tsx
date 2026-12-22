@@ -3,7 +3,6 @@ import { Container } from "@/app/components/Container";
 import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
 import { Card } from "@/app/components/Card";
-import { SandboxDonationForm } from "./SandboxDonationForm";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { PayPalDonateSdkButton } from "./PayPalDonateSdkButton";
@@ -33,15 +32,19 @@ async function DonateContent() {
           <><span className="mr-2 rounded bg-amber-100 px-2 py-1 font-semibold text-amber-900">LIVE PAYMENT</span>Live payment — Farm Lift International LLC. Contributions are not tax-deductible.</>
         )}
       </p>
+      <div className="mx-auto mb-8 max-w-3xl text-center">
+        <p className="text-lg leading-relaxed text-textdark">Farms feed communities, sustain livelihoods and strengthen food security.</p>
+        <p className="mt-3 leading-relaxed text-textmuted">Your support helps advance Farm Lift International’s work with small-scale and family farmers in the United States and East Africa through farmer education, practical resources and agricultural development.</p>
+      </div>
       <div className={`grid gap-6 ${enabledMode === "sandbox" ? "md:grid-cols-2" : "max-w-2xl mx-auto w-full"}`}>
         <Card>
-          <Heading level={2} className="mb-2">{enabledMode === "sandbox" ? "Sandbox checkout test" : "One-time donation"}</Heading>
-          <p className="text-textmuted text-sm">Choose a USD amount. PayPal displays methods eligible for your browser, location, and merchant account.</p>
+          <Heading level={2} className="mb-2">{enabledMode === "sandbox" ? "Sandbox checkout test" : "Make a one-time contribution"}</Heading>
+          <p className="text-textmuted text-sm">Choose a contribution amount in USD. PayPal displays payment methods available for your browser, location and account.</p>
           <PayPalV6Checkout mode={enabledMode} clientId={clientId} />
-          <details className="mt-6 border-t border-border pt-4">
-            <summary className="cursor-pointer font-semibold text-forest">Alternative PayPal redirect checkout</summary>
-            <SandboxDonationForm mode={enabledMode} />
-          </details>
+          {enabledMode === "live" && <div className="mt-6 border-t border-border pt-4 text-sm leading-relaxed text-textmuted">
+            <p>Payments are processed through PayPal. Available payment methods depend on PayPal and may vary by location, browser and account eligibility.</p>
+            <p className="mt-2">Farm Lift International LLC is a limited liability company. Contributions are not tax-deductible charitable donations.</p>
+          </div>}
         </Card>
         {enabledMode === "sandbox" && <Card>
           <Heading level={2} className="mb-2">PayPal Donate SDK</Heading>

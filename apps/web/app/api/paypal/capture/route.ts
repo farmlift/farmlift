@@ -20,10 +20,13 @@ export async function POST(request: Request) {
 
   try {
     const result = await captureOrder(body.orderId);
-    if (result.status !== "COMPLETED") {
-      return NextResponse.json({ error: "Payment was not completed" }, { status: 409 });
+    if (result.status === "PAYER_ACTION_REQUIRED") {
+      return NextResponse.json({ status: result.status, orderId: body.orderId }, { status: 422 });
     }
-    return NextResponse.json({ status: result.status });
+    if (result.status !== "COMPLETED") {
+      return NextResponse.json({ status: result.status, orderId: body.orderId }, { status: 409 });
+    }
+    return NextResponse.json({ status: result.status, captureId: result.captureId, orderId: body.orderId });
   } catch (error) {
     const status = error instanceof PayPalRequestError ? 502 : 502;
     return NextResponse.json({ error: `PayPal capture failed (HTTP ${status})` }, { status });

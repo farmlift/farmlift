@@ -3,7 +3,7 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 
 type Mode = "sandbox" | "live";
-type EligibleMethod = "paypal" | "paylater" | "credit" | "venmo" | "advanced_cards" | "applepay" | "googlepay";
+type EligibleMethod = "paypal" | "paylater" | "credit" | "venmo" | "card" | "advanced_cards" | "applepay" | "googlepay";
 type OrderPromise = Promise<{ orderId: string }>;
 
 interface EligibleMethods {
@@ -28,6 +28,10 @@ interface CardFieldsSession {
   submit(orderId: string): Promise<{ data: { orderId?: string; message?: string }; state: string }>;
 }
 
+interface GuestPaymentSession {
+  start(options: { presentationMode: "auto"; targetElement?: HTMLElement }, order: OrderPromise): Promise<unknown>;
+}
+
 interface GooglePaySession {
   formatConfigForPaymentRequest(config: unknown): Record<string, unknown>;
   confirmOrder(input: { orderId: string; paymentMethodData: unknown }): Promise<{ status: string }>;
@@ -45,6 +49,7 @@ interface PayPalSdk {
   createPayLaterOneTimePaymentSession(options: SessionOptions): PaymentSession;
   createPayPalCreditOneTimePaymentSession(options: SessionOptions): PaymentSession;
   createVenmoOneTimePaymentSession(options: SessionOptions): PaymentSession;
+  createPayPalGuestOneTimePaymentSession(options: SessionOptions & { onComplete(): void; onWarn?(): void }): Promise<GuestPaymentSession>;
   createCardFieldsOneTimePaymentSession(): CardFieldsSession;
   createGooglePayOneTimePaymentSession(): GooglePaySession;
   createApplePayOneTimePaymentSession(): Promise<ApplePaySession>;
@@ -119,13 +124,34 @@ async function createGooglePayOrder(amountMinor: number): Promise<{ orderId: str
   return { orderId: data.orderId };
 }
 
+async function createRedirectCheckout(amountMinor: number): Promise<void> {
+  const response = await fetch("/api/paypal/create", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ amountMinor, requestId: crypto.randomUUID() }),
+  });
+  const data = await response.json() as { approvalUrl?: string; error?: string };
+  if (!response.ok || !data.approvalUrl) throw new Error(data.error ?? "PayPal checkout could not be started.");
+  window.location.assign(data.approvalUrl);
+}
+
 async function captureOrder(orderId: string): Promise<void> {
   const response = await fetch("/api/paypal/capture", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ orderId }),
   });
+  const data = await response.json() as { status?: string };
+  if (response.status === 422 && data.status === "PAYER_ACTION_REQUIRED") {
+    throw new Error("Additional payment verification is required. Check your PayPal account or choose another available method.");
+  }
   if (!response.ok) throw new Error("Payment could not be confirmed. Please check your PayPal account before trying again.");
+}
+
+function checkoutError(error: unknown, fallback: string): string {
+  return error instanceof Error && error.message.startsWith("Additional payment verification")
+    ? error.message
+    : fallback;
 }
 
 function makeButton(tagName: string, label: string): HTMLElement {
@@ -143,6 +169,7 @@ export function PayPalV6Checkout({ mode, clientId }: { mode: Mode; clientId: str
   const [loading, setLoading] = useState(true);
   const [cardFieldsEligible, setCardFieldsEligible] = useState(false);
   const [sdkErrorCode, setSdkErrorCode] = useState("");
+  const [redirectBusy, setRedirectBusy] = useState(false);
   const paypalButton = useRef<HTMLDivElement>(null);
   const cardFields = useRef<HTMLDivElement>(null);
   const payLaterButton = useRef<HTMLDivElement>(null);
@@ -150,6 +177,7 @@ export function PayPalV6Checkout({ mode, clientId }: { mode: Mode; clientId: str
   const venmoButton = useRef<HTMLDivElement>(null);
   const applePayButton = useRef<HTMLDivElement>(null);
   const googlePayButton = useRef<HTMLDivElement>(null);
+  const guestCardButton = useRef<HTMLDivElement>(null);
   const cardSession = useRef<CardFieldsSession | null>(null);
 
   const amountMinor = otherAmount ? Math.round(Number(otherAmount) * 100) : amount;
@@ -157,7 +185,7 @@ export function PayPalV6Checkout({ mode, clientId }: { mode: Mode; clientId: str
 
   useEffect(() => {
     let cancelled = false;
-    const containers = [paypalButton, payLaterButton, creditButton, venmoButton, applePayButton, googlePayButton, cardFields];
+    const containers = [paypalButton, payLaterButton, creditButton, venmoButton, applePayButton, googlePayButton, guestCardButton, cardFields];
     for (const container of containers) container.current?.replaceChildren();
     cardSession.current = null;
     let initializationStage = "sdk-script";
@@ -178,7 +206,7 @@ export function PayPalV6Checkout({ mode, clientId }: { mode: Mode; clientId: str
       initializationStage = "sdk-instance";
       const sdk = await window.paypal?.createInstance({
         clientId,
-        components: ["paypal-payments", "venmo-payments", "card-fields", "googlepay-payments", "applepay-payments"],
+        components: ["paypal-payments", "paypal-guest-payments", "venmo-payments", "card-fields", "googlepay-payments", "applepay-payments"],
         pageType: "checkout",
       });
       if (!sdk) throw new Error("PayPal checkout could not be initialized.");
@@ -191,6 +219,7 @@ export function PayPalV6Checkout({ mode, clientId }: { mode: Mode; clientId: str
         paylater: eligible.isEligible("paylater"),
         credit: eligible.isEligible("credit"),
         venmo: eligible.isEligible("venmo"),
+        card: eligible.isEligible("card"),
         advanced_cards: eligible.isEligible("advanced_cards"),
         applepay: eligible.isEligible("applepay"),
         googlepay: eligible.isEligible("googlepay"),
@@ -201,8 +230,13 @@ export function PayPalV6Checkout({ mode, clientId }: { mode: Mode; clientId: str
 
       const callbacks: SessionOptions = {
         onApprove: async ({ orderId }) => {
-          await captureOrder(orderId);
-          setMessage("Payment confirmed. Thank you for supporting Farm Lift International.");
+          try {
+            await captureOrder(orderId);
+            setMessage("Payment confirmed. Thank you for supporting Farm Lift International.");
+          } catch (error) {
+            setMessage(checkoutError(error, "Payment could not be confirmed. Please check your PayPal account."));
+            throw error;
+          }
         },
         onCancel: () => setMessage("Checkout was cancelled. You can choose a payment method again."),
         onError: () => setMessage("PayPal checkout could not be completed. Try another available payment method."),
@@ -216,8 +250,8 @@ export function PayPalV6Checkout({ mode, clientId }: { mode: Mode; clientId: str
             setMessage("Choose an amount between $1 and $1,000 USD.");
             return;
           }
-          void session.start({ presentationMode: "auto" }, createOrder(amountMinor)).catch(() => {
-            setMessage("PayPal checkout could not be started. Please try again.");
+          void session.start({ presentationMode: "auto" }, createOrder(amountMinor)).catch((error) => {
+            setMessage(checkoutError(error, "PayPal checkout could not be started. Please try again."));
           });
         });
         container.appendChild(button);
@@ -239,7 +273,7 @@ export function PayPalV6Checkout({ mode, clientId }: { mode: Mode; clientId: str
           const button = makeButton("paylater-button", "Pay Later with PayPal");
           if (typeof details.productCode === "string") button.setAttribute("productcode", details.productCode);
           if (typeof details.countryCode === "string") button.setAttribute("countrycode", details.countryCode);
-          button.addEventListener("click", () => void session.start({ presentationMode: "auto" }, createOrder(amountMinor)).catch(() => setMessage("Pay Later checkout could not be started. Please try again.")));
+          button.addEventListener("click", () => void session.start({ presentationMode: "auto" }, createOrder(amountMinor)).catch((error) => setMessage(checkoutError(error, "Pay Later checkout could not be started. Please try again."))));
           payLaterButton.current?.appendChild(button);
         } catch {
           // Keep other eligible methods available if PayPal details are temporarily unavailable.
@@ -264,8 +298,8 @@ export function PayPalV6Checkout({ mode, clientId }: { mode: Mode; clientId: str
               setMessage("Choose an amount between $1 and $1,000 USD.");
               return;
             }
-            void session.start({ presentationMode: "auto" }, createOrder(amountMinor)).catch(() => {
-              setMessage("PayPal Credit checkout could not be started. Please try again.");
+            void session.start({ presentationMode: "auto" }, createOrder(amountMinor)).catch((error) => {
+              setMessage(checkoutError(error, "PayPal Credit checkout could not be started. Please try again."));
             });
           });
           creditButton.current.appendChild(button);
@@ -355,7 +389,7 @@ export function PayPalV6Checkout({ mode, clientId }: { mode: Mode; clientId: str
                     setMessage("Payment confirmed. Thank you for supporting Farm Lift International.");
                     return { transactionState: "SUCCESS" };
                   } catch {
-                    setMessage("Google Pay could not complete this payment. Please try another method.");
+                    setMessage(checkoutError(new Error("Google Pay could not complete this payment."), "Google Pay could not complete this payment. Please try another method."));
                     return { transactionState: "ERROR", error: { message: "Payment could not be completed." } };
                   }
                 },
@@ -383,6 +417,28 @@ export function PayPalV6Checkout({ mode, clientId }: { mode: Mode; clientId: str
         }
       }
 
+      if (isEligible.card && guestCardButton.current) {
+        const container = document.createElement("paypal-basic-card-container");
+        container.className = "block w-full";
+        const button = document.createElement("paypal-basic-card-button");
+        button.setAttribute("aria-label", "Pay by card through PayPal");
+        button.setAttribute("type", "pay");
+        const session = await sdk.createPayPalGuestOneTimePaymentSession({
+          onApprove: async ({ orderId }) => { await captureOrder(orderId); },
+          onComplete: () => setMessage("Payment confirmed. Thank you for supporting Farm Lift International."),
+          onCancel: () => setMessage("Card checkout was cancelled. You can choose another payment method."),
+          onError: () => setMessage("Card checkout could not be completed. Please try again."),
+          onWarn: () => setMessage("Please review your card details and try again."),
+        });
+        button.addEventListener("click", () => {
+          void session.start({ presentationMode: "auto", targetElement: button }, createOrder(amountMinor)).catch(() => {
+            setMessage("Card checkout could not be started. Please try another available method.");
+          });
+        });
+        container.appendChild(button);
+        guestCardButton.current.appendChild(container);
+      }
+
       if (isEligible.advanced_cards && cardFields.current) {
         const session = sdk.createCardFieldsOneTimePaymentSession();
         cardSession.current = session;
@@ -396,7 +452,13 @@ export function PayPalV6Checkout({ mode, clientId }: { mode: Mode; clientId: str
 
       if (!cancelled) {
         setLoading(false);
-        setMessage(available.length ? "Available payment methods are shown below." : "No PayPal payment method is eligible in this browser session. Use the alternative PayPal checkout below.");
+        setMessage(available.length > 1
+          ? "PayPal and other eligible methods are shown below."
+          : available.length === 1 && available[0] === "paypal"
+            ? "PayPal is currently the only eligible method for your account and location. Additional methods appear when PayPal makes them eligible."
+            : available.length === 0
+              ? "No payment method is currently eligible. You can try the secure PayPal fallback below."
+              : `${available.length} secure payment option is available below.`);
       }
     }
 
@@ -408,7 +470,7 @@ export function PayPalV6Checkout({ mode, clientId }: { mode: Mode; clientId: str
           ? candidate
           : error instanceof Error ? error.name : "unknown";
         setSdkErrorCode(`${initializationStage}:${errorCode}`);
-        setMessage("PayPal’s new checkout methods could not load. Use the alternative PayPal checkout below.");
+        setMessage("PayPal checkout could not load its available methods. You can try the secure PayPal fallback below.");
       }
     });
     return () => {
@@ -440,6 +502,19 @@ export function PayPalV6Checkout({ mode, clientId }: { mode: Mode; clientId: str
     }
   }
 
+  async function submitRedirect(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!amountValid || redirectBusy) return;
+    setRedirectBusy(true);
+    setMessage("Connecting to secure PayPal checkout…");
+    try {
+      await createRedirectCheckout(amountMinor);
+    } catch {
+      setMessage("PayPal checkout could not be started. Please try again shortly.");
+      setRedirectBusy(false);
+    }
+  }
+
   return <div className="mt-6 space-y-4">
     <fieldset disabled={loading}>
       <legend className="mb-2 text-sm font-semibold">Choose an amount (USD)</legend>
@@ -460,6 +535,7 @@ export function PayPalV6Checkout({ mode, clientId }: { mode: Mode; clientId: str
       <div ref={venmoButton} />
       <div ref={applePayButton} />
       <div ref={googlePayButton} />
+      <div ref={guestCardButton} />
       <section hidden={!cardFieldsEligible} aria-label="Pay by card">
         <div ref={cardFields} className="grid gap-3" />
         <form onSubmit={submitCard} className="mt-3">
@@ -467,6 +543,12 @@ export function PayPalV6Checkout({ mode, clientId }: { mode: Mode; clientId: str
         </form>
       </section>
     </div>
+    <form onSubmit={submitRedirect} className="border-t border-border pt-4">
+      <button type="submit" disabled={loading || redirectBusy || !amountValid} className="min-h-12 w-full rounded-md border border-forest px-4 font-semibold text-forest hover:bg-ivory disabled:opacity-50">
+        {redirectBusy ? "Connecting…" : "Continue with PayPal checkout"}
+      </button>
+      <p className="mt-2 text-xs text-textmuted">Use this secure PayPal redirect if the payment options above do not open.</p>
+    </form>
     <p role="status" aria-live="polite" data-sdk-error-code={sdkErrorCode || undefined} className="text-sm text-textmuted">{message}</p>
     {mode === "sandbox" && <p className="text-sm text-textmuted">Sandbox test mode — no real money moves.</p>}
   </div>;
