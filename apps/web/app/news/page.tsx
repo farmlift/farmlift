@@ -14,7 +14,7 @@ export const metadata = pageMetadata(
 const updates = [
   {
     title: "Tractor Giveaway: status update",
-    detail: "The previously listed December 21, 2026 date has passed. The event outcome and any future date are unconfirmed on this site.",
+    detail: "Farm Lift International is reviewing information associated with the previously announced giveaway. The event date and current status have not yet been officially confirmed. Further information will be shared through official channels when verified.",
     href: "/giveaway",
     link: "Read the event update",
   },

@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const country = countries.find((item) => item.slug === slug);
   if (!country) return { title: "Region Not Found" };
-  return pageMetadata(`${country.name} — Farm Lift International`, "Farm Lift International works in the United States and across East Africa.");
+  return pageMetadata(`${country.name} geographic reference — Farm Lift International`, `Geographic reference for ${country.name}. This page does not confirm a Farm Lift office, staff, project, or service there.`);
 }
 
 export default async function CountryDetail({ params }: { params: Promise<{ slug: string }> }) {
@@ -25,6 +25,10 @@ export default async function CountryDetail({ params }: { params: Promise<{ slug
   return <div className="flex flex-col flex-1"><Section bg="white" py="16"><Container>
     <div className="mb-6 flex items-center gap-2 text-sm text-textmuted"><Link href="/" className="hover:text-agri">Home</Link><span>/</span><Link href="/regions" className="hover:text-agri">Regions</Link><span>/</span><span className="text-forest">{country.name}</span></div>
     <Heading level={1} className="mb-4">{country.name}</Heading>
-    <p className="max-w-2xl text-textmuted">Farm Lift International works in the United States and across East Africa. This page identifies a geographic reference only.</p>
+    <section aria-labelledby="geographic-reference-heading" className="max-w-2xl">
+      <h2 id="geographic-reference-heading" className="mb-2 text-xl font-semibold text-forest">Geographic reference only</h2>
+      <p className="text-textmuted">{country.name} is listed as a geographic reference. This page does not confirm a Farm Lift office, staff, project, programme, or service in the country.</p>
+      <Link href="/regions" className="mt-5 inline-block font-semibold text-forest underline underline-offset-4">View all regional references</Link>
+    </section>
   </Container></Section></div>;
 }

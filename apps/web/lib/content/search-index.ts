@@ -81,7 +81,7 @@ export const searchDocuments: SearchDocument[] = [
   {
     href: "/giveaway",
     title: "Holiday Tractor Giveaway",
-    summary: "Published information about the tractor giveaway event.",
+    summary: "Farm Lift is reviewing information about the previously announced giveaway; the event date and current status are unconfirmed.",
     terms: "tractors small farms Blaine Minnesota giveaway",
   },
   {

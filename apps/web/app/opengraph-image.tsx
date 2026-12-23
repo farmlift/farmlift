@@ -11,7 +11,7 @@ export default function OpenGraphImage() {
             Farm Lift International
           </h1>
           <p tw="text-[32px] text-[#C5A45A] font-semibold">
-            Empowering Farmers. Transforming East Africa.
+            Farms feed us. We lift them.
           </p>
           <p tw="text-[20px] text-[#F7F5EC]/80 mt-8">
             Agriculture Support · Blaine, Minnesota

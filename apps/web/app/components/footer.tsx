@@ -32,7 +32,7 @@ export function Footer() {
         <LinkGroup title="Explore" links={exploreLinks} />
           <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-1">
             <LinkGroup title="Connect" links={connectLinks} />
-            <p className="max-w-sm text-sm leading-relaxed text-white/75">Farm Lift International works with small and family farms in the United States and across East Africa.</p>
+            <p className="max-w-sm text-sm leading-relaxed text-white/75">Farm Lift International focuses on small and family farms. East African countries listed on this website are geographic areas of interest.</p>
           </div>
       </div>
       <div className="border-t border-white/10">

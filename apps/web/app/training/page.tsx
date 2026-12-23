@@ -24,7 +24,7 @@ export default function Training() {
     <div className="mb-10 max-w-3xl">
       <p className="eyebrow mb-3 text-golddark">Learning and practice</p>
       <Heading level={1} className="mb-3">Training &amp; Learning</Heading>
-      <p className="text-sm leading-relaxed text-textmuted">Farm Lift International provides practical training on sustainable farming, crops, poultry, and livestock for small and family farms, including women in agriculture, in the United States and across East Africa. Ask Farm Lift to confirm current availability, location, and registration details.</p>
+      <p className="text-sm leading-relaxed text-textmuted">Farm Lift International&apos;s learning topics of focus include sustainable farming, crops, poultry, and livestock for small and family farms, including women in agriculture. Training availability, locations, and registration are not confirmed here; contact Farm Lift to ask about current options.</p>
     </div>
     <PhotoFigure id="0e8270247205aed723b94c18a05cbf9a" className="mb-8 max-w-4xl" />
     <div className="grid gap-5 sm:grid-cols-2">{topics.map((topic, index) => <Card key={topic.name}>

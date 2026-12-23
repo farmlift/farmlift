@@ -22,11 +22,11 @@ const siteUrl = "https://farmlift.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Farm Lift International — Empowering Farmers. Transforming East Africa.",
-  description: "Farm Lift International is an agriculture support organisation based in Blaine, Minnesota, working with small and family farms in the United States and across East Africa.",
+  title: "Farm Lift International — Farms feed us. We lift them.",
+  description: "Farm Lift International is an agriculture support organisation based in Blaine, Minnesota, with a stated focus on small and family farms in the United States and geographic areas of interest in East Africa.",
   openGraph: {
-    title: "Farm Lift International — Empowering Farmers. Transforming East Africa.",
-    description: "Farm Lift International is an agriculture support organisation based in Blaine, Minnesota, working with small and family farms in the United States and across East Africa.",
+    title: "Farm Lift International — Farms feed us. We lift them.",
+    description: "Farm Lift International is an agriculture support organisation based in Blaine, Minnesota, with a stated focus on small and family farms in the United States and geographic areas of interest in East Africa.",
     type: "website",
     url: siteUrl,
     siteName: "Farm Lift International",
@@ -35,14 +35,14 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Farm Lift International — Empowering Farmers. Transforming East Africa.",
+        alt: "Farm Lift International — Farms feed us. We lift them.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Farm Lift International — Empowering Farmers. Transforming East Africa.",
-    description: "Farm Lift International is an agriculture support organisation based in Blaine, Minnesota, working with small and family farms in the United States and across East Africa.",
+    title: "Farm Lift International — Farms feed us. We lift them.",
+    description: "Farm Lift International is an agriculture support organisation based in Blaine, Minnesota, with a stated focus on small and family farms in the United States and geographic areas of interest in East Africa.",
     images: ["/opengraph-image"],
   },
 };
@@ -53,8 +53,8 @@ export const organisationJsonLd = {
   "@type": "Organization",
   name: "Farm Lift International",
   legalForm: "Limited Liability Company",
-  description: "Agriculture support organisation based in Blaine, Minnesota, working with small and family farms in the United States and across East Africa.",
-  slogan: "Empowering Farmers. Transforming East Africa.",
+  description: "Agriculture support organisation based in Blaine, Minnesota, focused on small and family farms, with East Africa listed as a geographic area of interest.",
+  slogan: "Farms feed us. We lift them.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Blaine",

@@ -52,13 +52,13 @@ export default function About() {
             <ul className="list-disc pl-5 text-textmuted text-sm space-y-2">
               <li><strong>Legal form:</strong> Corporate LLC</li>
               <li><strong>Based in:</strong> Blaine, Minnesota, United States</li>
-              <li><strong>Geographic scope:</strong> United States and across East Africa</li>
+              <li><strong>Geographic references:</strong> United States base; East African countries listed as areas of interest</li>
               <li><strong>Farm support:</strong> Small and family farms, including women in agriculture</li>
             </ul>
           </Card>
 
           <Notice variant="info" title="Farms feed us. We lift them.">
-            Farm Lift International focuses on practical training, agricultural technology and resources, and access to seeds and equipment. Specific services and outcomes are described only where they are verified.
+            Farm Lift International&apos;s areas of focus include practical learning, agricultural technology and resources, and seed and equipment access. Current services and outcomes are described only where verified.
           </Notice>
         </Container>
       </Section>

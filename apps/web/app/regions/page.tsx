@@ -6,7 +6,7 @@ import { Heading } from "@/app/components/Heading";
 import { Card } from "@/app/components/Card";
 import { countries } from "@/lib/content/countries";
 
-export const metadata = pageMetadata("Where We Work — Farm Lift International", "Farm Lift International works in the United States and across East Africa.");
+export const metadata = pageMetadata("Regions and geographic references — Farm Lift International", "Farm Lift International is based in Minnesota and lists East African countries as geographic references, not confirmed project locations.");
 
 export default function Regions() {
   return <div className="flex flex-col flex-1"><Section bg="white" py="16"><Container>

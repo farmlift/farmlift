@@ -10,7 +10,7 @@ import { programmes } from "@/lib/content/programmes";
 
 export const metadata = pageMetadata(
   "Farm Lift International — Farms feed us. We lift them.",
-  "Farm Lift International is an agriculture support organisation based in Blaine, Minnesota, working with small and family farms in the United States and across East Africa."
+  "Farm Lift International is an agriculture support organisation based in Blaine, Minnesota, with a stated focus on small and family farms in the United States and geographic areas of interest in East Africa."
 );
 
 const programmeSummaries = [
@@ -30,10 +30,10 @@ export default function Home() {
           <div className="grid items-center gap-9 lg:grid-cols-[1fr_1fr] lg:gap-14">
             <div className="relative z-10 max-w-3xl py-4 lg:py-8">
               <Heading level={1} className="mb-6 max-w-3xl leading-[1.02]">
-                Empowering Farmers.<br />Transforming East Africa.
+                Farms feed us.<br />We lift them.
               </Heading>
               <p className="mb-8 max-w-2xl text-lg leading-relaxed text-textmuted">
-                Farm Lift International is an agriculture support organisation based in Blaine, Minnesota, working with small and family farms across the United States and East Africa through farmer training, seed and equipment access, and product sales that fund small-farm support.
+                Farm Lift International is an agriculture support organisation based in Blaine, Minnesota. Its areas of focus include small and family farms, practical agricultural learning, and resources. East African countries listed on this website are geographic areas of interest; current services and activities should be confirmed directly with Farm Lift.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Button variant="primary" href="/programmes" size="md">Explore our work</Button>
@@ -71,7 +71,7 @@ export default function Home() {
           <div className="text-center max-w-3xl mx-auto mb-12">
             <Heading level={2} className="mb-3 text-center mx-auto max-w-2xl">About Farm Lift</Heading>
             <p className="text-textmuted text-sm leading-relaxed">
-              Farm Lift International is a corporate LLC based in Blaine, Minnesota, working with small and family farms — including women in agriculture — across the United States and East Africa. Its focus includes food security, sustainable farming, and farm livelihoods.
+              Farm Lift International is a corporate LLC based in Blaine, Minnesota. Its stated focus includes small and family farms, including women in agriculture, food security, sustainable farming, and farm livelihoods. The United States is its base; East African countries are listed as geographic areas of interest, not confirmed project locations.
             </p>
           </div>
           <div className="grid items-stretch gap-6 lg:grid-cols-[1.1fr_.9fr]">
@@ -94,8 +94,8 @@ export default function Home() {
           </div>
           <div className="grid gap-8 lg:grid-cols-3">
             {[
-              { media: "3862d8e495cf2e3662d1fc5fe6ec5ec5", title: "Farmer support & training", detail: "Practical training on sustainable farming, crops, poultry, and livestock — for small and family farms, including women in agriculture." },
-              { media: "20e6a70ed897dbf8f7ab77934574ac94", title: "Seeds & equipment access", detail: "Helping farmers obtain the seeds and tools they need for productive, sustainable farms." },
+              { media: "3862d8e495cf2e3662d1fc5fe6ec5ec5", title: "Farmer support & training", detail: "A stated focus on practical learning about sustainable farming, crops, poultry, and livestock for small and family farms, including women in agriculture." },
+              { media: "20e6a70ed897dbf8f7ab77934574ac94", title: "Seeds & equipment access", detail: "A stated focus on access to appropriate seeds and tools for productive, sustainable farms." },
               { media: "25be4f94ac301b09ba5820c4fada12ef", title: "Product sales funding small-farm support", detail: "Sales of ready-to-eat Mateera watermelon seeds help fund Farm Lift’s small-farm work across the U.S. and East Africa." },
             ].map((story) => <article key={story.title} className="focus-story">
               <PhotoFigure id={story.media} className="focus-story__figure" />
@@ -135,7 +135,7 @@ export default function Home() {
             <Card>
               <Heading level={2} className="mb-3">Holiday Tractor Giveaway</Heading>
               <p className="text-textmuted text-sm leading-relaxed mb-5">
-                A previously listed December 21, 2026 date has passed. Farm Lift has not confirmed the event&apos;s outcome or a future date.
+                Farm Lift is reviewing information about the previously announced giveaway. The event date and current status have not been officially confirmed.
               </p>
               <Link href="/giveaway" className="font-semibold text-forest underline underline-offset-4">Giveaway details</Link>
             </Card>
