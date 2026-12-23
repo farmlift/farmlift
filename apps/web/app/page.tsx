@@ -124,7 +124,7 @@ export default function Home() {
 
       <Section bg="white" py="16">
         <Container>
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid gap-6 md:grid-cols-2">
             <Card>
               <Heading level={2} className="mb-3">Mateera Watermelon Seeds</Heading>
               <p className="text-textmuted text-sm leading-relaxed mb-5">
@@ -133,11 +133,11 @@ export default function Home() {
               <Link href="/products" className="font-semibold text-forest underline underline-offset-4">View product</Link>
             </Card>
             <Card>
-              <Heading level={2} className="mb-3">Holiday Tractor Giveaway</Heading>
+              <Heading level={2} className="mb-3">Agricultural Knowledge Centre</Heading>
               <p className="text-textmuted text-sm leading-relaxed mb-5">
-                Farm Lift is reviewing information about the previously announced giveaway. The event date and current status have not been officially confirmed.
+                Browse practical learning guides on cattle health, chicken health, and healthy soil.
               </p>
-              <Link href="/giveaway" className="font-semibold text-forest underline underline-offset-4">Giveaway details</Link>
+              <Link href="/resources" className="font-semibold text-forest underline underline-offset-4">Explore agricultural resources</Link>
             </Card>
           </div>
           <Card bg="warmcream" className="mt-6">

@@ -5,7 +5,7 @@ const exploreLinks = [
   ["About", "/about"], ["Programmes", "/programmes"], ["Regions", "/regions"], ["Impact", "/impact"],
 ] as const;
 const connectLinks = [
-  ["Get Involved", "/get-involved"], ["Partnerships", "/partnerships"], ["Training", "/training"], ["Resources", "/resources"], ["News", "/news"], ["Products", "/products"], ["Giveaway", "/giveaway"], ["Contact", "/contact"], ["Donate", "/donate"],
+  ["Get Involved", "/get-involved"], ["Partnerships", "/partnerships"], ["Training", "/training"], ["Resources", "/resources"], ["News", "/news"], ["Products", "/products"], ["Contact", "/contact"], ["Donate", "/donate"],
 ] as const;
 
 function LinkGroup({ title, links }: { title: string; links: ReadonlyArray<readonly [string, string]> }) {

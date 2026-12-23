@@ -79,12 +79,6 @@ export const searchDocuments: SearchDocument[] = [
     terms: "seeds product watermelon Mateera 8 oz 227 g Instagram",
   },
   {
-    href: "/giveaway",
-    title: "Holiday Tractor Giveaway",
-    summary: "Farm Lift is reviewing information about the previously announced giveaway; the event date and current status are unconfirmed.",
-    terms: "tractors small farms Blaine Minnesota giveaway",
-  },
-  {
     href: "/donate",
     title: "Support Farm Lift",
     summary: "View the available one-time USD contribution option.",
@@ -106,7 +100,7 @@ export const searchDocuments: SearchDocument[] = [
     href: "/news",
     title: "News and updates",
     summary: "Farm Lift announcements and information.",
-    terms: "news announcements updates product giveaway",
+    terms: "news announcements updates product",
   },
   {
     href: "/get-involved",

@@ -19,7 +19,7 @@ The Next.js app publishes the routes below. Dynamic routes are listed individual
 
 | Route | Content and primary visitor action | Status boundary |
 | --- | --- | --- |
-| `/` | “Farms feed us. We lift them.” Introduces Farm Lift’s agriculture-support focus, six areas of focus, Mateera product information, ways to connect, and support options. Links to programmes, resources, contact, products, giveaway, and donate. | Homepage does not report measured impact. Giveaway status wording is deliberately unconfirmed. |
+| `/` | “Farms feed us. We lift them.” Introduces Farm Lift’s agriculture-support focus, six areas of focus, Mateera product information, ways to connect, and support options. Links to programmes, resources, contact, products, News, and Donate. | Homepage does not report measured impact. |
 | `/about` | Organisation profile, LLC form, Blaine, Minnesota base, stated geographic scope, focus, and approach. | Does not claim verified deliveries, outcomes, or country-level operations. |
 | `/programmes` | Six stated areas of focus and their possible approaches. | Explicitly not a service directory or application. |
 | `/programmes/farmer-empowerment` | Farmer voice, practical learning, and support focus. | Availability must be confirmed directly. |
@@ -44,8 +44,7 @@ The Next.js app publishes the routes below. Dynamic routes are listed individual
 | `/resources/photo-library` | Supplied archive photographs grouped as fields and soil, poultry, and swine, with visible-subject descriptions. | Captions make no documentary claim. Rights and consent records remain unresolved. |
 | `/training` | Four learning topics and a practical learning approach. | Schedule, location, fees, registration, and current availability are not stated as confirmed. |
 | `/impact` | Evidence and accountability reporting approach. | No beneficiary, partnership, funding, project, or outcome totals are published as verified. |
-| `/news` | Current website information: giveaway status and Mateera product information. | No dated press releases are represented. Dates/outcomes remain unconfirmed where no source record exists. |
-| `/giveaway` | Current review notice for the previously announced tractor giveaway. | Event date and status are unconfirmed; no winners, participants, or distribution are claimed; no application is offered. |
+| `/news` | Current product information and public updates. | No dated press releases are represented. |
 | `/products` | Mateera watermelon seeds listing and inquiry channel. | Availability, current terms, and fulfilment should be confirmed with Farm Lift. No online order flow is claimed. |
 | `/partnerships` | Partnership categories and inquiry route. | No named partner, agreement, or application workflow is claimed. |
 | `/get-involved` | Product, Instagram, training, and partnership contact routes. | No volunteer signup or application workflow is claimed. |
@@ -72,7 +71,6 @@ The 15 primary public routes plus three guide routes are the discoverable conten
 | `/get-involved` | Get Involved — Farm Lift International | Explore Farm Lift International products, follow its public channel, or contact it about training and partnership inquiries. |
 | `/partnerships` | Partnerships — Farm Lift International | Learn about Farm Lift International's collaboration interests and how to make a partnership inquiry. |
 | `/products` | Mateera Watermelon Seeds — Farm Lift International | Information currently published about Farm Lift International's Mateera watermelon seed product and how to ask about availability. |
-| `/giveaway` | Tractor Giveaway Event Update — Farm Lift International | Farm Lift International is reviewing information about a previously announced tractor giveaway. The event date and current status have not been officially confirmed. |
 | `/contact` | Contact Farm Lift International | Contact Farm Lift International by email or use its published Instagram channel for general inquiries. |
 | `/donate` | Support Farm Lift — Farm Lift International | Make a one-time USD contribution to Farm Lift International through PayPal. |
 | `/search` | Search Farm Lift International | Search published Farm Lift International website pages and information. |
@@ -95,7 +93,6 @@ The 15 primary public routes plus three guide routes are the discoverable conten
 | `/get-involved` | Get Involved | Connect with Farm Lift International through these public channels. |
 | `/partnerships` | Partnerships | Farm Lift International is open to inquiries about collaboration aligned with its agricultural focus. The topics below describe areas of interest, not existing agreements or active projects. |
 | `/products` | Mateera Watermelon Seeds — Ready-to-Eat | An 8 oz (227 g) ready-to-eat product listing. |
-| `/giveaway` | Tractor Giveaway Update | Farm Lift International is reviewing information associated with the previously announced tractor giveaway. The event date and current status have not yet been officially confirmed. Further information will be published through Farm Lift's official communication channels when verified. |
 | `/contact` | Get in Touch | Get in touch with Farm Lift International. |
 | `/donate` | Support Farm Lift | Farm Lift International is a corporate LLC. Contributions are not tax-deductible. The payment status is displayed from the active environment configuration. |
 | `/search` | Search Farm Lift | Search published pages and information currently available on this website. |
@@ -103,13 +100,9 @@ The 15 primary public routes plus three guide routes are the discoverable conten
 | `/resources/healthy-soil` | Healthy soil: practical foundations | An illustrated guide to soil health, assessment, and practical conservation approaches. This educational material is provided for general learning. |
 | `/resources/chicken-health` | Chicken health and flock care | An illustrated guide to poultry health, common problems, prevention, and flock care. This educational material is provided for general learning; contact a qualified local veterinarian or animal-health authority about disease concerns. |
 
-## Giveaway wording
+## Removed event references
 
-The event year and outcome are not verified in the records reviewed. The homepage, News, and Giveaway page must not describe December 21, 2026 as a confirmed event date or say the event has passed. Current public wording:
-
-> Farm Lift International is reviewing information associated with the previously announced tractor giveaway. The event date and current status have not yet been officially confirmed. Further information will be published through Farm Lift's official communication channels when verified.
-
-The page also clarifies that it is not an open application and does not confirm participants, winners, or equipment distribution.
+The owner-directed FL-SUP-P0-051 packet records that the giveaway page and all website mentions should be removed. The event year and outcome remain unverified; no event, winner, postponement, or distribution claim is made. The `/giveaway` route, navigation links, homepage card, News entry, search-index entry, and sitemap listing have been removed.
 
 ## Media and guide register
 
@@ -117,8 +110,8 @@ The page also clarifies that it is not an open application and does not confirm 
 - Guide photo audit: all 8 non-logo cattle photos, 12 soil/crop photos, and 15 poultry photos have non-empty alt text and a visible caption within a figure. Cattle captions label the photos as illustrative and say they do not depict the disease being discussed; soil captions describe the visible subject as illustrative; poultry captions describe the visible bird or context.
 - `farm-lift-healthy-soil (1).html` is an exact duplicate of `farm-lift-healthy-soil.html`; only the canonical healthy-soil guide is published.
 - The supplied logo HTML is treated as an asset document, not an article. It is not added as a public route.
-- The supplied archive contains 65 JPEG entries and 64 unique images. The duplicate source file is recorded and maps to its canonical image; it is not published twice. File-level alt text, visible caption, topic, suggested placement, rights status, and claim limit are in [`farm_lift_image_caption_manifest.csv`](farm_lift_image_caption_manifest.csv). The [`image collection preview`](farm_lift_image_collection_preview.jpg) shows the collection.
-- Rights, creator attribution, consent, and publication permission for the supplied photographs are not established by the checked-out project. The site copy therefore describes visible subjects without representing the images as Farm Lift activity. Editorial rights review remains required.
+- The supplied archive contains 65 JPEG entries, including one exact duplicate. The canonical manifest contains 64 unique assets. Duplicate `d749812e12c30762bf6d808e0aa10b59_1.jpg` was removed; it duplicates canonical asset `apps/web/public/media/d749812e12c30762bf6d808e0aa10b59.jpg`. File-level alt text, visible caption, topic, suggested placement, and claim limits are in [`farm_lift_image_caption_manifest.csv`](farm_lift_image_caption_manifest.csv). The [`image collection preview`](farm_lift_image_collection_preview.jpg) shows the collection.
+- The owner-provided FL-SUP-P0-051 packet records that publication rights for the supplied photos are confirmed. Captions continue to describe visible subjects without claiming that a photo documents Farm Lift activity.
 
 ## Payment eligibility note
 
@@ -131,7 +124,7 @@ The attached PayPal probe names (`paypal_pay_later`, `basic_apple_pay`, and `bas
 3. Animal-health reviewer: review the supplied cattle and poultry guide content before treating it as current practical advice.
 4. Product owner: confirm current price/availability/fulfilment terms where published.
 5. Payment owner: verify production checkout and merchant capabilities through an authorised buyer-flow review.
-6. Event owner: provide verified giveaway year, event status, and any approved results before stronger wording is published.
+6. Event owner: the previously listed event was removed because its year and outcome remain unverified; publish no event outcome without a source record.
 
 ## Verification record
 
@@ -144,7 +137,7 @@ At the 22 December 2026 live-site check, `/donate` returned HTTP 200 and contain
 1. Keep page introductions and metadata aligned with the page's actual content and evidence limits in this record.
 2. Preserve all three supplied agricultural guides and their educational material at the existing resource routes.
 3. Keep the six areas described as areas of focus; retain country-reference and Impact-page qualifications.
-4. Use the supplied image manifest for visible-subject alt text and captions. Use crop/soil images for general agriculture and soil; poultry only on poultry learning; describe pigs as swine and do not substitute them for cattle. Keep giveaway imagery explicitly illustrative, never documentary evidence.
+4. Use the supplied image manifest for visible-subject alt text and captions. Use crop/soil images for general agriculture and soil; poultry only on poultry learning; describe pigs as swine and do not substitute them for cattle. Do not use field photographs as evidence of an event.
 5. Keep payment availability conditional on runtime configuration. Show one status per branch and retain the non-tax-deductible LLC disclosure.
 6. Do not invent claims to fill missing information. Verify headings, keyboard access, responsive presentation, internal links, metadata, and image alt/caption output after implementation.
 7. Do not publish until required factual and image-rights review is complete. A successful build does not establish factual approval or image rights.

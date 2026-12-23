@@ -32,7 +32,6 @@ const navGroups = [
       { href: "/get-involved", label: "Get involved" },
       { href: "/partnerships", label: "Partnerships" },
       { href: "/products", label: "Products" },
-      { href: "/giveaway", label: "Giveaway" },
       { href: "/contact", label: "Contact" },
     ],
   },
