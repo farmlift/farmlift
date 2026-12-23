@@ -12,7 +12,7 @@ Updated: 2026-12-23
 
 ## Local checks
 
-Latest checks after CRM and tasks/follow-ups additions: `pnpm run check` passed with zero accessibility violations/errors across 28 audited routes; `pnpm run build` passed; five webhook policy unit tests passed. These do not validate Supabase or Meta integration.
+Latest checks after CRM and partnership additions: `pnpm run check` passed with zero accessibility violations/errors across 29 audited routes; `pnpm run build` passed; five webhook policy unit tests passed. These do not validate Supabase or Meta integration.
 
 ## Unrelated workspace files
 

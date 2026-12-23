@@ -280,6 +280,45 @@ export async function completeCrmFollowup(formData: FormData) {
   redirect('/crm/followups?updated=1')
 }
 
+export async function createCrmPartnership(formData: FormData) {
+  const contactId = String(formData.get('contact_id') ?? '')
+  const organization = String(formData.get('organization') ?? '').trim()
+  const category = String(formData.get('category') ?? '')
+  const notes = String(formData.get('notes') ?? '').trim()
+  const validUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+  const categories = ['employer', 'institution', 'government', 'funder', 'supplier', 'other']
+  if (!validUuid.test(contactId) || organization.length < 1 || organization.length > 180 || !categories.includes(category) || notes.length > 4000) redirect('/crm/partnerships?error=invalid')
+  const supabase = await createCrmServerClient()
+  if (!supabase) redirect('/crm/partnerships?error=setup')
+  const { data: claims } = await supabase.auth.getClaims()
+  const userId = claims?.claims?.sub
+  if (!userId) redirect('/crm/login')
+  const { data: profile } = await supabase.from('crm_profiles').select('active, role').eq('user_id', userId).maybeSingle()
+  if (!profile?.active) redirect('/crm/login?error=invalid')
+  if (!['super_admin', 'administrator', 'crm_manager'].includes(profile.role)) redirect('/crm/partnerships?error=forbidden')
+  const { error } = await supabase.from('crm_partnerships').insert({ contact_id: contactId, organization, category, notes: notes || null, assigned_to: userId })
+  if (error) redirect('/crm/partnerships?error=save')
+  redirect('/crm/partnerships?created=1')
+}
+
+export async function updateCrmPartnershipStatus(formData: FormData) {
+  const partnershipId = String(formData.get('partnership_id') ?? '')
+  const status = String(formData.get('status') ?? '')
+  const statuses = ['inquiry', 'due_diligence', 'proposal', 'active', 'paused', 'completed', 'declined']
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(partnershipId) || !statuses.includes(status)) redirect('/crm/partnerships?error=invalid')
+  const supabase = await createCrmServerClient()
+  if (!supabase) redirect('/crm/partnerships?error=setup')
+  const { data: claims } = await supabase.auth.getClaims()
+  const userId = claims?.claims?.sub
+  if (!userId) redirect('/crm/login')
+  const { data: profile } = await supabase.from('crm_profiles').select('active, role').eq('user_id', userId).maybeSingle()
+  if (!profile?.active) redirect('/crm/login?error=invalid')
+  if (!['super_admin', 'administrator', 'crm_manager'].includes(profile.role)) redirect('/crm/partnerships?error=forbidden')
+  const { error } = await supabase.from('crm_partnerships').update({ status, updated_at: new Date().toISOString() }).eq('id', partnershipId)
+  if (error) redirect('/crm/partnerships?error=save')
+  redirect('/crm/partnerships?updated=1')
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
