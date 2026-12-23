@@ -23,6 +23,10 @@ const routes = [
   "/resources/chicken-health",
   "/resources/photo-library",
   "/get-involved",
+  "/crm",
+  "/crm/login",
+  "/crm/leads",
+  "/crm/applications",
   "/programmes/farmer-empowerment",
   "/regions/kenya",
 ];

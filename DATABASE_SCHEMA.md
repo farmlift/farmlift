@@ -1,6 +1,6 @@
 # Farm Lift PostgreSQL database — data dictionary and entity map
 
-> **Status: PROPOSED DESIGN — NOT IMPLEMENTED.**
+> **Status: MIXED.** The website/product schema below remains a proposal. A separate, additive CRM schema draft now exists at `apps/web/supabase/migrations/202612230001_crm_core.sql`; it has not been applied or tested against a live Supabase database.
 > This document describes an intended database design and data dictionary.
 > As inspected on 2026-12-12, no migrations, seed data, database instance,
 > or storage adapter described here exists in this repository. Treat every

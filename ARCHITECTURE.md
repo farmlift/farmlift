@@ -1,6 +1,6 @@
 # Farm Lift website architecture
 
-Architecture inspection date: 2026-12-15. This file replaces a stale description that incorrectly called the checkout sandbox-only and the repository undeployed. `KNOWN_ISSUES.md` contains operational limitations and deployment evidence; environment secrets are never documented here.
+Architecture inspection date: 2026-12-23. This file replaces a stale description that incorrectly called the checkout sandbox-only and the repository undeployed. `KNOWN_ISSUES.md` contains operational limitations and deployment evidence; environment secrets are never documented here.
 
 ## Runtime and routes
 
@@ -10,7 +10,7 @@ The app includes route-level metadata, `sitemap.ts`, `robots.ts`, and an Open Gr
 
 ## Data and backend
 
-There is no connected database, SQL migration or seed set, authentication, administrator dashboard, CMS, farmer application workflow, guide catalogue/store, newsletter service, media library, private file delivery, or application/donation ledger in this repository. `DATABASE_SCHEMA.md` is a proposal only. Static TypeScript route content is not a database-backed service.
+There was no connected database, SQL migration or seed set, authentication, administrator dashboard, CMS, farmer application workflow, guide catalogue/store, newsletter service, media library, private file delivery, or application/donation ledger in this repository. As of 2026-12-23, an additive CRM migration draft and Supabase SSR-backed invite-only CRM sign-in/dashboard have been added under `apps/web`; they are not connected to or applied against a live database. No lead/application/WhatsApp workflow is yet operational. `DATABASE_SCHEMA.md` remains a broader proposal; `apps/web/supabase/migrations/202612230001_crm_core.sql` is the new CRM-specific migration draft and must be reviewed against the verified owner-controlled project before application.
 
 API routes include `POST /api/paypal/create` and a legacy `POST /api/payments/create` endpoint documented as disabled. No CMS or application endpoints are present.
 
