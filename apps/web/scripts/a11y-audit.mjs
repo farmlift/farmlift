@@ -27,6 +27,8 @@ const routes = [
   "/crm/login",
   "/crm/leads",
   "/crm/applications",
+  "/crm/contacts",
+  "/crm/programs",
   "/programmes/farmer-empowerment",
   "/regions/kenya",
 ];

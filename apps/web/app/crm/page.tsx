@@ -70,7 +70,7 @@ async function CrmOverviewContent() {
         </div>
         <div className="mt-8 rounded-xl border border-border bg-cream/40 p-5 sm:p-6">
           <h2 className="text-lg font-semibold text-forest">Modules</h2>
-          <p className="mt-2 leading-relaxed text-textmuted">The overview uses Supabase staff authentication and row-level security. Staff lead entry is in <a className="font-semibold text-forest underline underline-offset-2" href="/crm/leads">Leads</a>; application review is in <a className="font-semibold text-forest underline underline-offset-2" href="/crm/applications">Applications</a>. Applicant intake, the shared WhatsApp inbox, automation and reports remain in implementation and are not represented as operational.</p>
+          <p className="mt-2 leading-relaxed text-textmuted">The overview uses Supabase staff authentication and row-level security. Available database-backed staff modules: <a className="font-semibold text-forest underline underline-offset-2" href="/crm/leads">Leads</a>, <a className="font-semibold text-forest underline underline-offset-2" href="/crm/contacts">Contacts</a>, <a className="font-semibold text-forest underline underline-offset-2" href="/crm/applications">Applications</a>, and <a className="font-semibold text-forest underline underline-offset-2" href="/crm/programs">Programs</a>. Applicant intake, the shared WhatsApp inbox, automation and reports are not represented as operational.</p>
         </div>
       </section>
     </Container>

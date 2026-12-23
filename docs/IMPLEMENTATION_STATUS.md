@@ -9,7 +9,9 @@ Updated: 2026-12-23
 - Added invite-only email/password sign-in and sign-out server actions. No public registration or hardcoded staff account exists.
 - Added `/crm` staff gate using verified Supabase claims plus an active `crm_profiles` row.
 - Added a dashboard that reads exact counts from CRM tables and displays no sample values when the database is unavailable.
-- Added a staff-only leads list and intake form. The form uses server validation and a database function that atomically creates the contact, lead and initial activity record.
+- Added a staff-only leads list and intake form. The form uses server validation, possible-duplicate review and a database function that atomically creates the contact, lead and initial activity record.
+- Added a staff-only contacts directory with bounded search, explicit consent state and source display.
+- Added program record listing and role-limited program creation; dates and lengths are validated on the server.
 - Added an application review view for actual database records, with role-limited status changes, missing-document tracking, internal notes and an atomic review/activity function.
 - Added an additive `crm_` PostgreSQL schema with profile, contact, program, lead, application, partnership, conversation, message/status, task/follow-up, activity, notification, preference, webhook-idempotency and settings tables, indexes, grants, constraints and RLS policies.
 - Public application setting defaults to disabled. No anon insert policy is created.
@@ -28,7 +30,7 @@ Updated: 2026-12-23
 | Requirement | Evidence required | State |
 |---|---|---|
 | CRM integrated in existing project | app routes and connected backend | Partial: routes and SSR adapter exist, backend absent |
-| Existing website remains functional | existing route/build/a11y checks | Build passed; 23-route axe audit reports zero violations/errors |
+| Existing website remains functional | existing route/build/a11y checks | Build passed; 25-route axe audit reports zero violations/errors |
 | Authentication and role permissions work | Supabase auth tests and RLS tests | Not verified; external config missing |
 | Leads persist in existing Supabase | authenticated create/read/update integration test | Code path implemented; integration test pending project config |
 | Applications can be managed | applicant + staff workflow integration test | Staff review code implemented; applicant intake and integration test pending |

@@ -30,12 +30,12 @@ Extend the existing `apps/web` Next.js site with a secure staff CRM using the ow
 | 1 | Repository/infrastructure audit | Completed for the visible repo and Vercel env names; Supabase/Meta project identifiers and access are not present |
 | 2 | CRM schema and access controls | Additive SQL draft created; not applied to any database |
 | 3 | Authentication and dashboard | Supabase SSR plumbing, invite-only sign-in, staff-gated overview, real count queries implemented; requires project env and migration |
-| 4 | Leads and applications | Staff lead intake/list and application review are implemented against the pending migration; public applicant intake and broader lead/application workflows remain |
+| 4 | Leads, contacts, programs and applications | Staff lead intake/list, contacts directory/search, program listing/creation and application review are implemented against the pending migration; public applicant intake and broader workflows remain |
 | 5 | WhatsApp webhook/inbox/send | Not implemented; Meta app, WABA/phone-number ID, token, webhook secret and approved templates are absent |
 | 6 | Admin notification funnel | Schema only; sender/recipient/consent and template approval are absent |
 | 7 | Follow-ups and automation | Schema only; scheduling worker/queue and retry semantics remain |
 | 8 | Reporting | Schema only; no real CRM data exists |
-| 9 | Security, integration tests, production deployment | Lint/build pass and local 23-route axe audit has zero findings; database-backed tests and production CRM verification remain unavailable |
+| 9 | Security, integration tests, production deployment | Lint/build pass and local 25-route axe audit has zero findings; database-backed tests and production CRM verification remain unavailable |
 
 ## Acceptance gates
 

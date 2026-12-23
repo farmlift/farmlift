@@ -7,7 +7,7 @@ Updated: 2026-12-23
 - The Supabase packages resolved and installed successfully (`@supabase/ssr` 0.12.7; `@supabase/supabase-js` 2.121.0).
 - `pnpm run lint` passed after implementing auth/dashboard files.
 - `pnpm run build` passed after fixing one TypeScript mismatch in the SSR proxy callback. Next's Cache Components also required request-time auth work to be nested under Suspense; the CRM routes now build as partial-prerendered routes.
-- `pnpm run check` passed: ESLint passed and axe reported 0 violations/errors across the 23-route set, including `/crm`, `/crm/login`, `/crm/leads`, and `/crm/applications` in the unconfigured local state.
+- `pnpm run check` passed: ESLint passed and axe reported 0 violations/errors across the 25-route set, including `/crm`, `/crm/login`, `/crm/leads`, `/crm/contacts`, `/crm/programs`, and `/crm/applications` in the unconfigured local state.
 
 ## Not tested
 

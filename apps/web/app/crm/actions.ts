@@ -118,3 +118,31 @@ export async function reviewCrmApplication(formData: FormData) {
   if (error) redirect('/crm/applications?error=review')
   redirect('/crm/applications?updated=1')
 }
+
+export async function createCrmProgram(formData: FormData) {
+  const name = String(formData.get('name') ?? '').trim()
+  const summary = String(formData.get('summary') ?? '').trim()
+  const country = String(formData.get('country') ?? '').trim()
+  const startsOn = String(formData.get('starts_on') ?? '').trim()
+  const endsOn = String(formData.get('ends_on') ?? '').trim()
+  const validDate = (value: string) => !value || /^\d{4}-\d{2}-\d{2}$/.test(value)
+  if (name.length < 1 || name.length > 180 || summary.length > 3000 || country.length > 100 || !validDate(startsOn) || !validDate(endsOn) || (startsOn && endsOn && endsOn < startsOn)) {
+    redirect('/crm/programs?error=invalid')
+  }
+
+  const supabase = await createCrmServerClient()
+  if (!supabase) redirect('/crm/programs?error=setup')
+  const { data: claims } = await supabase.auth.getClaims()
+  const userId = claims?.claims?.sub
+  if (!userId) redirect('/crm/login')
+  const { data: profile } = await supabase.from('crm_profiles').select('active, role').eq('user_id', userId).maybeSingle()
+  if (!profile?.active) redirect('/crm/login?error=invalid')
+  if (!['super_admin', 'administrator', 'crm_manager', 'program_manager'].includes(profile.role)) redirect('/crm/programs?error=forbidden')
+
+  const { error } = await supabase.from('crm_programs').insert({
+    name, summary: summary || null, country: country || null,
+    starts_on: startsOn || null, ends_on: endsOn || null, created_by: userId,
+  })
+  if (error) redirect('/crm/programs?error=save')
+  redirect('/crm/programs?created=1')
+}
