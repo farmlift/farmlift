@@ -31,5 +31,14 @@ These are requirements, not values or configuration currently present.
 
 ## Remaining implementation
 
-Webhook verification/processing, message APIs, inbox, status callbacks, retries/queue worker, template handling and end-to-end tests are not yet implemented. No live status should be shown until a supported Meta test sender and recipient verify each step.
+## Implemented webhook path
+
+- `GET /api/webhooks/whatsapp` validates Meta's `hub.mode`, `hub.verify_token`, and challenge.
+- `POST /api/webhooks/whatsapp` checks `X-Hub-Signature-256` against the exact raw request body with `META_APP_SECRET`, limits payload size, rejects other phone-number IDs, persists inbound messages and delivery updates through service-only SQL functions, records minimal webhook event metadata and returns 5xx on persistence failures so Meta can retry.
+- Message IDs are idempotent in `crm_messages`; status records use provider status/timestamp uniqueness. Raw payloads and customer content are not placed in webhook logs.
+- Media messages retain provider media ID and type only. Download, malware checks and private object storage are not yet implemented.
+- The webhook never sends messages. Outbound replies use a separate authenticated CRM action; both are unavailable until owner-controlled credentials and an approved Meta connection are configured.
+- `/crm/inbox` lists persisted open conversations, recent message history and provider delivery state. Authorized communications roles can send free-form text only when the latest inbound customer message is within 24 hours. The action verifies the existing conversation's phone-number ID equals the configured official sender ID and never sends from a personal account. Provider acceptance is shown as pending delivery until a callback arrives.
+
+Meta documents webhook verification via a GET challenge and recommends validating the SHA-256 request signature; it retries unacknowledged event notifications for a period. The endpoint follows that signature and retry model ([Meta Webhooks](https://developers.facebook.com/docs/graph-api/webhooks/getting-started/)). Outbound WhatsApp messages use the Cloud API `/{PHONE_NUMBER_ID}/messages` endpoint ([WhatsApp Business Platform](https://developers.facebook.com/documentation/business-messaging/whatsapp/overview)); this route is not yet implemented.
 

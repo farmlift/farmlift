@@ -1,7 +1,9 @@
 'use server'
 
+import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createCrmServerClient } from '@/lib/supabase/server'
+import { isWithinCustomerServiceWindow } from '@/lib/whatsapp/webhook-security'
 
 export async function signInToCrm(formData: FormData) {
   const email = String(formData.get('email') ?? '').trim().toLowerCase()
@@ -145,4 +147,62 @@ export async function createCrmProgram(formData: FormData) {
   })
   if (error) redirect('/crm/programs?error=save')
   redirect('/crm/programs?created=1')
+}
+
+export async function sendCrmWhatsAppReply(formData: FormData) {
+  const conversationId = String(formData.get('conversation_id') ?? '')
+  const text = String(formData.get('text') ?? '').trim()
+  const validUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+  if (!validUuid.test(conversationId) || text.length < 1 || text.length > 4096) redirect('/crm/inbox?error=invalid')
+  const supabase = await createCrmServerClient()
+  if (!supabase) redirect('/crm/inbox?error=setup')
+  const { data: claims } = await supabase.auth.getClaims()
+  const userId = claims?.claims?.sub
+  if (!userId) redirect('/crm/login')
+  const { data: profile } = await supabase.from('crm_profiles').select('active, role').eq('user_id', userId).maybeSingle()
+  if (!profile?.active || !['super_admin', 'administrator', 'crm_manager', 'communications_officer'].includes(profile.role)) redirect('/crm/inbox?error=forbidden')
+
+  const { data: conversation } = await supabase.from('crm_conversations').select('id, contact_id, channel, provider_phone_number_id').eq('id', conversationId).eq('status', 'open').maybeSingle()
+  if (!conversation || conversation.channel !== 'whatsapp') redirect('/crm/inbox?error=conversation')
+  const { data: contact } = await supabase.from('crm_contacts').select('whatsapp_number').eq('id', conversation.contact_id).maybeSingle()
+  const { data: lastInbound } = await supabase.from('crm_messages').select('created_at').eq('conversation_id', conversationId).eq('direction', 'inbound').order('created_at', { ascending: false }).limit(1).maybeSingle()
+  if (!contact?.whatsapp_number || !lastInbound || !isWithinCustomerServiceWindow(lastInbound.created_at)) {
+    redirect('/crm/inbox?conversation=' + encodeURIComponent(conversationId) + '&error=window')
+  }
+
+  const accessToken = process.env.WHATSAPP_ACCESS_TOKEN
+  const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID
+  const graphVersion = process.env.META_GRAPH_API_VERSION ?? 'v27.0'
+  if (!accessToken || !phoneNumberId || !/^v\d+\.\d+$/.test(graphVersion) || conversation.provider_phone_number_id !== phoneNumberId) {
+    redirect('/crm/inbox?conversation=' + encodeURIComponent(conversationId) + '&error=setup')
+  }
+
+  let providerResponse: Response
+  try {
+    providerResponse = await fetch(`https://graph.facebook.com/${graphVersion}/${phoneNumberId}/messages`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messaging_product: 'whatsapp', recipient_type: 'individual', to: contact.whatsapp_number, type: 'text', text: { preview_url: false, body: text } }),
+      signal: AbortSignal.timeout(15_000),
+      cache: 'no-store',
+    })
+  } catch {
+    redirect('/crm/inbox?conversation=' + encodeURIComponent(conversationId) + '&error=provider')
+  }
+  if (!providerResponse.ok) redirect('/crm/inbox?conversation=' + encodeURIComponent(conversationId) + '&error=provider')
+  const providerResult: unknown = await providerResponse.json().catch(() => null)
+  const providerMessageId = isRecord(providerResult) && Array.isArray(providerResult.messages) && isRecord(providerResult.messages[0]) && typeof providerResult.messages[0].id === 'string' ? providerResult.messages[0].id : null
+  if (!providerMessageId) redirect('/crm/inbox?conversation=' + encodeURIComponent(conversationId) + '&error=provider')
+  const { error } = await supabase.from('crm_messages').insert({
+    conversation_id: conversationId, provider_message_id: providerMessageId, direction: 'outbound',
+    message_type: 'text', text_body: text, sent_by: userId, delivery_status: 'submitted',
+  })
+  if (error) redirect('/crm/inbox?conversation=' + encodeURIComponent(conversationId) + '&error=accepted-unrecorded')
+  await supabase.from('crm_conversations').update({ last_message_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq('id', conversationId)
+  revalidatePath('/crm/inbox')
+  redirect('/crm/inbox?conversation=' + encodeURIComponent(conversationId) + '&sent=1')
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
 }

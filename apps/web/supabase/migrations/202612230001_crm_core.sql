@@ -142,6 +142,7 @@ create table if not exists public.crm_messages (
   id uuid primary key default gen_random_uuid(),
   conversation_id uuid not null references public.crm_conversations(id) on delete restrict,
   provider_message_id text unique,
+  provider_media_id text,
   direction text not null check (direction in ('inbound', 'outbound')),
   message_type text not null default 'text',
   text_body text,
@@ -432,16 +433,108 @@ begin
 end;
 $$;
 
+-- Server-only WhatsApp ingestion. Input IDs make webhook retries idempotent.
+create or replace function public.crm_ingest_whatsapp_message(
+  p_provider_message_id text,
+  p_from text,
+  p_timestamp timestamptz,
+  p_message_type text,
+  p_text_body text,
+  p_media_id text,
+  p_phone_number_id text
+)
+returns uuid
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $$
+declare
+  contact_id uuid;
+  conversation_id uuid;
+  message_id uuid;
+begin
+  if nullif(p_provider_message_id, '') is null or length(p_provider_message_id) > 180
+     or nullif(p_from, '') is null or length(p_from) > 40
+     or nullif(p_phone_number_id, '') is null or length(p_phone_number_id) > 80
+     or coalesce(length(p_text_body), 0) > 5000 or coalesce(length(p_media_id), 0) > 180 then
+    raise exception 'invalid WhatsApp webhook message' using errcode = '22023';
+  end if;
+  if exists (select 1 from public.crm_messages m where m.provider_message_id = p_provider_message_id) then
+    select m.id into message_id from public.crm_messages m where m.provider_message_id = p_provider_message_id;
+    return message_id;
+  end if;
+
+  perform pg_advisory_xact_lock(hashtextextended('crm-wa-' || p_from, 0));
+  select c.id into contact_id from public.crm_contacts c
+  where c.archived_at is null and c.whatsapp_number = p_from
+  order by c.created_at asc limit 1 for update;
+  if contact_id is null then
+    insert into public.crm_contacts (full_name, whatsapp_number, source)
+    values ('WhatsApp contact ' || right(p_from, 4), p_from, 'whatsapp')
+    returning id into contact_id;
+  end if;
+
+  select c.id into conversation_id from public.crm_conversations c
+  where c.contact_id = contact_id and c.channel = 'whatsapp' and c.status <> 'closed'
+  order by c.last_message_at desc nulls last limit 1 for update;
+  if conversation_id is null then
+    insert into public.crm_conversations (contact_id, channel, provider_phone_number_id, status)
+    values (contact_id, 'whatsapp', p_phone_number_id, 'open') returning id into conversation_id;
+  end if;
+
+  insert into public.crm_messages (conversation_id, provider_message_id, provider_media_id, direction, message_type, text_body, delivery_status, created_at)
+  values (conversation_id, p_provider_message_id, nullif(p_media_id, ''), 'inbound', coalesce(nullif(p_message_type, ''), 'unknown'), nullif(p_text_body, ''), 'received', coalesce(p_timestamp, now()))
+  on conflict (provider_message_id) do nothing returning id into message_id;
+  if message_id is null then
+    select m.id into message_id from public.crm_messages m where m.provider_message_id = p_provider_message_id;
+  end if;
+  update public.crm_conversations set last_message_at = greatest(coalesce(last_message_at, p_timestamp, now()), coalesce(p_timestamp, now())), updated_at = now()
+  where id = conversation_id;
+  return message_id;
+end;
+$$;
+
+create or replace function public.crm_apply_whatsapp_status(
+  p_provider_message_id text,
+  p_provider_status text,
+  p_provider_timestamp timestamptz,
+  p_error_code text
+)
+returns boolean
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $$
+declare
+  message_row_id uuid;
+  normalized_status text := case p_provider_status when 'accepted' then 'submitted' when 'sent' then 'sent' when 'delivered' then 'delivered' when 'read' then 'read' when 'failed' then 'failed' else null end;
+begin
+  if normalized_status is null or nullif(p_provider_message_id, '') is null then return false; end if;
+  select id into message_row_id from public.crm_messages where provider_message_id = p_provider_message_id;
+  if message_row_id is null then return false; end if;
+  insert into public.crm_message_statuses (message_id, provider_status, provider_timestamp, error_code)
+  values (message_row_id, normalized_status, p_provider_timestamp, p_error_code)
+  on conflict (message_id, provider_status, provider_timestamp) do nothing;
+  update public.crm_messages set delivery_status = normalized_status, provider_error_code = p_error_code, updated_at = now()
+  where id = message_row_id and (delivery_status not in ('read', 'delivered') or normalized_status in ('failed', 'delivered', 'read'));
+  return true;
+end;
+$$;
+
 revoke all on function public.crm_is_active_staff() from public, anon;
 revoke all on function public.crm_has_any_role(text[]) from public, anon;
 revoke all on function public.crm_create_lead(text, text, text, text, text, text, text, uuid, text, text) from public, anon;
 revoke all on function public.crm_find_possible_duplicates(text, text, text) from public, anon;
 revoke all on function public.crm_review_application(uuid, text, text, text[]) from public, anon;
+revoke all on function public.crm_ingest_whatsapp_message(text, text, timestamptz, text, text, text, text) from public, anon, authenticated;
+revoke all on function public.crm_apply_whatsapp_status(text, text, timestamptz, text) from public, anon, authenticated;
 grant execute on function public.crm_is_active_staff() to authenticated;
 grant execute on function public.crm_has_any_role(text[]) to authenticated;
 grant execute on function public.crm_create_lead(text, text, text, text, text, text, text, uuid, text, text) to authenticated;
 grant execute on function public.crm_find_possible_duplicates(text, text, text) to authenticated;
 grant execute on function public.crm_review_application(uuid, text, text, text[]) to authenticated;
+grant execute on function public.crm_ingest_whatsapp_message(text, text, timestamptz, text, text, text, text) to service_role;
+grant execute on function public.crm_apply_whatsapp_status(text, text, timestamptz, text) to service_role;
 
 -- Explicit table grants pair with RLS. Do not alter privileges on existing tables.
 revoke all on table public.crm_roles, public.crm_profiles, public.crm_contacts, public.crm_programs,
