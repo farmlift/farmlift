@@ -34,7 +34,7 @@ Extend the existing `apps/web` Next.js site with a secure staff CRM using the ow
 | 5 | WhatsApp webhook/inbox/send | Signed inbound verification/persistence/status and mobile inbox/text reply are coded but unconfigured; Meta identifiers/secrets and template approvals are absent; no live message has been sent |
 | 6 | Admin notification funnel | Schema only; sender/recipient/consent and template approval are absent |
 | 7 | Follow-ups and automation | Staff follow-up/task create and completion/status records implemented; no scheduler, worker, notification or automation is configured |
-| 8 | Reporting | Schema only; no real CRM data exists |
+| 8 | Reporting | Dashboard stage/volume counts read actual records; date-filtered reports, trends, staff analytics and exports remain unimplemented |
 | 9 | Security, integration tests, production deployment | Lint/build pass, five webhook policy unit tests pass and local 29-route axe audit has zero findings; database-backed tests and production CRM verification remain unavailable |
 
 ## Acceptance gates

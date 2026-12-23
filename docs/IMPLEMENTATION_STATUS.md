@@ -8,7 +8,7 @@ Updated: 2026-12-23
 - Added `proxy.ts` session refresh restricted to `/crm/*`.
 - Added invite-only email/password sign-in and sign-out server actions. No public registration or hardcoded staff account exists.
 - Added `/crm` staff gate using verified Supabase claims plus an active `crm_profiles` row.
-- Added a dashboard that reads exact counts from CRM tables and displays no sample values when the database is unavailable.
+- Added a dashboard that reads exact database counts for lead totals/stages, pending/approved applications, active partnerships, outstanding follow-ups, and WhatsApp directions; errors are shown without substitute values.
 - Added a staff-only leads list and intake form. The form uses server validation, possible-duplicate review and a database function that atomically creates the contact, lead and initial activity record.
 - Added a staff-only contacts directory with bounded search, explicit consent state and source display.
 - Added program record listing and role-limited program creation; dates and lengths are validated on the server.
