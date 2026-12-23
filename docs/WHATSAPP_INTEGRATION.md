@@ -29,8 +29,6 @@ These are requirements, not values or configuration currently present.
 6. Route administrator alerts through an officially supported channel and approved template where required. Keep the separate personal recipient and consent state in CRM settings/preferences, never as the official sender.
 7. Never include application documents, secrets, or excessive personal data in alerts.
 
-## Remaining implementation
-
 ## Implemented webhook path
 
 - `GET /api/webhooks/whatsapp` validates Meta's `hub.mode`, `hub.verify_token`, and challenge.
@@ -40,5 +38,5 @@ These are requirements, not values or configuration currently present.
 - The webhook never sends messages. Outbound replies use a separate authenticated CRM action; both are unavailable until owner-controlled credentials and an approved Meta connection are configured.
 - `/crm/inbox` lists persisted open conversations, recent message history and provider delivery state. Authorized communications roles can send free-form text only when the latest inbound customer message is within 24 hours. The action verifies the existing conversation's phone-number ID equals the configured official sender ID and never sends from a personal account. Provider acceptance is shown as pending delivery until a callback arrives.
 
-Meta documents webhook verification via a GET challenge and recommends validating the SHA-256 request signature; it retries unacknowledged event notifications for a period. The endpoint follows that signature and retry model ([Meta Webhooks](https://developers.facebook.com/docs/graph-api/webhooks/getting-started/)). Outbound WhatsApp messages use the Cloud API `/{PHONE_NUMBER_ID}/messages` endpoint ([WhatsApp Business Platform](https://developers.facebook.com/documentation/business-messaging/whatsapp/overview)); this route is not yet implemented.
+Meta documents webhook verification via a GET challenge and recommends validating the SHA-256 request signature; it retries unacknowledged event notifications for a period. The endpoint follows that signature and retry model ([Meta Webhooks](https://developers.facebook.com/docs/graph-api/webhooks/getting-started/)). Outbound WhatsApp messages use the Cloud API `/{PHONE_NUMBER_ID}/messages` endpoint ([WhatsApp Business Platform](https://developers.facebook.com/documentation/business-messaging/whatsapp/overview)); the local authenticated CRM action implements this provider call but has not been configured or integration-tested.
 

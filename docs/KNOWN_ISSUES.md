@@ -14,6 +14,13 @@ Updated: 2026-12-23
 
 Latest checks after CRM and partnership additions: `pnpm run check` passed with zero accessibility violations/errors across 29 audited routes; `pnpm run build` passed; five webhook policy unit tests passed. These do not validate Supabase or Meta integration.
 
+## Production website spot-check (2026-12-23)
+
+- Public home, news, products, about, and programmes pages returned HTTP 200; `/giveaway` returned 404; the Apple Pay domain-association path returned 404 as expected until the owner supplies the PayPal-generated file.
+- The donation page still contains the `LIVE PAYMENT` label and non-tax-deductible LLC disclosure. This text check does not verify a completed payment.
+- The deployed checkout source at `63a5e7b` only checks the standard eligibility names `card`, `applepay`, and `paylater`. It does not check the provider aliases reported in the P0-052 packet (`basic_cards`, `basic_apple_pay`, and `paypal_pay_later`). The production browser button set was not observable in this headless spot-check. The P0-052 packet specified read-only scope, so no checkout change was made in this verification pass.
+- Broad text searches for `tractor` on the homepage return legitimate agricultural photograph captions. They are not giveaway references. Tracked app source and sitemap contain no giveaway references.
+
 ## Unrelated workspace files
 
 Untracked `images/` and `artifacts/ui-rebuild/` content is preserved and excluded from CRM commits.

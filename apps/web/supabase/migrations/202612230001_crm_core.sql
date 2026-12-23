@@ -632,12 +632,17 @@ create policy crm_message_statuses_staff_insert on public.crm_message_statuses f
 with check (public.crm_has_any_role(array['super_admin', 'administrator', 'crm_manager', 'communications_officer']));
 
 create policy crm_followups_staff_select on public.crm_followups for select to authenticated using (public.crm_is_active_staff());
-create policy crm_followups_staff_write on public.crm_followups for all to authenticated
-using (public.crm_has_any_role(array['super_admin', 'administrator', 'crm_manager', 'program_manager', 'communications_officer', 'staff_member']))
-with check (public.crm_has_any_role(array['super_admin', 'administrator', 'crm_manager', 'program_manager', 'communications_officer', 'staff_member']));
+create policy crm_followups_assigned_insert on public.crm_followups for insert to authenticated
+with check (public.crm_is_active_staff() and (assigned_to = auth.uid() or public.crm_has_any_role(array['super_admin', 'administrator', 'crm_manager'])));
+create policy crm_followups_assigned_update on public.crm_followups for update to authenticated
+using (assigned_to = auth.uid() or public.crm_has_any_role(array['super_admin', 'administrator', 'crm_manager']))
+with check (assigned_to = auth.uid() or public.crm_has_any_role(array['super_admin', 'administrator', 'crm_manager']));
 create policy crm_tasks_staff_select on public.crm_tasks for select to authenticated using (public.crm_is_active_staff());
-create policy crm_tasks_staff_write on public.crm_tasks for all to authenticated
-using (public.crm_is_active_staff()) with check (public.crm_is_active_staff());
+create policy crm_tasks_owner_insert on public.crm_tasks for insert to authenticated
+with check (public.crm_is_active_staff() and created_by = auth.uid() and (assigned_to = auth.uid() or public.crm_has_any_role(array['super_admin', 'administrator', 'crm_manager'])));
+create policy crm_tasks_owner_update on public.crm_tasks for update to authenticated
+using (created_by = auth.uid() or assigned_to = auth.uid() or public.crm_has_any_role(array['super_admin', 'administrator', 'crm_manager']))
+with check (assigned_to = auth.uid() or public.crm_has_any_role(array['super_admin', 'administrator', 'crm_manager']));
 
 create policy crm_activities_staff_select on public.crm_activities for select to authenticated using (public.crm_is_active_staff());
 create policy crm_activities_staff_insert on public.crm_activities for insert to authenticated

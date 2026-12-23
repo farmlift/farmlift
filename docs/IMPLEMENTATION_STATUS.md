@@ -39,8 +39,8 @@ Updated: 2026-12-23
 | Leads persist in existing Supabase | authenticated create/read/update integration test | Code path implemented; integration test pending project config |
 | Applications can be managed | applicant + staff workflow integration test | Staff review code implemented; applicant intake and integration test pending |
 | Official WhatsApp identity remains protected | Meta account evidence and no migration activity | No Meta API was called; no config found |
-| Incoming webhook works | signature, idempotency, persistence and retry tests | Not implemented/configured |
-| CRM replies send from official number | authorized sandbox/live delivery receipt | Not implemented/configured |
+| Incoming webhook works | signature, idempotency, persistence and retry tests | Implemented locally; not configured or integration-tested |
+| CRM replies send from official number | authorized sandbox/live delivery receipt | Implemented locally; not configured or integration-tested |
 | Personal notifications work after opt-in | approved sender/template and delivery evidence | Not implemented/configured |
 | Message/notification status recorded | provider callback and DB integration tests | Schema only |
 | Dashboard works on mobile | browser viewport/accessibility checks | UI exists; full QA pending |

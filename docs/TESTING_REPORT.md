@@ -9,6 +9,7 @@ Updated: 2026-12-23
 - `pnpm run build` passed after fixing one TypeScript mismatch in the SSR proxy callback. Next's Cache Components also required request-time auth work to be nested under Suspense; the CRM routes now build as partial-prerendered routes.
 - `pnpm run check` passed: ESLint passed and axe reported 0 violations/errors across the 29-route set, including `/crm`, `/crm/login`, `/crm/leads`, `/crm/contacts`, `/crm/programs`, `/crm/partnerships`, `/crm/inbox`, `/crm/tasks`, `/crm/followups`, and `/crm/applications` in the unconfigured local state.
 - `pnpm run test` passed five unit tests for valid/invalid Meta webhook signatures, constant-time verification-token comparison, and 24-hour customer-service window boundaries.
+- Repeated after the task-worktree RLS policy edits: the same five unit tests, ESLint, the 29-route axe audit (0 violations/errors), and `next build` all passed.
 
 ## Not tested
 
