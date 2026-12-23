@@ -30,6 +30,8 @@ const routes = [
   "/crm/contacts",
   "/crm/programs",
   "/crm/inbox",
+  "/crm/tasks",
+  "/crm/followups",
   "/programmes/farmer-empowerment",
   "/regions/kenya",
 ];

@@ -203,6 +203,83 @@ export async function sendCrmWhatsAppReply(formData: FormData) {
   redirect('/crm/inbox?conversation=' + encodeURIComponent(conversationId) + '&sent=1')
 }
 
+export async function createCrmTask(formData: FormData) {
+  const title = String(formData.get('title') ?? '').trim()
+  const description = String(formData.get('description') ?? '').trim()
+  const dueDate = String(formData.get('due_date') ?? '').trim()
+  const leadId = String(formData.get('lead_id') ?? '').trim()
+  const applicationId = String(formData.get('application_id') ?? '').trim()
+  const validUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+  if (title.length < 1 || title.length > 240 || description.length > 3000 || (dueDate && !/^\d{4}-\d{2}-\d{2}$/.test(dueDate)) || (leadId && !validUuid.test(leadId)) || (applicationId && !validUuid.test(applicationId))) redirect('/crm/tasks?error=invalid')
+  const supabase = await createCrmServerClient()
+  if (!supabase) redirect('/crm/tasks?error=setup')
+  const { data: claims } = await supabase.auth.getClaims()
+  const userId = claims?.claims?.sub
+  if (!userId) redirect('/crm/login')
+  const { data: profile } = await supabase.from('crm_profiles').select('active').eq('user_id', userId).maybeSingle()
+  if (!profile?.active) redirect('/crm/login?error=invalid')
+  const { error } = await supabase.from('crm_tasks').insert({
+    title, description: description || null, created_by: userId, assigned_to: userId,
+    due_at: dueDate ? `${dueDate}T12:00:00.000Z` : null,
+    lead_id: leadId || null, application_id: applicationId || null,
+  })
+  if (error) redirect('/crm/tasks?error=save')
+  redirect('/crm/tasks?created=1')
+}
+
+export async function updateCrmTaskStatus(formData: FormData) {
+  const taskId = String(formData.get('task_id') ?? '')
+  const status = String(formData.get('status') ?? '')
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(taskId) || !['open', 'in_progress', 'completed', 'cancelled'].includes(status)) redirect('/crm/tasks?error=invalid')
+  const supabase = await createCrmServerClient()
+  if (!supabase) redirect('/crm/tasks?error=setup')
+  const { data: claims } = await supabase.auth.getClaims()
+  const userId = claims?.claims?.sub
+  if (!userId) redirect('/crm/login')
+  const { data: profile } = await supabase.from('crm_profiles').select('active').eq('user_id', userId).maybeSingle()
+  if (!profile?.active) redirect('/crm/login?error=invalid')
+  const { error } = await supabase.from('crm_tasks').update({ status, updated_at: new Date().toISOString() }).eq('id', taskId)
+  if (error) redirect('/crm/tasks?error=save')
+  redirect('/crm/tasks?updated=1')
+}
+
+export async function createCrmFollowup(formData: FormData) {
+  const contactId = String(formData.get('contact_id') ?? '')
+  const leadId = String(formData.get('lead_id') ?? '').trim()
+  const summary = String(formData.get('summary') ?? '').trim()
+  const dueDate = String(formData.get('due_date') ?? '').trim()
+  const validUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+  if (!validUuid.test(contactId) || (leadId && !validUuid.test(leadId)) || summary.length < 1 || summary.length > 500 || !/^\d{4}-\d{2}-\d{2}$/.test(dueDate)) redirect('/crm/followups?error=invalid')
+  const supabase = await createCrmServerClient()
+  if (!supabase) redirect('/crm/followups?error=setup')
+  const { data: claims } = await supabase.auth.getClaims()
+  const userId = claims?.claims?.sub
+  if (!userId) redirect('/crm/login')
+  const { data: profile } = await supabase.from('crm_profiles').select('active').eq('user_id', userId).maybeSingle()
+  if (!profile?.active) redirect('/crm/login?error=invalid')
+  const { error } = await supabase.from('crm_followups').insert({
+    contact_id: contactId, lead_id: leadId || null, assigned_to: userId,
+    summary, due_at: `${dueDate}T12:00:00.000Z`,
+  })
+  if (error) redirect('/crm/followups?error=save')
+  redirect('/crm/followups?created=1')
+}
+
+export async function completeCrmFollowup(formData: FormData) {
+  const followupId = String(formData.get('followup_id') ?? '')
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(followupId)) redirect('/crm/followups?error=invalid')
+  const supabase = await createCrmServerClient()
+  if (!supabase) redirect('/crm/followups?error=setup')
+  const { data: claims } = await supabase.auth.getClaims()
+  const userId = claims?.claims?.sub
+  if (!userId) redirect('/crm/login')
+  const { data: profile } = await supabase.from('crm_profiles').select('active').eq('user_id', userId).maybeSingle()
+  if (!profile?.active) redirect('/crm/login?error=invalid')
+  const { error } = await supabase.from('crm_followups').update({ status: 'completed', completed_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq('id', followupId)
+  if (error) redirect('/crm/followups?error=save')
+  redirect('/crm/followups?updated=1')
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }

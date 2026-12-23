@@ -30,12 +30,12 @@ Extend the existing `apps/web` Next.js site with a secure staff CRM using the ow
 | 1 | Repository/infrastructure audit | Completed for the visible repo and Vercel env names; Supabase/Meta project identifiers and access are not present |
 | 2 | CRM schema and access controls | Additive SQL draft created; not applied to any database |
 | 3 | Authentication and dashboard | Supabase SSR plumbing, invite-only sign-in, staff-gated overview, real count queries implemented; requires project env and migration |
-| 4 | Leads, contacts, programs and applications | Staff lead intake/list, contacts directory/search, program listing/creation and application review are implemented against the pending migration; public applicant intake and broader workflows remain |
+| 4 | Leads, contacts, programs, applications, tasks and follow-ups | Staff lead intake/list, contacts directory/search, program listing/creation, application review, task and follow-up records are implemented against the pending migration; public applicant intake and broader workflows remain |
 | 5 | WhatsApp webhook/inbox/send | Signed inbound verification/persistence/status and mobile inbox/text reply are coded but unconfigured; Meta identifiers/secrets and template approvals are absent; no live message has been sent |
 | 6 | Admin notification funnel | Schema only; sender/recipient/consent and template approval are absent |
-| 7 | Follow-ups and automation | Schema only; scheduling worker/queue and retry semantics remain |
+| 7 | Follow-ups and automation | Staff follow-up/task create and completion/status records implemented; no scheduler, worker, notification or automation is configured |
 | 8 | Reporting | Schema only; no real CRM data exists |
-| 9 | Security, integration tests, production deployment | Lint/build pass, webhook signature unit tests pass and local 26-route axe audit has zero findings; database-backed tests and production CRM verification remain unavailable |
+| 9 | Security, integration tests, production deployment | Lint/build pass, five webhook policy unit tests pass and local 28-route axe audit has zero findings; database-backed tests and production CRM verification remain unavailable |
 
 ## Acceptance gates
 
