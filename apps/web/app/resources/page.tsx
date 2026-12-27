@@ -10,12 +10,13 @@ import { PhotoFigure } from "@/app/components/PhotoFigure";
 export const metadata = pageMetadata(
   "Agricultural Resources — Farm Lift International",
   "A curated set of soil, poultry, and livestock learning resources from agricultural and veterinary authorities."
-);
+, "/resources");
 
 const guides = [
   { topic: "Cattle health", title: "Cattle diseases: signs and prevention", publisher: "Farm Lift International · illustrated guide", description: "Learn to recognize warning signs, understand how serious diseases spread, and reduce risk through prevention and prompt veterinary support.", href: "/resources/cattle-diseases" },
   { topic: "Soil health", title: "Healthy soil: practical foundations", publisher: "Farm Lift International · illustrated guide", description: "Explore soil function, observation, assessment, and practical steps that support healthy productive soils.", href: "/resources/healthy-soil" },
   { topic: "Poultry health", title: "Chicken health and flock care", publisher: "Farm Lift International · illustrated guide", description: "A substantial visual guide to poultry health, common flock challenges, prevention, and everyday care.", href: "/resources/chicken-health" },
+  { topic: "Pig keeping", title: "Raising healthy pigs", publisher: "Farm Lift International illustrated guide", description: "Practical guidance on pig housing, feeding, farrowing, piglet care, disease warnings and prevention.", href: "/resources/pig-keeping" },
 ];
 
 const photoLibrary = {
@@ -80,7 +81,7 @@ export default function Resources() {
     </div>
     <PhotoFigure id="19477f38429ba398844ef33f613ff38d" className="mb-8 max-w-4xl" />
     <h2 className="mb-5 text-2xl font-semibold text-forest">Farm Lift learning guides</h2>
-    <div className="mb-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+    <div className="mb-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
       {guides.map((guide) => <Card key={guide.href}>
         <p className="eyebrow mb-3 text-golddark">{guide.topic}</p>
         <Heading level={3} className="mb-2 text-xl">{guide.title}</Heading>

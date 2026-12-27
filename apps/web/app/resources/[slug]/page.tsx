@@ -9,17 +9,22 @@ const guides = {
   "cattle-diseases": {
     title: "Cattle diseases: signs and prevention",
     description: "An illustrated guide to serious cattle diseases, warning signs, transmission, and prevention.",
-    source: "/guides/cattle-diseases.html",
+    source: "/farmlift-website/guide-cattle.html",
   },
   "healthy-soil": {
     title: "Healthy soil: practical foundations",
     description: "An illustrated guide to soil health, assessment, and practical conservation approaches.",
-    source: "/guides/healthy-soil.html",
+    source: "/farmlift-website/guide-soil.html",
   },
   "chicken-health": {
     title: "Chicken health and flock care",
     description: "An illustrated guide to poultry health, common problems, prevention, and flock care.",
-    source: "/guides/chicken-health.html",
+    source: "/farmlift-website/guide-chickens.html",
+  },
+  "pig-keeping": {
+    title: "Raising healthy pigs",
+    description: "A practical guide to pig housing, feeding, farrowing, piglet care, disease warnings and prevention.",
+    source: "/farmlift-website/guide-pigs.html",
   },
 } as const;
 
@@ -30,7 +35,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const guide = guides[slug as keyof typeof guides];
-  return guide ? pageMetadata(`${guide.title} — Farm Lift`, guide.description) : {};
+  return guide ? pageMetadata(`${guide.title} — Farm Lift`, guide.description, `/resources/${slug}`) : {};
 }
 
 export default async function ResourceGuide({ params }: { params: Promise<{ slug: string }> }) {

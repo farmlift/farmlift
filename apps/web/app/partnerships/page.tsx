@@ -9,7 +9,7 @@ import { Notice } from "@/app/components/Notice";
 export const metadata = pageMetadata(
   "Partnerships — Farm Lift International",
   "Learn about Farm Lift International's collaboration interests and how to make a partnership inquiry."
-);
+, "/partnerships");
 
 const interests = [
   ["Farmer learning", "Ideas related to practical agricultural learning and farmer-led priorities. Discussions may include training topics, demonstrations, or learning materials, subject to separate planning and confirmed availability."],

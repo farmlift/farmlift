@@ -30,8 +30,10 @@ const navGroups = [
     description: "Find ways to contact or support Farm Lift.",
     links: [
       { href: "/get-involved", label: "Get involved" },
+      { href: "/careers", label: "Careers" },
       { href: "/partnerships", label: "Partnerships" },
       { href: "/products", label: "Products" },
+      { href: "/support", label: "Support Farm Lift" },
       { href: "/contact", label: "Contact" },
     ],
   },
@@ -54,15 +56,15 @@ export function Header() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/80 bg-white/95 backdrop-blur-md" onKeyDown={(event) => {
+    <header className="sticky top-0 z-50 border-b border-border bg-background" onKeyDown={(event) => {
       if (event.key === "Escape" && mobileOpen) {
         setMobileOpen(false);
         menuButtonRef.current?.focus();
       }
     }}>
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:gap-5 sm:px-8 lg:px-12">
+      <div className="mx-auto flex max-w-[1120px] items-center justify-between gap-2 px-5 py-3 sm:gap-5">
         <Link href="/" className="group flex shrink-0 items-center gap-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 sm:gap-3">
-          <Image src="/farm-lift-logo-lockup.jpg" alt="Farm Lift International" width={4800} height={1800} priority className="h-11 w-auto max-w-[min(12rem,55vw)] object-contain sm:h-12 sm:max-w-[16rem]" />
+          <Image src="/farmlift-website/assets/logo.png" alt="Farm Lift International" width={1233} height={361} priority className="h-11 w-auto max-w-[min(12rem,55vw)] object-contain sm:h-12 sm:max-w-[16rem]" />
         </Link>
 
         <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
@@ -81,7 +83,7 @@ export function Header() {
               </section>)}
             </div>
           </details>
-          <Link href="/donate" aria-current={pathname === "/donate" ? "page" : undefined} className="ml-2 inline-flex min-h-11 items-center justify-center rounded-md bg-forest px-5 text-sm font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-[#10552a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2">Donate</Link>
+          <Link href="/support" aria-current={pathname === "/support" || pathname.startsWith("/donate") ? "page" : undefined} className="ml-2 inline-flex min-h-11 items-center justify-center rounded-md bg-forest px-5 text-sm font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-deep-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2">Support</Link>
         </nav>
 
         <button
@@ -96,7 +98,7 @@ export function Header() {
       </div>
 
       <nav id="mobile-menu" aria-label="Mobile navigation" hidden={!mobileOpen} className="border-t border-border bg-white lg:hidden">
-        <div className="mx-auto grid max-w-7xl gap-5 px-6 py-5 sm:grid-cols-2 sm:px-8">
+        <div className="mx-auto grid max-w-[1120px] gap-5 px-5 py-5 sm:grid-cols-2">
           <section aria-labelledby="mobile-search">
             <h2 id="mobile-search" className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-golddark">Search</h2>
             <ul><li><NavLink href="/search" label="Search the website" onClick={() => setMobileOpen(false)} /></li></ul>
@@ -107,7 +109,7 @@ export function Header() {
               {group.links.map((item) => <li key={item.href}><NavLink {...item} onClick={() => setMobileOpen(false)} /></li>)}
             </ul>
           </section>)}
-          <div className="sm:col-span-2"><Link href="/donate" aria-current={pathname === "/donate" ? "page" : undefined} onClick={() => setMobileOpen(false)} className="inline-flex min-h-11 items-center justify-center rounded-md bg-forest px-5 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2">Donate</Link></div>
+          <div className="sm:col-span-2"><Link href="/support" aria-current={pathname === "/support" || pathname.startsWith("/donate") ? "page" : undefined} onClick={() => setMobileOpen(false)} className="inline-flex min-h-11 items-center justify-center rounded-md bg-forest px-5 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2">Support Farm Lift</Link></div>
         </div>
       </nav>
     </header>

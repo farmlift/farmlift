@@ -7,7 +7,7 @@ import { Button } from "@/app/components/Button";
 export const metadata = pageMetadata(
   "Donation cancelled — Farm Lift International",
   "The sandbox donation test was cancelled. No payment was taken."
-);
+, "/donate/cancel");
 
 export default function DonateCancel() {
   return (

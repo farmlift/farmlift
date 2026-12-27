@@ -8,7 +8,7 @@ import { Notice } from "@/app/components/Notice";
 export const metadata = pageMetadata(
   "Impact Reporting — Farm Lift International",
   "How Farm Lift International can document activities, review evidence, protect privacy, and publish verified impact information."
-);
+, "/impact");
 
 const steps = [
   { title: "1. Define the question", detail: "State what activity or change is being assessed, who it concerns, the location, and the reporting period." },

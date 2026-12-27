@@ -59,7 +59,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const programme = programmes.find((item) => item.slug === slug);
   if (!programme) return { title: "Programme Not Found" };
-  return pageMetadata(`${programme.title} — Farm Lift International`, programme.shortDescription);
+  return pageMetadata(`${programme.title} — Farm Lift International`, programme.shortDescription, `/programmes/${slug}`);
 }
 
 export default async function ProgrammeDetail({ params }: { params: Promise<{ slug: string }> }) {

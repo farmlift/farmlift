@@ -8,11 +8,12 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { PayPalDonateSdkButton } from "./PayPalDonateSdkButton";
 import { PayPalV6Checkout } from "./PayPalV6Checkout";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata = pageMetadata(
   "Support Farm Lift — Farm Lift International",
   "Make a one-time USD contribution to Farm Lift International through PayPal."
-);
+, "/donate");
 
 async function DonateContent() {
   await connection();
@@ -48,11 +49,11 @@ async function DonateContent() {
           </div>}
         </Card>
         {enabledMode === "sandbox" && <Card>
-          <Heading level={2} className="mb-2">PayPal Donate SDK</Heading>
+          <Heading level={2} className="mb-2">PayPal support button</Heading>
           {hostedButtonId ? (
             <PayPalDonateSdkButton hostedButtonId={hostedButtonId} />
           ) : (
-            <p className="text-textmuted text-sm">Sandbox Donate button setup is pending. Add a sandbox hosted button ID in local environment settings to enable the SDK.</p>
+            <p className="text-textmuted text-sm">Sandbox support button setup is pending. Add a sandbox hosted button ID in local environment settings to enable the SDK.</p>
           )}
         </Card>}
       </div>
@@ -70,7 +71,7 @@ export default function Donate() {
     <p className="mx-auto mb-8 max-w-2xl text-center text-sm font-medium leading-relaxed text-textmuted">Farm Lift International is a corporate LLC. Contributions are not tax-deductible.</p>
     <div className="mx-auto mb-10 flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-3 text-sm font-semibold">
       <Link className="text-forest underline underline-offset-4" href="/products">Buy our products</Link>
-      <a className="text-forest underline underline-offset-4" href="https://www.instagram.com/farmliftinternational/" target="_blank" rel="noreferrer">Follow on Instagram</a>
+      <a className="text-forest underline underline-offset-4" href={siteConfig.instagram} target="_blank" rel="noopener noreferrer">Follow on Instagram</a>
       <Link className="text-forest underline underline-offset-4" href="/contact">Contact us</Link>
     </div>
     <Suspense fallback={<p className="text-center text-textmuted">Loading payment options…</p>}><DonateContent /></Suspense>

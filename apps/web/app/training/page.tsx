@@ -10,7 +10,7 @@ import { PhotoFigure } from "@/app/components/PhotoFigure";
 export const metadata = pageMetadata(
   "Training & Learning — Farm Lift International",
   "Explore the agricultural learning topics Farm Lift International focuses on and ask about current training availability."
-);
+, "/training");
 
 const topics = [
   { name: "Sustainable farming", detail: "Explore soil health, water management, and climate-resilient practices for small and family farms. Any practice needs to fit local conditions and reviewed professional guidance." },

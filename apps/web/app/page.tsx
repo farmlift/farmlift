@@ -1,16 +1,19 @@
 import Link from "next/link";
+import Image from "next/image";
 import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/app/components/Container";
 import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
-import { Button } from "@/app/components/Button";
+import { HomeSlider } from "@/app/components/HomeSlider";
 import { Card } from "@/app/components/Card";
 import { PhotoFigure } from "@/app/components/PhotoFigure";
 import { programmes } from "@/lib/content/programmes";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata = pageMetadata(
   "Farm Lift International — Farms feed us. We lift them.",
-  "Farm Lift International is an agriculture support organisation based in Blaine, Minnesota, with a stated focus on small and family farms in the United States and geographic areas of interest in East Africa."
+  "Farm Lift International is an agriculture support organisation based in Blaine, Minnesota, with a stated focus on small and family farms in the United States and geographic areas of interest in East Africa.",
+  "/"
 );
 
 const programmeSummaries = [
@@ -25,25 +28,7 @@ const programmeSummaries = [
 export default function Home() {
   return (
     <div className="flex flex-col flex-1">
-      <Section bg="warmcream" py="16" className="home-hero">
-        <Container>
-          <div className="grid items-center gap-9 lg:grid-cols-[1fr_1fr] lg:gap-14">
-            <div className="relative z-10 max-w-3xl py-4 lg:py-8">
-              <Heading level={1} className="mb-6 max-w-3xl leading-[1.02]">
-                Farms feed us.<br />We lift them.
-              </Heading>
-              <p className="mb-8 max-w-2xl text-lg leading-relaxed text-textmuted">
-                Farm Lift International is an agriculture support organisation based in Blaine, Minnesota. Its areas of focus include small and family farms, practical agricultural learning, and resources. East African countries listed on this website are geographic areas of interest; current services and activities should be confirmed directly with Farm Lift.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <Button variant="primary" href="/programmes" size="md">Explore our work</Button>
-                <Button variant="secondary" href="/contact" size="md">Talk with us about farm support</Button>
-              </div>
-            </div>
-            <PhotoFigure id="013cf4851014ee5c7cff749a4216df11" className="home-hero__figure" />
-          </div>
-        </Container>
-      </Section>
+      <HomeSlider />
 
       <Section bg="forest" py="12">
         <Container>
@@ -109,6 +94,25 @@ export default function Home() {
         </Container>
       </Section>
 
+      <Section bg="warmcream" py="16">
+        <Container>
+          <Heading level={2} className="mb-3">Farm Lift videos</Heading>
+          <p className="mb-8 max-w-3xl text-sm leading-relaxed text-textmuted">Illustrative farming videos from the supplied reference collection.</p>
+          <div className="grid gap-6 md:grid-cols-3">
+            {[
+              { title: "Tractor in a field", src: "/farmlift-website/assets/tractors.mp4", poster: "/farmlift-website/images/poster-tractors.jpg" },
+              { title: "Calf in a farm setting", src: "/farmlift-website/assets/calf.mp4", poster: "/farmlift-website/images/poster-calf.jpg" },
+              { title: "Hay field", src: "/farmlift-website/assets/hay-field.mp4", poster: "/farmlift-website/images/poster-hay-field.jpg" },
+            ].map((video) => <figure key={video.src} className="min-w-0">
+              <video className="aspect-[9/16] w-full rounded-lg bg-black object-cover" controls preload="none" playsInline poster={video.poster} aria-label={video.title}>
+                <source src={video.src} type="video/mp4" />
+              </video>
+              <figcaption className="mt-2 text-sm text-textmuted">Illustrative photo/video: {video.title}.</figcaption>
+            </figure>)}
+          </div>
+        </Container>
+      </Section>
+
       <Section bg="white" py="16">
         <Container>
           <Heading level={2} className="mb-8">Programme areas</Heading>
@@ -122,20 +126,39 @@ export default function Home() {
         </Container>
       </Section>
 
+      <Section bg="warmcream" py="16">
+        <Container>
+          <Heading level={2} className="mb-3">Farming guides</Heading>
+          <p className="mb-8 max-w-3xl text-sm leading-relaxed text-textmuted">Illustrated learning guides for cattle, soil, chickens and pigs. Animal health information is educational and does not replace advice from a qualified local veterinarian.</p>
+          <div className="grid min-w-0 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            <Card className="overflow-hidden p-0">
+              <figure className="illustration-figure rounded-none border-0 shadow-none">
+                <Image src="/farmlift-website/images/herd.jpg" alt="Cattle in a field" width={736} height={981} sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 25vw" className="illustration-figure__image" />
+                <figcaption>Illustrative reference photo; not a confirmed Farm Lift project image.</figcaption>
+              </figure>
+              <div className="p-5"><Heading level={3} className="mb-2">Cattle diseases</Heading><p className="mb-4 text-sm leading-relaxed text-textmuted">Warning signs, prevention and when to contact a veterinarian.</p><Link className="font-semibold text-forest underline underline-offset-4" href="/resources/cattle-diseases">Read the cattle guide</Link></div>
+            </Card>
+            <Card className="overflow-hidden p-0"><PhotoFigure id="3862d8e495cf2e3662d1fc5fe6ec5ec5" className="rounded-none border-0 shadow-none" /><div className="p-5"><Heading level={3} className="mb-2">Healthy soil</Heading><p className="mb-4 text-sm leading-relaxed text-textmuted">Simple observations and practical habits for building soil health.</p><Link className="font-semibold text-forest underline underline-offset-4" href="/resources/healthy-soil">Read the soil guide</Link></div></Card>
+            <Card className="overflow-hidden p-0"><PhotoFigure id="1c45d4fd502e084a2ea51c2fe016d195" className="rounded-none border-0 shadow-none" /><div className="p-5"><Heading level={3} className="mb-2">Chicken health</Heading><p className="mb-4 text-sm leading-relaxed text-textmuted">Flock care, disease warnings and prevention guidance.</p><Link className="font-semibold text-forest underline underline-offset-4" href="/resources/chicken-health">Read the chicken guide</Link></div></Card>
+            <Card className="overflow-hidden p-0"><PhotoFigure id="314fb5c4221f39a669210644f2b7e6b7" className="rounded-none border-0 shadow-none" /><div className="p-5"><Heading level={3} className="mb-2">Pig keeping</Heading><p className="mb-4 text-sm leading-relaxed text-textmuted">Housing, feeding, piglets and disease warnings.</p><Link className="font-semibold text-forest underline underline-offset-4" href="/resources/pig-keeping">Read the pig guide</Link></div></Card>
+          </div>
+        </Container>
+      </Section>
+
       <Section bg="white" py="16">
         <Container>
           <div className="grid gap-6 md:grid-cols-2">
             <Card>
               <Heading level={2} className="mb-3">Mateera Watermelon Seeds</Heading>
               <p className="text-textmuted text-sm leading-relaxed mb-5">
-                Ready-to-eat watermelon seeds, 8 oz (227 g). The product listing says the seeds are farmed in Africa, processed and packed in the United States, and shipped across all 50 states. Order details are available through Instagram.
+                Roasted Mateera watermelon seeds, ready to eat, 8 oz (227 g). Farmed in Africa and processed and packed in the United States. Free US shipping and international shipping for $10. Order by WhatsApp or Instagram.
               </p>
               <Link href="/products" className="font-semibold text-forest underline underline-offset-4">View product</Link>
             </Card>
             <Card>
               <Heading level={2} className="mb-3">Agricultural Knowledge Centre</Heading>
               <p className="text-textmuted text-sm leading-relaxed mb-5">
-                Browse practical learning guides on cattle health, chicken health, and healthy soil.
+                Browse practical learning guides on cattle health, chicken health, healthy soil, and pig keeping.
               </p>
               <Link href="/resources" className="font-semibold text-forest underline underline-offset-4">Explore agricultural resources</Link>
             </Card>
@@ -143,8 +166,16 @@ export default function Home() {
           <Card bg="warmcream" className="mt-6">
             <Heading level={2} className="mb-2">Support Farm Lift</Heading>
             <p className="mb-4 text-sm text-textmuted">Farm Lift International is a corporate LLC. Contributions are not tax-deductible.</p>
-            <div className="flex flex-wrap gap-4"><Link href="/products" className="font-semibold text-forest underline underline-offset-4">Buy our products</Link><a href="https://www.instagram.com/farmliftinternational/" className="font-semibold text-forest underline underline-offset-4">Follow on Instagram</a><Link href="/donate" className="font-semibold text-forest underline underline-offset-4">Support online</Link></div>
+            <div className="flex flex-wrap gap-4"><Link href="/products" className="font-semibold text-forest underline underline-offset-4">Buy our products</Link><a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" className="font-semibold text-forest underline underline-offset-4">Follow on Instagram</a><Link href="/support" className="font-semibold text-forest underline underline-offset-4">Support online</Link></div>
           </Card>
+        </Container>
+      </Section>
+      <Section bg="forest" py="12">
+        <Container>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div><p className="eyebrow mb-2 text-background">Get in touch</p><Heading level={2} className="mb-0 text-white">Talk with Farm Lift</Heading></div>
+            <Link href="/contact" className="inline-flex min-h-11 items-center justify-center rounded-md bg-gold px-5 font-semibold text-deep-green hover:bg-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background focus-visible:ring-offset-2 focus-visible:ring-offset-forest">Contact Farm Lift</Link>
+          </div>
         </Container>
       </Section>
     </div>

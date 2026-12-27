@@ -9,7 +9,7 @@ import { Suspense } from "react";
 export const metadata = pageMetadata(
   "Payment result — Farm Lift International",
   "PayPal contribution checkout result."
-);
+, "/donate/return");
 
 async function ReturnResult({ searchParams }: { searchParams: Promise<{ token?: string }> }) {
   await connection();

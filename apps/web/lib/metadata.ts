@@ -9,10 +9,11 @@ import type { Metadata } from "next";
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://farmlift.vercel.app";
 
-export function pageMetadata(title: string, description: string): Metadata {
+export function pageMetadata(title: string, description: string, canonicalPath: string): Metadata {
   return {
     title,
     description,
+    alternates: { canonical: new URL(canonicalPath, siteUrl).toString() },
     openGraph: {
       title,
       description,

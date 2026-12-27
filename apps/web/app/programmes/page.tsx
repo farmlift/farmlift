@@ -9,7 +9,7 @@ import { IllustrationFigure } from "@/app/components/IllustrationFigure";
 export const metadata = pageMetadata(
   "Programmes — Farm Lift International",
   "Explore Farm Lift International's stated focus areas for farmer support, agricultural learning, appropriate technology, sustainability, finance, and markets."
-);
+, "/programmes");
 
 export default function Programmes() {
   return (

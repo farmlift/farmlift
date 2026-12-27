@@ -10,7 +10,7 @@ import { Card } from "@/app/components/Card";
 export const metadata = pageMetadata(
   "Search Farm Lift International",
   "Search published Farm Lift International website pages and information."
-);
+, "/search");
 
 async function SearchContent({
   searchParams,

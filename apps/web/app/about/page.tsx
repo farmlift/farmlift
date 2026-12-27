@@ -8,7 +8,8 @@ import { PhotoFigure } from "@/app/components/PhotoFigure";
 
 export const metadata = pageMetadata(
   "About Farm Lift International",
-  "Learn about Farm Lift International, its Blaine, Minnesota base, and agricultural focus."
+  "Learn about Farm Lift International, its Blaine, Minnesota base, and agricultural focus.",
+  "/about"
 );
 
 export default function About() {

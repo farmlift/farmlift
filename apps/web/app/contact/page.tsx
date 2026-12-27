@@ -3,19 +3,12 @@ import { Container } from "@/app/components/Container";
 import { Section } from "@/app/components/Section";
 import { Heading } from "@/app/components/Heading";
 import { Card } from "@/app/components/Card";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata = pageMetadata(
   "Contact Farm Lift International",
   "Contact Farm Lift International by email or use its published Instagram channel for general inquiries."
-);
-
-const channels = [
-  {
-    label: "Instagram",
-    value: "@farmliftinternational",
-    href: "https://www.instagram.com/farmliftinternational/",
-  },
-];
+, "/contact");
 
 export default function Contact() {
   return (
@@ -28,28 +21,25 @@ export default function Contact() {
             </Heading>
             <p className="text-textmuted">Get in touch with Farm Lift International.</p>
           </div>
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             <Card>
               <Heading level={2} className="mb-3">Email</Heading>
               <p className="mb-3 text-sm leading-relaxed text-textmuted">For general questions, training, products, or partnership inquiries:</p>
-              <a className="break-all font-semibold text-forest underline underline-offset-4" href="mailto:farmliftinternational@gmail.com">farmliftinternational@gmail.com</a>
+              <a className="break-all font-semibold text-forest underline underline-offset-4" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
             </Card>
             <Card>
-              <Heading level={2} className="mb-3">Based in</Heading>
-              <p className="text-textmuted text-sm">Blaine, Minnesota, United States</p>
+              <Heading level={2} className="mb-3">Phone and WhatsApp</Heading>
+              <p className="mb-2 text-sm text-textmuted"><a className="font-semibold text-forest underline" href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`}>{siteConfig.phone}</a></p>
+              <a className="text-sm font-semibold text-forest underline" href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
             </Card>
             <Card>
-              <Heading level={2} className="mb-3">Public channels</Heading>
-              <ul className="space-y-3 text-sm">
-                {channels.map((channel) => (
-                  <li key={channel.label}>
-                    <span className="font-semibold text-forest">{channel.label}: </span>
-                    <a className="text-agri underline underline-offset-4" href={channel.href} target="_blank" rel="noreferrer">
-                      {channel.value}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <Heading level={2} className="mb-3">Address</Heading>
+              <address className="not-italic text-sm text-textmuted">{siteConfig.address}</address>
+              <p className="mt-3 text-xs font-semibold text-rust">Confirm address and phone before production launch.</p>
+            </Card>
+            <Card>
+              <Heading level={2} className="mb-3">Instagram</Heading>
+              <a className="text-sm font-semibold text-forest underline" href={siteConfig.instagram} target="_blank" rel="noopener noreferrer">@farmliftinternational</a>
             </Card>
           </div>
         </Container>

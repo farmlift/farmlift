@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata(
   "Farm and livestock photo library — Farm Lift",
   "Browse the supplied Farm Lift agricultural photo collection with accurate descriptions of fields, soil, poultry, and swine."
-);
+, "/resources/photo-library");
 
 const topics = [...new Set(farmImages.map((image) => image.topic))];
 

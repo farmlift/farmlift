@@ -9,10 +9,12 @@ export function Heading({
   level = 2,
   children,
   className,
+  id,
 }: {
   level?: 1 | 2 | 3 | 4;
   children: React.ReactNode;
   className?: string;
+  id?: string;
 }) {
   const Tag =
     level === 1 ? "h1" : level === 3 ? "h3" : level === 4 ? "h4" : "h2";
@@ -27,6 +29,7 @@ export function Heading({
 
   return (
     <Tag
+      id={id}
       className={`font-semibold text-forest mb-4 ${size} ${className ?? ""}`}
     >
       {children}

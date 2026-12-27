@@ -34,7 +34,7 @@ export function PayPalDonateSdkButton({ hostedButtonId }: { hostedButtonId: stri
       try {
         const donation = window.PayPal?.Donation;
         if (!donation) {
-          setMessage("PayPal Sandbox Donate button could not be loaded.");
+          setMessage("PayPal sandbox support button could not be loaded.");
           return;
         }
         donation.Button({
@@ -42,16 +42,16 @@ export function PayPalDonateSdkButton({ hostedButtonId }: { hostedButtonId: stri
           hosted_button_id: hostedButtonId,
           image: {
             src: "https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif",
-            title: "PayPal Sandbox Donate button",
-            alt: "Donate with PayPal Sandbox",
+            title: "PayPal sandbox support button",
+            alt: "Support Farm Lift with PayPal",
           },
           onComplete: () => setMessage("Sandbox donation test completed. No real money moved."),
         }).render(`#${elementId}`);
       } catch {
-        setMessage("PayPal Sandbox Donate button could not be loaded.");
+        setMessage("PayPal sandbox support button could not be loaded.");
       }
     };
-    script.onerror = () => setMessage("PayPal Sandbox Donate button could not be loaded.");
+    script.onerror = () => setMessage("PayPal sandbox support button could not be loaded.");
     document.body.appendChild(script);
     return () => {
       script.remove();
@@ -61,7 +61,7 @@ export function PayPalDonateSdkButton({ hostedButtonId }: { hostedButtonId: stri
   }, [hostedButtonId]);
 
   return <div>
-    <div ref={container} role="group" aria-label="PayPal Sandbox Donate button" />
+    <div ref={container} role="group" aria-label="PayPal sandbox support button" />
     <p aria-live="polite" className="mt-2 text-sm text-textmuted">{message}</p>
     <p className="mt-2 text-sm text-textmuted">Sandbox only. No real money will move.</p>
   </div>;

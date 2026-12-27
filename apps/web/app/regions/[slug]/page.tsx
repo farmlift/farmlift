@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const country = countries.find((item) => item.slug === slug);
   if (!country) return { title: "Region Not Found" };
-  return pageMetadata(`${country.name} geographic reference — Farm Lift International`, `Geographic reference for ${country.name}. This page does not confirm a Farm Lift office, staff, project, or service there.`);
+  return pageMetadata(`${country.name} geographic reference — Farm Lift International`, `Geographic reference for ${country.name}. This page does not confirm a Farm Lift office, staff, project, or service there.`, `/regions/${slug}`);
 }
 
 export default async function CountryDetail({ params }: { params: Promise<{ slug: string }> }) {

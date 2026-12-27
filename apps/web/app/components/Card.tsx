@@ -23,7 +23,7 @@ export function Card({
   const bgClass = bg === "warmcream" ? "bg-warmcream" : "bg-white";
   return (
     <div
-      className={`${bgClass} border border-border rounded-lg transition-[border-color,box-shadow,transform] duration-200 hover:border-stone-300 ${
+      className={`min-w-0 ${bgClass} border border-border rounded-lg transition-[border-color,box-shadow,transform] duration-200 hover:border-stone-300 ${
         shadow ? "shadow-card hover:shadow-md" : ""
       } ${padded ? "p-7 md:p-8" : ""} ${className ?? ""}`}
     >

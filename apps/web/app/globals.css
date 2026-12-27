@@ -2,36 +2,42 @@
 
 :root {
   color-scheme: light;
-  --background: #fafaf7;
-  --foreground: #1c1917;
-  --forest: #166534;
-  --agri: #287c48;
-  --greenlight: #84a98c;
-  --warmcream: #fafaf7;
-  --cream: #f3f1ea;
-  --gold: #c38c28;
-  --golddark: #78561c;
-  --textdark: #1c1917;
-  --textmuted: #57534e;
-  --border: #e7e5e4;
-  --shadow: 0 1px 3px rgba(28, 25, 23, 0.06);
+  --background: #fbfaf4;
+  --foreground: #1f2a22;
+  --forest: #15522e;
+  --deep-green: #0f3d22;
+  --agri: #236c3d;
+  --greenlight: #8ba687;
+  --warmcream: #fbfaf4;
+  --cream: #f1eee2;
+  --gold: #d99a1e;
+  --gold-light: #f0c05a;
+  --golddark: #785719;
+  --rust: #9a3412;
+  --textdark: #1f2a22;
+  --textmuted: #4e5a50;
+  --border: #deded2;
+  --shadow: 0 1px 3px rgba(31, 42, 34, 0.06);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-forest: var(--forest);
+  --color-deep-green: var(--deep-green);
   --color-agri: var(--agri);
   --color-greenlight: var(--greenlight);
   --color-warmcream: var(--warmcream);
   --color-cream: var(--cream);
   --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
   --color-golddark: var(--golddark);
+  --color-rust: var(--rust);
   --color-textdark: var(--textdark);
   --color-textmuted: var(--textmuted);
   --color-border: var(--border);
   --shadow-card: var(--shadow);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono);
   --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
@@ -47,12 +53,14 @@ body {
   min-height: 100%;
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), sans-serif;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 1.0625rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
+
+h1, h2, h3, h4, h5, h6 { font-family: Georgia, "Times New Roman", serif; }
 
 ::selection { background: #dce9dc; color: #173d25; }
 
@@ -65,9 +73,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .home-hero {
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 88% 15%, rgba(195, 140, 40, 0.09), transparent 38%),
-    linear-gradient(115deg, #fafaf7 0%, #f6f5ed 72%, #f1f2e9 100%);
+  background: var(--background);
 }
 .illustration-figure {
   min-width: 0;
