@@ -181,7 +181,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   letter-spacing: .03em;
 }
 .eyebrow {
-  color: inherit;
   font-size: .75rem;
   font-weight: 650;
   letter-spacing: .12em;
