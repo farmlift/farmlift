@@ -1,0 +1,5 @@
+artifacts/ui-rebuild/
+images/
+apps/web/node_modules/
+apps/web/.next/
+apps/web/.env.local

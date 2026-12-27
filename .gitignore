@@ -22,3 +22,5 @@ apps/web/.env*.local
 # FL-SUP-P0-007: repo hygiene
 *.zip
 !.gitignore
+.vercel
+.env*

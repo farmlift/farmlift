@@ -173,7 +173,7 @@ export default function Home() {
       <Section bg="forest" py="12">
         <Container>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div><p className="eyebrow mb-2 text-background">Get in touch</p><Heading level={2} className="mb-0 text-white">Talk with Farm Lift</Heading></div>
+            <div><p className="eyebrow mb-2 text-white">Get in touch</p><Heading level={2} className="mb-0 text-white">Talk with Farm Lift</Heading></div>
             <Link href="/contact" className="inline-flex min-h-11 items-center justify-center rounded-md bg-gold px-5 font-semibold text-deep-green hover:bg-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background focus-visible:ring-offset-2 focus-visible:ring-offset-forest">Contact Farm Lift</Link>
           </div>
         </Container>
