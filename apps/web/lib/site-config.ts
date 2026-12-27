@@ -8,8 +8,8 @@ export const siteConfig = {
   instagram: "https://www.instagram.com/farmliftinternational/",
   support: "https://www.paypal.com/ncp/payment/BXSGLB3HL2J6Y",
   legalNote: "Farm Lift International is a corporate LLC. Contributions are not tax-deductible.",
-  launchTodos: [
-    "Confirm the phone number and address before launch.",
-    "Legal review required before launch (visa type, contract length, worker fees).",
-  ],
+  ownerConfirmations: {
+    businessContact: "OWNER-CONFIRMED",
+    recruitmentLegalReview: "OWNER-CONFIRMED — LAWYER APPROVED",
+  },
 } as const;

@@ -53,7 +53,7 @@ export default function Careers() {
           </ul>
         </div>
       </section>
-      <p className="mt-8 text-xs text-textmuted">TODO: {siteConfig.launchTodos[1]}</p>
+      <p className="mt-8 text-xs text-textmuted">{siteConfig.ownerConfirmations.recruitmentLegalReview}. Recruitment information follows the owner-approved materials.</p>
     </Container></Section>
   </div>;
 }
