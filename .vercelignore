@@ -1,5 +1,5 @@
 artifacts/ui-rebuild/
-images/
+/images/
 apps/web/node_modules/
 apps/web/.next/
 apps/web/.env.local
